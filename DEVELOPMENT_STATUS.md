@@ -13,10 +13,10 @@ Updated 2026-12-06. **Phase 0 foundation and initial Phase 1 source are implemen
 - Backend Dockerfile, CI definition, Flutter smoke test and Android scaffolding/build instructions.
 
 ## In progress / not verified
-- Flutter source has not been compiled, analyzed, rendered or device-tested. Flutter/Dart/Android SDK were absent. Native Android scaffolding is generated using the documented command; it is not committed yet. Dependency compatibility is unverified.
+- Flutter analysis, widget test and Android debug APK build passed on GitHub Actions with Flutter 3.50.2. Local Flutter/Dart/Android SDK remain absent. Native Android scaffolding is generated in CI and is not committed. Visual rendering, physical-device behavior and release signing are not verified.
 - SQL has not been executed against Supabase. Authentication, RLS, Storage, persistence across app restarts and transactional functions require live integration tests.
 - AI provider interface is implemented but real image recognition/feedback quality, latency, token/cost reporting and provider privacy agreements are unverified. No credentials were supplied.
-- CI has been written but not run by GitHub Actions. Docker build unverified because Docker is absent.
+- GitHub Actions backend and mobile jobs passed for commit 8cb24a4. Docker build remains unverified because Docker is absent.
 
 ## Pending core features and known limitations
 - Account deletion and full privacy UI, retention enforcement, consent audit records and image/AI cache deduplication.
@@ -35,7 +35,7 @@ Updated 2026-12-06. **Phase 0 foundation and initial Phase 1 source are implemen
 - Five deterministic engine tests plus eleven API/schema tests cover auth-required access, ownership path rejection, consent, upload invalidity/size, valid inventory IDs, empty inventory, schema bounds and OpenAPI generation.
 - Python compileall passed before final privacy additions; API tests import and exercise the updated module.
 - Sandbox test runs stalled because Windows asyncio local socket creation was blocked. Stalled processes were stopped; tests passed when run with approved execution permissions.
-- Flutter tests/build, live Supabase tests, provider calls, E2E flow, device/release tests: **not executed**.
+- Latest test session: 16 backend tests passed locally in 0.66s; GitHub backend job passed; Flutter analyze, widget test and Android debug APK build passed. Four real HTTP smoke checks passed: health 200, docs 200, OpenAPI 200 and unauthenticated wardrobe 401. Live Supabase tests, provider calls, E2E flow and physical-device/release tests: **not executed**. CI run: https://github.com/abhinavhq/FITORA/actions/runs/47664814866 . Artifact: fitora-debug-apk. This build has no service configuration embedded and displays configuration instructions until rebuilt with public environment defines.
 
 ## Architectural decisions
 - Preserve RLS by forwarding the user's verified access token rather than using a service-role key for ordinary data access.
@@ -47,7 +47,8 @@ Updated 2026-12-06. **Phase 0 foundation and initial Phase 1 source are implemen
 Supabase URL/public key/project, applied migration, email SMTP/redirects, HTTPS API host, AI endpoint/key/model and retention agreement, provider-side spending cap, Flutter stable/Android SDK, physical Android device, signing keys and Play account for release. Never put AI or service-role keys in mobile defines.
 
 ## Next implementation steps
-1. Install Flutter stable, generate Android scaffold, add release INTERNET permission, resolve/lock packages, fix analyzer errors and run widget/debug/release builds.
+1. Install Flutter stable locally, commit the verified Android scaffold and dependency lockfile, add release INTERNET permission and run signed release/device checks. CI fixes resolved the MultipartFile import collision and prevented regeneration of the template MyApp test.
 2. Apply schema to a disposable Supabase project and run two-account ownership/storage/persistence tests.
 3. Finish private image lifecycle, account deletion/export UI, offline cache and complete wardrobe editing.
 4. Configure and benchmark a real vision model with explicit consent and spending controls, then validate every MVP acceptance criterion on Android.
+
