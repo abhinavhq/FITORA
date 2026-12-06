@@ -1,7 +1,22 @@
 # FITORA
-**Dress better. Discover your style.**
+**Your style. Your world. Your FITORA.**
 
 Android-first fashion application under active development. This repository contains a Flutter client, FastAPI backend, Supabase SQL migration and deterministic wardrobe recommendation engine. **This is a prerelease implementation, not a production-ready or commercially launched product.** See [development status](DEVELOPMENT_STATUS.md) for verification gaps.
+
+## Open the actual application
+
+The Flutter interface now works in a clearly labeled guest workspace without Supabase or AI credentials. It includes Today, searchable/editable sample wardrobe, outfit combinations, a flat-lay Studio, saved outfits, curated discovery and fourteen named themes plus a personal accent palette.
+
+```powershell
+cd D:\FITORA
+python tools/run_preview.py
+```
+
+Open http://127.0.0.1:5173 . This is the user interface; `/docs` on the backend is a separate developer API tool. Keep the preview terminal open. Use `python tools/run_preview.py --rebuild` after Flutter source changes. The launcher uses the project-local Flutter SDK when present, otherwise Flutter on PATH. A clean checkout needs Flutter stable installed first. The SDK itself is not committed.
+
+Guest edits and drafts remain on this device and are never mixed into a signed-in account. Private photos and AI require service configuration and both Supabase migrations. No AI responses or 3D interactions are simulated.
+
+The 3.0 architecture and milestones are in [ARCHITECTURE.md](ARCHITECTURE.md), [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md), [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), and [ASSET_MANIFEST.md](ASSET_MANIFEST.md).
 
 ## Start here
 Read [architecture, database, API, design, roadmap, services, environment, testing and cost plan](docs/FOUNDATION.md).
@@ -19,13 +34,12 @@ python -m uvicorn app.main:app --app-dir backend --env-file .env --reload
 API documentation: http://127.0.0.1:8000/docs. Health: /health. No development authentication bypass exists.
 
 ### Supabase
-Create a project and apply `supabase/migrations/202612060001_core.sql` using the SQL editor or Supabase CLI migration workflow. Enable email/password authentication, configure confirmation redirects and production SMTP. Use the publishable/anon key and each user's token; never put a service-role key in the application. The private bucket is created by the migration. Verify ownership with two accounts before real-user use. No Supabase project was configured during initial development.
+Create a project and apply both files in `supabase/migrations/` in timestamp order using the SQL editor or Supabase CLI migration workflow. Enable email/password authentication, configure confirmation redirects and production SMTP. Use the publishable/anon key and each user's token; never put a service-role key in the application. The private bucket is created by the migration. Verify ownership with two accounts before real-user use. No Supabase project was configured during initial development.
 
 ### Flutter / Android
-Install Flutter stable and Android SDK using https://docs.flutter.dev/install. The SDK is not present in the initial environment. Generate native platform scaffolding without replacing `lib/`:
+Install Flutter stable and Android SDK using https://docs.flutter.dev/install. Native Android and web platform scaffolding is committed. Flutter was installed locally under `.tooling/flutter` during development; that SDK is ignored by Git. On a clean machine install Flutter, then run:
 ```powershell
 cd mobile
-flutter create --platforms=android --org com.fitora --project-name fitora .
 flutter pub get
 flutter run --dart-define=API_URL=https://YOUR_API --dart-define=SUPABASE_URL=https://YOUR_PROJECT.supabase.co --dart-define=SUPABASE_ANON_KEY=YOUR_PUBLIC_KEY
 flutter analyze
@@ -33,7 +47,7 @@ flutter test
 flutter build apk --release --dart-define-from-file=config.public.json
 flutter build appbundle --release --dart-define-from-file=config.public.json
 ```
-Create ignored `config.public.json` containing only the three public settings. Release builds require a private signing keystore and Gradle signing configuration; do not distribute a debug-signed build. Follow https://docs.flutter.dev/deployment/android. HTTPS is required on devices; localhost on an Android emulator refers to the emulator itself. Camera permission/configuration must be added before camera capture is exposed; current photo flow uses the gallery.
+Create ignored `config.public.json` containing only the three public settings. Release builds require a private signing keystore and Gradle signing configuration; do not distribute a debug-signed build. Follow https://docs.flutter.dev/deployment/android. HTTPS is required on devices; localhost on an Android emulator refers to the emulator itself. The photo workflow offers gallery and camera capture; physical-device permissions and camera behavior still require verification.
 
 ### Tests
 ```powershell

@@ -1,0 +1,19 @@
+{
+  "name": "FITORA",
+  "short_name": "FITORA",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FFF9F5",
+  "theme_color": "#5946C8",
+  "description": "Your style. Your world. Your FITORA.",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "fitora.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

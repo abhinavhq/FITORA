@@ -10,8 +10,12 @@ from pydantic import BaseModel, Field
 from PIL import Image, UnidentifiedImageError
 from .engine import generate
 from .ai import VisionProvider
+from .studio import studio_router
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title='FITORA', version='0.1.0')
+app.add_middleware(CORSMiddleware, allow_origins=os.getenv('CORS_ORIGINS', 'http://127.0.0.1:5173,http://localhost:5173').split(','),
+                   allow_methods=['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], allow_headers=['Authorization', 'Content-Type'])
 bearer = HTTPBearer(auto_error=False)
 
 @app.middleware('http')
@@ -67,6 +71,8 @@ class Preferences(BaseModel):
     display_name: str = Field(default='', max_length=80)
     aesthetics: list[str] = Field(default_factory=list, max_length=10)
     colors: list[str] = Field(default_factory=list, max_length=15)
+    occasions: list[str] = Field(default_factory=list, max_length=12)
+    fits: list[str] = Field(default_factory=list, max_length=12)
     country: str = Field(default='IN', max_length=2)
     currency: str = Field(default='INR', max_length=3)
     onboarding_complete: bool = True
@@ -222,3 +228,22 @@ async def delete_outfit(outfit_id: str, user: User):
 async def export_data(user: User):
     # Database function aggregates all rows so the normal page cap cannot truncate exports.
     return await db(user, 'rpc/export_my_data', 'POST', {})
+
+@app.post('/api/v1/images/signed-url', tags=['Private images'])
+async def signed_image(body: AnalyzeRequest, user: User):
+    if not body.image_path.startswith(user['id'] + '/') or '..' in body.image_path:
+        raise HTTPException(403, 'Image does not belong to this account')
+    url, key = config()
+    try:
+        async with httpx.AsyncClient(timeout=15) as client:
+            response = await client.post(url + '/storage/v1/object/sign/wardrobe/' + body.image_path,
+                headers={'apikey': key, 'Authorization': 'Bearer ' + user['token']}, json={'expiresIn': 300})
+            response.raise_for_status()
+            signed = response.json()['signedURL']
+            if not signed.startswith('/object/sign/'):
+                raise ValueError('Unexpected storage URL')
+            return {'url': url + '/storage/v1' + signed, 'expires_in': 300}
+    except (httpx.HTTPError, ValueError, KeyError):
+        raise HTTPException(503, 'Private photograph could not be loaded. Please retry')
+
+app.include_router(studio_router(identity, db))

@@ -1,54 +1,51 @@
-# FITORA development status
-Updated 2026-12-06. **Phase 0 foundation and initial Phase 1 source are implemented; the MVP is incomplete and not ready for production users.**
+# FITORA 3.0 development status
+Updated 2026-12-06. The first user-facing 3.0 milestone is implemented. The full roadmap and production beta are not complete.
 
 ## Completed implementation
-- Saved architecture, repository layout, executable database schema, API contract, design tokens, roadmap, external requirements, test strategy and cost model in docs/FOUNDATION.md.
-- Async FastAPI API with Supabase server-side session validation and user-token database access. No insecure local authentication shortcut.
-- Wardrobe create/list/update/delete, input validation, private image upload with size/type checks and JPEG re-encoding to strip original metadata.
-- Inventory-only deterministic outfit generation, saved outfits using a transactional database function, ownership checks and RLS policies.
-- Real configurable vision adapter with schema validation, photo consent gate, timeout, configuration errors and an atomic daily quota. No fake inference responses.
-- Fit Check persistence/history/deletion API, image deletion API, JSON data export API.
-- Flutter source for authentication, small aesthetic preference flow, Today, wardrobe, manual add/delete, gallery recognition/review, generation, same-category replacement, saving and Fit Check display. Five destinations; Discover explicitly explains its pending availability.
-- Secure mobile session persistence implementation; light/dark themes; configurable endpoints; no embedded secrets.
-- Backend Dockerfile, CI definition, Flutter smoke test and Android scaffolding/build instructions.
+- Preserved existing authenticated wardrobe, outfit, photo recognition, Fit Check and export APIs.
+- Replaced the single-file frontend with typed models, a service layer, workspace controller, design tokens, reusable components and separate feature modules.
+- Original ribbon mark, wordmark, adaptive Android icon, native splash and web launch composition. Bundled licensed Playfair Display and Manrope fonts; OFL notices included.
+- Editorial Today screen, persistent five-tab dock and clearly labeled guest exploration. Guest data is isolated from real account data; no fake AI responses.
+- Searchable wardrobe with editorial/compact views, category and favorites filters, archive, manual add/edit/delete and clothing details.
+- Interactive 2D flat-lay Studio: add pieces, position by drag, scale, rotation, layer ordering, removal, automatic layout, undo/redo, draft autosave, outfit naming/save and actual canvas PNG export via native share/download support.
+- Guest outfit generation uses the current sample inventory deterministically. Real accounts call the existing backend generator and save using actual clothing identifiers.
+- Fourteen named themes and a custom accent palette, global live preview, cancel/apply, persistence, system synchronization and reduced-motion handling.
+- Editable onboarding preferences, selection-based Style DNA, actual inventory category counts, saved outfit compositions, six original discovery stories and follow/unfollow preferences.
+- Preserved real authentication with secure session storage; added registration/reset email UI. Camera/gallery photo workflow, consent, AI attribute review, Fit Check results/history/deletion, working-photo cleanup and retry queue. These live paths require credentials for verification.
+- New private signed-image URL endpoint and constrained Studio draft API. Second migration adds RLS-protected documents, SQL reference validation and draft export.
+- Native Android/web runners and dependency lockfile are now committed candidates. CI runs backend checks, Flutter analysis/tests, Android debug build and web build, with downloadable artifacts.
+- A simple launcher serves the real interface: `python tools/run_preview.py`; default http://127.0.0.1:5173 . Swagger remains a developer tool.
 
-## In progress / not verified
-- Flutter analysis, widget test and Android debug APK build passed on GitHub Actions with Flutter 3.50.2. Local Flutter/Dart/Android SDK remain absent. Native Android scaffolding is generated in CI and is not committed. Visual rendering, physical-device behavior and release signing are not verified.
-- SQL has not been executed against Supabase. Authentication, RLS, Storage, persistence across app restarts and transactional functions require live integration tests.
-- AI provider interface is implemented but real image recognition/feedback quality, latency, token/cost reporting and provider privacy agreements are unverified. No credentials were supplied.
-- GitHub Actions backend and mobile jobs passed for commit 8cb24a4. Docker build remains unverified because Docker is absent.
+## Verification
+- Backend: 20 tests passed locally after Studio/image changes. Tests cover authentication, image ownership paths, image size/type, outfit identifiers, schema bounds, draft geometry and duplicate/foreign references.
+- Flutter: seven tests passed in the final full run. Coverage includes wardrobe search/navigation, add/undo/redo/save, persistence, reversible live theme preview, and 390px phone layout at 140% text scale. The interaction test confirms an actual pointer drag changes canvas coordinates, Undo restores them, and the outfit saves. A canvas scroll/drag conflict and state-refresh subscription were corrected during testing.
+- Analyzer: exit 0 with `--no-fatal-infos`; no errors or warnings. Informational framework deprecations and brace-style lints remain.
+- Flutter web release build passed with bundled fonts. Actual browser review confirmed Today, wardrobe, Studio add-piece entry and live light/dark theme preview/cancellation. Browser console reported no errors at review time.
+- Actual screenshots captured in docs/screenshots. These are implemented Flutter screens, not design mockups.
+- Earlier 0.1 CI Android build passed. New 3.0 Android CI result is pending until the updated sources are pushed and Actions finishes. Local Android SDK is absent.
+- Live Supabase migration/auth/RLS/Storage, real AI provider calls, account restart persistence, physical Android, release signing, screenshot export on Android and performance profiling remain unverified. Local .env still contains missing/placeholder service settings.
 
-## Pending core features and known limitations
-- Account deletion and full privacy UI, retention enforcement, consent audit records and image/AI cache deduplication.
-- Orphan photo cleanup when a user cancels recognition review; Fit Check photo lifecycle. Do not process sensitive images in this prerelease.
-- Clothing cards do not yet render private thumbnails; no crop/rotate/background removal, multi-upload, collections, category taxonomy, search/filter or wardrobe editing UI.
-- Current generator requires a top, bottom and shoes; dresses and extended layering are not supported. Ranking is a small deterministic baseline, not a validated fashion model. Generation reads at most 300 items and wardrobe UI at most 50.
-- Photo association is saved on recognized clothing; no rollback across Storage and database deletion. A database failure after storage deletion can leave a clothing row with an unavailable image.
-- User-controlled context/preferences beyond aesthetics, automatic onboarding routing, camera capture, full Today personalization, item locks, shares, feedback and wear tracking.
-- Global spending caps and per-feature cost metering, emergency operator controls, general API rate limiting, idempotency, structured monitoring and dependency security scan. Daily quota is hard-capped at five requests in SQL; failed AI attempts consume a request and quota errors currently map to a data-operation error.
-- Offline wardrobe cache/sync, pagination UI, request cancellation, retry/backoff and robust auth navigation transitions.
-- Subscription verification, stylist conversations, Style DNA, discovery, shopping and calendar remain deferred.
-- Original icon/splash/photo assets and complete Play legal/store preparation remain pending.
+## In progress / required configuration
+Apply both SQL migrations in timestamp order, configure Supabase URL/public key, SMTP and redirect URLs; build mobile with the three public service defines. Configure backend AI endpoint/key/model, retention terms and provider-side budget limits. No real credentials are in source control.
 
-## Test results
-- Executed: `python -m pytest backend/tests -q` with PYTHONPATH=backend: **16 passed in 0.70s** after latest backend changes.
-- Five deterministic engine tests plus eleven API/schema tests cover auth-required access, ownership path rejection, consent, upload invalidity/size, valid inventory IDs, empty inventory, schema bounds and OpenAPI generation.
-- Python compileall passed before final privacy additions; API tests import and exercise the updated module.
-- Sandbox test runs stalled because Windows asyncio local socket creation was blocked. Stalled processes were stopped; tests passed when run with approved execution permissions.
-- Latest test session: 16 backend tests passed locally in 0.66s; GitHub backend job passed; Flutter analyze, widget test and Android debug APK build passed. Four real HTTP smoke checks passed: health 200, docs 200, OpenAPI 200 and unauthenticated wardrobe 401. Live Supabase tests, provider calls, E2E flow and physical-device/release tests: **not executed**. CI run: https://github.com/abhinavhq/FITORA/actions/runs/47664814866 . Artifact: fitora-debug-apk. This build has no service configuration embedded and displays configuration instructions until rebuilt with public environment defines.
+## Pending features and known limitations
+- Account deletion, retention enforcement, consent audit records, global spending controls, rate limiting, idempotency and monitoring remain beta gates.
+- Private thumbnail URLs are fetched in clothing details; wardrobe grid thumbnails and expiry refresh remain incomplete. Working-photo cleanup retries require the app to reopen; interrupted uploads can still leave orphans.
+- Cloud draft sync requires the new migration. Offline private wardrobe synchronization, robust pagination UI, purchase metadata, multi-upload, cropping/background removal and collections remain pending.
+- Onboarding currently covers name, aesthetics, colors, lifestyle and fits. Category preferences, avoided colors, budget, brands, country/currency editing and complete automatic onboarding routing remain pending.
+- The generator is a baseline top/bottom/shoe compatibility engine; dresses, weather, history, locking and advanced aesthetic ranking remain pending. It reads at most 300 items; the current wardrobe loads 100.
+- Saved outfits retain item sets, while Studio draft documents retain transforms. Multiple named editable composition documents and comparison mode remain pending.
+- Photo/provider integrations are implemented but cannot be described as verified until exercised against configured services. Google sign-in and a complete password-reset callback flow are pending.
+- Genuine 3D rendering, licensed GLB library, avatars, dressing room and specialized image-based virtual try-on are not implemented or represented by the 2D illustrations. Follow the phased roadmap after core beta validation.
+- Stylist conversations, advanced Style DNA, inspiration analysis, moodboards, calendar, travel, shopping, subscriptions and commercial store preparation remain later milestones.
+- No physical-device 60 FPS, memory or thermal claims have been measured. No store compliance or approval claim is made.
 
 ## Architectural decisions
-- Preserve RLS by forwarding the user's verified access token rather than using a service-role key for ordinary data access.
-- Use PostgREST and transactional SQL functions instead of adding an ORM and a second database connection pool.
-- Keep AI optional and fail closed; manual wardrobe and deterministic combinations work without inference once Supabase is configured.
-- Defer commerce and future phases until all core acceptance criteria pass. Do not advertise this as a complete production application.
-
-## External configuration requirements
-Supabase URL/public key/project, applied migration, email SMTP/redirects, HTTPS API host, AI endpoint/key/model and retention agreement, provider-side spending cap, Flutter stable/Android SDK, physical Android device, signing keys and Play account for release. Never put AI or service-role keys in mobile defines.
+Keep Flutter, Riverpod, GoRouter, Dio and FastAPI. Preserve Supabase RLS by forwarding verified user tokens. Add only endpoints used by real UI. Keep guest samples explicitly labeled and locally persistent. Use real deterministic combinations before inference; fail visibly for missing AI configuration. Maintain an asset licensing manifest.
 
 ## Next implementation steps
-1. Install Flutter stable locally, commit the verified Android scaffold and dependency lockfile, add release INTERNET permission and run signed release/device checks. CI fixes resolved the MultipartFile import collision and prevented regeneration of the template MyApp test.
-2. Apply schema to a disposable Supabase project and run two-account ownership/storage/persistence tests.
-3. Finish private image lifecycle, account deletion/export UI, offline cache and complete wardrobe editing.
-4. Configure and benchmark a real vision model with explicit consent and spending controls, then validate every MVP acceptance criterion on Android.
-
+1. Finish the 3.0 CI Android build and inspect the APK on a physical mid-range device.
+2. Configure a disposable Supabase project and verify two-account data isolation, image lifecycle and cloud draft recovery.
+3. Complete deletion/retention, consent audit, thumbnail loading, offline sync and server spending/rate controls.
+4. Benchmark real vision recognition/Fit Check and complete the first private-beta acceptance journey.
+5. Advance to intelligence and genuine 3D milestones only after core beta validation.

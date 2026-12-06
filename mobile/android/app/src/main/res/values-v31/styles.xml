@@ -1,0 +1,7 @@
+<resources>
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowSplashScreenBackground">@color/fitora_canvas</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/fitora_mark</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/fitora_lavender</item>
+    </style>
+</resources>
