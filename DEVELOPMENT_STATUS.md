@@ -17,12 +17,13 @@ Updated 2026-12-06. The first user-facing 3.0 milestone is implemented. The full
 - A simple launcher serves the real interface: `python tools/run_preview.py`; default http://127.0.0.1:5173 . Swagger remains a developer tool.
 
 ## Verification
+- Full GitHub Actions run passed for commit 74d146e: https://github.com/abhinavhq/FITORA/actions/runs/47671899103 . Backend checks, Flutter analysis/tests, Android APK build and release web build all succeeded; both artifacts were uploaded.
 - Backend: 20 tests passed locally after Studio/image changes. Tests cover authentication, image ownership paths, image size/type, outfit identifiers, schema bounds, draft geometry and duplicate/foreign references.
 - Flutter: seven tests passed in the final full run. Coverage includes wardrobe search/navigation, add/undo/redo/save, persistence, reversible live theme preview, and 390px phone layout at 140% text scale. The interaction test confirms an actual pointer drag changes canvas coordinates, Undo restores them, and the outfit saves. A canvas scroll/drag conflict and state-refresh subscription were corrected during testing.
 - Analyzer: exit 0 with `--no-fatal-infos`; no errors or warnings. Informational framework deprecations and brace-style lints remain.
 - Flutter web release build passed with bundled fonts. Actual browser review confirmed Today, wardrobe, Studio add-piece entry and live light/dark theme preview/cancellation. Browser console reported no errors at review time.
 - Actual screenshots captured in docs/screenshots. These are implemented Flutter screens, not design mockups.
-- Earlier 0.1 CI Android build passed. New 3.0 Android CI result is pending until the updated sources are pushed and Actions finishes. Local Android SDK is absent.
+- FITORA 3.0 Android debug APK build passed in GitHub Actions for commit 74d146e. APK artifact: https://github.com/abhinavhq/FITORA/actions/runs/47671899103/artifacts/15997367411 . Local Android SDK is absent; physical-device and signed release checks remain pending.
 - Live Supabase migration/auth/RLS/Storage, real AI provider calls, account restart persistence, physical Android, release signing, screenshot export on Android and performance profiling remain unverified. Local .env still contains missing/placeholder service settings.
 
 ## In progress / required configuration
@@ -44,7 +45,7 @@ Apply both SQL migrations in timestamp order, configure Supabase URL/public key,
 Keep Flutter, Riverpod, GoRouter, Dio and FastAPI. Preserve Supabase RLS by forwarding verified user tokens. Add only endpoints used by real UI. Keep guest samples explicitly labeled and locally persistent. Use real deterministic combinations before inference; fail visibly for missing AI configuration. Maintain an asset licensing manifest.
 
 ## Next implementation steps
-1. Finish the 3.0 CI Android build and inspect the APK on a physical mid-range device.
+1. Install the verified 3.0 debug APK on a physical mid-range Android device and complete camera, export, accessibility and performance checks.
 2. Configure a disposable Supabase project and verify two-account data isolation, image lifecycle and cloud draft recovery.
 3. Complete deletion/retention, consent audit, thumbnail loading, offline sync and server spending/rate controls.
 4. Benchmark real vision recognition/Fit Check and complete the first private-beta acceptance journey.
