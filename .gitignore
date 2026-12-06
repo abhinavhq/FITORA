@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.dart_tool/
+build/
+mobile/android/key.properties
+*.jks
+*.keystore
+mobile/config.public.json
