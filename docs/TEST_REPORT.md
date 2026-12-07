@@ -1,0 +1,28 @@
+# FITORA 3.0 test session — 2026-12-06
+
+## Automated regression
+- Backend: `PYTHONPATH=backend python -m pytest backend/tests -q` — 20 passed in 4.64 seconds.
+- Flutter: `flutter test --reporter expanded` — 22 passed in 34 seconds after the contrast fix.
+- The added tests verify action-label contrast, body text and muted text across all fourteen preset themes, plus readable foregrounds across hundreds of user-selected hue/lightness combinations. The numerical action-label threshold is 4.5:1; this does not constitute a full accessibility certification.
+
+## Actual browser workflow
+Used the compiled release Flutter app at a separate local origin, http://127.0.0.1:5174, so tests did not change the user's existing port-5173 workspace.
+
+1. Created a sample garment named QA cream shirt. Wardrobe count increased from 8 to 9.
+2. Searched for that garment, favorited it and opened its detail screen.
+3. Renamed it to QA edited shirt. Search found the updated name and its favorite state remained selected.
+4. Added it to Studio and dragged it from the initial upper-left position to a different canvas position. The actual rendered garment moved.
+5. Used accessible keyboard slider controls to resize it to 106% and rotate it.
+6. Saved an outfit named QA persistence look and observed the success confirmation.
+7. Applied Midnight Atelier, then fully reloaded the browser app.
+8. Verified the dark theme, 9 wardrobe pieces, 3 favorites and 1 saved outfit returned. The saved outfit retained its name and referenced the edited garment.
+9. Opened Studio and confirmed the draft name, moved position, size and visible rotation were restored. Undo/redo history resets on full reload; that history is not persisted.
+10. Browser console inspection returned no error entries during this workflow.
+
+Actual screenshot evidence: `docs/screenshots/qa-restored-draft.jpg`. The temporary test server was stopped after the workflow; the user's preview remains on port 5173.
+
+## Issue found and fixed
+Midnight Atelier used white text on its light lavender primary button, creating insufficient contrast. Replaced the luminance heuristic with measured foreground/background contrast selection. Applied the shared rule to primary actions, theme-selection checkmarks and onboarding color-selection checkmarks. Added contrast regression tests.
+
+## Verification limits
+Supabase and AI configuration is still missing or placeholder locally. No live account creation, two-account RLS validation, private photograph upload, cloud draft sync or real vision inference was tested. Physical Android camera, native PNG sharing, release signing, subscriptions and performance profiling remain pending. This session verifies implemented guest functionality and the existing mocked API-boundary test suite, not a production release.

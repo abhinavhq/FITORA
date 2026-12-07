@@ -1,5 +1,19 @@
 import 'package:flutter/material.dart';
 
+double contrastRatio(Color first, Color second) {
+  final a = first.computeLuminance(), b = second.computeLuminance();
+  return ((a > b ? a : b) + .05) / ((a > b ? b : a) + .05);
+}
+
+/// Keep normal-sized labels readable for preset and user-selected accents.
+Color accentForeground(Color background) {
+  const ink = Color(0xFF201C2C);
+  if (contrastRatio(background, ink) >= 4.5) return ink;
+  return contrastRatio(background, Colors.white) >= 4.5
+      ? Colors.white
+      : Colors.black;
+}
+
 class AtelierTheme {
   final String name, mood;
   final Color canvas, surface, ink, muted, accent, soft, secondary;
@@ -25,9 +39,7 @@ class AtelierTheme {
           primary: accent,
           surface: surface,
           onSurface: ink,
-          onPrimary: accent.computeLuminance() > .4
-              ? const Color(0xFF201C2C)
-              : Colors.white,
+          onPrimary: accentForeground(accent),
         );
     return ThemeData(
       useMaterial3: true,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../core/controller.dart';
 import '../core/models.dart';
 import '../design/components.dart';
+import '../design/tokens.dart';
 
 Future<void> showOnboarding(BuildContext context, AppController app) =>
     Navigator.of(
@@ -146,13 +147,9 @@ class _OnboardingState extends State<_Onboarding> {
                                     child: colors.contains(s)
                                         ? Icon(
                                             Icons.check,
-                                            color:
-                                                garmentColor(
-                                                      s,
-                                                    ).computeLuminance() >
-                                                    .4
-                                                ? Colors.black
-                                                : Colors.white,
+                                            color: accentForeground(
+                                              garmentColor(s),
+                                            ),
                                           )
                                         : null,
                                   ),

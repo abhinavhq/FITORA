@@ -68,12 +68,9 @@ Future<void> showThemeStudio(BuildContext context, AppController app) async {
                                     child: selected == palette.name
                                         ? Icon(
                                             Icons.check,
-                                            color:
-                                                palette.accent
-                                                        .computeLuminance() >
-                                                    .4
-                                                ? Colors.black
-                                                : Colors.white,
+                                            color: accentForeground(
+                                              palette.accent,
+                                            ),
                                             size: 18,
                                           )
                                         : null,

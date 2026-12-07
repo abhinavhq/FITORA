@@ -50,3 +50,6 @@ Keep Flutter, Riverpod, GoRouter, Dio and FastAPI. Preserve Supabase RLS by forw
 3. Complete deletion/retention, consent audit, thumbnail loading, offline sync and server spending/rate controls.
 4. Benchmark real vision recognition/Fit Check and complete the first private-beta acceptance journey.
 5. Advance to intelligence and genuine 3D milestones only after core beta validation.
+
+## Latest follow-up test session
+20 backend tests passed in 4.64 seconds; 22 Flutter tests passed in 34 seconds. Actual browser testing on an isolated local origin verified manual clothing creation/editing, search/favorite updates, Studio dragging/resizing/rotation, outfit saving, and persistence of the garment, draft transforms, saved outfit and dark theme after a full reload. A dark-theme action-label contrast issue was fixed and covered by new preset/custom-color contrast tests. See docs/TEST_REPORT.md for evidence and limits. Live Supabase/AI and physical Android verification remain pending.
