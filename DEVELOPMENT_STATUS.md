@@ -1,3 +1,9 @@
+# FITORA INFINITY — current milestone
+
+Updated 2026-12-07. Universal search, Experiment Lab (Roulette/Remix), named aesthetic fusions, moodboards, 79 guides, 31 presets and a private creative workspace integration are implemented. See [Infinity milestone report](docs/INFINITY_MILESTONE.md) and [quality gates](QUALITY_ACCEPTANCE_CRITERIA.md). This is an incremental creative milestone, not the full immersive product or a 100/100 rating. Local verification: 30 backend tests and 50 Flutter tests passed; analyzer has no errors/warnings; release web build passed; actual guest browser workflows and reload persistence verified. Cloud migration 004 and physical-device verification are pending.
+
+## Previous milestone records
+
 # FITORA — current status
 
 Updated 2026-12-07. The Living Fashion frontend/catalog milestone is implemented; the complete immersive roadmap is unfinished. See [current implementation and verification](docs/LIVING_FASHION.md). Current local checks: 25 backend tests and 31 Flutter tests passed, analyzer has no errors/warnings, release web build passed. Cloud migrations and live services remain unverified.

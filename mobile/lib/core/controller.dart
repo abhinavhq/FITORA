@@ -1,3 +1,4 @@
+import 'creative.dart';
 import 'fashion_catalog.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -19,6 +20,7 @@ class AppController extends ChangeNotifier {
     guest = !configured || Supabase.instance.client.auth.currentSession == null;
     restoreWorkspace();
   }
+  CreativeWorkspace creative = const CreativeWorkspace();
   StyleChoices? styleChoices;
   List<Garment> wardrobe = [];
   List<SavedLook> saved = [];
@@ -63,6 +65,7 @@ class AppController extends ChangeNotifier {
   }
 
   void restoreWorkspace() {
+    creative = const CreativeWorkspace();
     styleChoices = null;
     wardrobe = guest ? [...sampleWardrobe] : [];
     saved = [];
@@ -92,6 +95,9 @@ class AppController extends ChangeNotifier {
       occasions = prefs.getStringList(key('occasions')) ?? [];
       fits = prefs.getStringList(key('fits')) ?? [];
       displayName = prefs.getString(key('name')) ?? '';
+      final creativeData = prefs.getString(key('creative'));
+      if (creativeData != null)
+        creative = CreativeWorkspace.fromJson(jsonDecode(creativeData));
       final choices = prefs.getString(key('styleFinder'));
       if (choices != null)
         styleChoices = StyleChoices.fromJson(jsonDecode(choices));
@@ -134,6 +140,10 @@ class AppController extends ChangeNotifier {
       fits = List<String>.from(p['fits'] ?? []);
       occasions = List<String>.from(p['occasions'] ?? []);
     }
+    final creativeRows = await api.get('/creative');
+    creative = CreativeWorkspace.fromJson(
+      Map<String, dynamic>.from(creativeRows['document']),
+    );
     final finder = await api.get('/style-finder');
     styleChoices = StyleChoices.fromJson(
       Map<String, dynamic>.from(finder['state']),
@@ -197,6 +207,20 @@ class AppController extends ChangeNotifier {
   Future<void> deleteGarment(Garment item) async {
     if (!guest) await api.delete('/wardrobe/${item.id}');
     wardrobe.removeWhere((g) => g.id == item.id);
+    creative = creative.copy(
+      boards: [
+        for (final b in creative.boards)
+          Moodboard(
+            id: b.id,
+            name: b.name,
+            note: b.note,
+            itemIds: b.itemIds.where((id) => id != item.id).toList(),
+            editorialIds: b.editorialIds,
+            colors: b.colors,
+          ),
+      ],
+    );
+    await prefs.setString(key('creative'), jsonEncode(creative.toJson()));
     pieces.removeWhere((p) => p.itemId == item.id);
     await persistWardrobe();
     await persistDraft();
@@ -439,6 +463,42 @@ class AppController extends ChangeNotifier {
       await prefs.setStringList(key(entry.key), entry.value);
     }
     notifyListeners();
+  }
+
+  bool _savingCreative = false;
+  Future<void> saveCreative(CreativeWorkspace document) async {
+    if (_savingCreative)
+      throw StateError('A collection is still saving. Try again in a moment.');
+    final scope = workspace;
+    _savingCreative = true;
+    try {
+      if (!guest) await api.put('/creative', {'document': document.toJson()});
+      if (scope != workspace)
+        throw StateError(
+          'The workspace changed while saving. Reopen your collection.',
+        );
+      await prefs.setString(
+        'workspace.$scope.creative',
+        jsonEncode(document.toJson()),
+      );
+      creative = document;
+      notifyListeners();
+    } finally {
+      _savingCreative = false;
+    }
+  }
+
+  Future<void> rememberSearch(String query) async {
+    final value = query.trim();
+    if (value.isEmpty) return;
+    await saveCreative(
+      creative.copy(
+        recentSearches: [
+          value,
+          ...creative.recentSearches.where((s) => s != value),
+        ].take(8).toList(),
+      ),
+    );
   }
 
   Future<void> saveStyleChoices(

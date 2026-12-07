@@ -12,6 +12,7 @@ from .engine import generate
 from .ai import VisionProvider
 from .studio import studio_router
 from .style_finder import style_finder_router
+from .creative import creative_router
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title='FITORA', version='0.1.0')
@@ -249,3 +250,5 @@ async def signed_image(body: AnalyzeRequest, user: User):
 
 app.include_router(studio_router(identity, db))
 app.include_router(style_finder_router(identity, db))
+
+app.include_router(creative_router(identity, db))

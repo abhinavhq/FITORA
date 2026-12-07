@@ -7,6 +7,7 @@ import '../design/components.dart';
 import '../design/garment_art.dart';
 import 'auth.dart';
 import 'style_finder.dart';
+import 'creative_lab.dart';
 import 'workflows.dart';
 
 class ProfilePage extends StatelessWidget {
@@ -175,6 +176,15 @@ class ProfilePage extends StatelessWidget {
         Text(
           'Counts include archived pieces. ${app.guest ? 'Sample workspace data.' : 'Calculated from loaded wardrobe items.'}',
           style: Theme.of(context).textTheme.bodySmall,
+        ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Your creative collections'),
+          subtitle: Text(
+            '${app.creative.boards.length} moodboards · ${app.creative.fusions.length} aesthetic fusions',
+          ),
+          trailing: const Icon(Icons.north_east),
+          onTap: () => openCreativeLab(context, app, openStudio, section: 2),
         ),
         const SectionTitle('Saved for another day'),
         if (app.saved.isEmpty)
@@ -356,6 +366,7 @@ class ProfilePage extends StatelessWidget {
                           'saved': app.saved.map((o) => o.toJson()).toList(),
                           'draft': app.draft,
                           'style_finder': app.styleChoices?.toJson(),
+                          'creative': app.creative.toJson(),
                         }
                       : await app.api.get('/privacy/export');
                   await SharePlus.instance.share(

@@ -3,9 +3,13 @@
 
 Android-first fashion application under active development. This repository contains a Flutter client, FastAPI backend, Supabase SQL migrations and deterministic wardrobe recommendation engine. **This is a prerelease implementation, not a production-ready or commercially launched product.** See [development status](DEVELOPMENT_STATUS.md) for verification gaps.
 
+## FITORA INFINITY creative milestone
+
+Explore universal search, Fashion Roulette with garment locks, metadata-based Style Remix, named Aesthetic Fusions and editable Moodboards. The catalog now includes 79 curated aesthetic guides and 31 theme presets. See [what works and what remains](docs/INFINITY_MILESTONE.md) and [quality acceptance criteria](QUALITY_ACCEPTANCE_CRITERIA.md). These tools make no AI calls; immersive/avatar/try-on/AR/VR features remain unavailable.
+
 ## Open the actual application
 
-The Flutter interface now works in a clearly labeled guest workspace without Supabase or AI credentials. It includes Today, searchable/editable sample wardrobe, outfit combinations, a flat-lay Studio, saved outfits, curated discovery and twenty named themes plus a personal accent palette.
+The Flutter interface now works in a clearly labeled guest workspace without Supabase or AI credentials. It includes Today, searchable/editable sample wardrobe, outfit combinations, a flat-lay Studio, saved outfits, curated discovery and 31 named themes plus a personal accent palette.
 
 ```powershell
 cd D:\FITORA
@@ -20,7 +24,7 @@ The 3.0 architecture and milestones are in [ARCHITECTURE.md](ARCHITECTURE.md), [
 
 ## Living Fashion milestone
 
-Photographic Today and Discover, a five-stage Find My Style flow, transparent choice-derived preference shares, 30 searchable aesthetics and a shared 148-category clothing catalog are implemented. Guest choices persist locally; signed-in persistence uses the new third migration. Original AI-generated editorial/sample photographs are explicitly labeled. Genuine 3D, avatar dressing, virtual try-on, AR and VR remain future integrations. See [milestone report](docs/LIVING_FASHION.md).
+Photographic Today and Discover, a five-stage Find My Style flow, transparent choice-derived preference shares, 30 searchable aesthetics and a shared 148-category clothing catalog are implemented. Guest choices persist locally; signed-in persistence uses the third migration, and creative collections use the fourth migration. Original AI-generated editorial/sample photographs are explicitly labeled. Genuine 3D, avatar dressing, virtual try-on, AR and VR remain future integrations. See [milestone report](docs/LIVING_FASHION.md).
 
 ## Start here
 Read [architecture, database, API, design, roadmap, services, environment, testing and cost plan](docs/FOUNDATION.md).

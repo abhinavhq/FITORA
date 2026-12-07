@@ -6,6 +6,7 @@ import '../core/controller.dart';
 import '../design/components.dart';
 import '../design/garment_art.dart';
 import 'workflows.dart';
+import 'creative_lab.dart';
 
 class StudioPage extends StatefulWidget {
   final AppController app;
@@ -82,6 +83,11 @@ class _StudioPageState extends State<StudioPage> {
           spacing: 8,
           runSpacing: 8,
           children: [
+            TextButton.icon(
+              onPressed: () => openCreativeLab(context, app, () {}),
+              icon: const Icon(Icons.shuffle, size: 18),
+              label: const Text('Experiment Lab'),
+            ),
             Chip(
               label: Text(app.guest ? 'Sample flat lay' : 'Editorial flat lay'),
               avatar: const Icon(Icons.layers_outlined, size: 16),

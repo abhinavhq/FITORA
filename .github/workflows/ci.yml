@@ -10,6 +10,7 @@ jobs:
           python-version: '3.12'
       - run: pip install -r backend/requirements.txt
       - run: python tools/sync_catalog.py --check
+      - run: python tools/validate_immersive_assets.py
       - run: python -m pytest backend/tests -q
         env:
           PYTHONPATH: backend

@@ -16,3 +16,7 @@ Font sources: https://github.com/google/fonts/tree/main/ofl/playfairdisplay and 
 
 ## Living Fashion photographs
 `mobile/assets/living/` contains 12 original PNG outputs from the built-in image_gen tool, generated 2026-12-07: editorial-{quiet,street,coastal,vintage}.png and garment-{oxford,trousers,sneakers,knit,jeans,jacket,bag,tee}.png. They are AI-generated fictional editorial/sample imagery, not licensed merchant inventory, actual user garments or evidence of physical fit. No third-party brand/person identity was requested. Original outputs were copied unchanged; Flutter performs display cropping. Generation mode, exact prompts and final file paths are recorded in [LIVING_IMAGE_PROMPTS.json](docs/LIVING_IMAGE_PROMPTS.json). No claim of exclusivity or cleared commercial rights is made. Before commercial release review output rights and branding/likeness; rigged 3D assets require their own provenance.
+
+
+## Infinity additions
+No new raster/merchant/3D content is introduced. The existing original AI-generated editorials and sample images are reused with explicit source/ownership labels in moodboards and experiments. Actual before/after and creative-browser screenshots are saved under docs/screenshots/infinity-*.jpg. The future 3D manifest is empty; typed metadata and file-intake checks are architecture, not distributed models or a working renderer. Independent license/geometry/rig/device review is still required.

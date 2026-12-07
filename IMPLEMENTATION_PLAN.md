@@ -1,3 +1,9 @@
+# Infinity sequencing update
+
+The next creative slice is implemented: universal search, Roulette with locks, metadata-based Remix, named aesthetic fusions, editable moodboards, 79 curated guides and all requested theme names. See docs/INFINITY_MILESTONE.md for scope and limitations. Next independent work is richer creative comparisons/planning and a live two-account cloud validation. Genuine immersive work depends on licensed compatible assets, renderer integration and real devices; no missing integration is replaced by a fake scene. QUALITY_ACCEPTANCE_CRITERIA.md defines measurable gates for all 17 quality categories.
+
+## Earlier sequencing
+
 # Living Fashion milestone sequencing
 
 1. Completed locally: photographic frontend, interactive Style Finder, choice-based results, shared taxonomy, 30 discovery guides, 20 themes and wardrobe/generation regression checks. See docs/LIVING_FASHION.md.

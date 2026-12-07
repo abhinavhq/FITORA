@@ -1,3 +1,9 @@
+# Infinity composition update
+
+Today adds a universal search entry and an obsidian Infinity editorial section. The creative lab prioritizes the actual composition and garment locks, with tune controls in an expandable panel; explanations disclose the rule-based method. Moodboards use varied editorial and garment image sizes with source labels. The hero uses a contained image on wide layouts so full silhouettes remain visible. Thirty-one presets include every requested Infinity theme name while preserving existing selections. Personal accent editing and motion settings remain; other advanced appearance settings are deferred.
+
+## Previous design records
+
 # Living Fashion design update
 
 The signature palette is Porcelain #FAF7F2, Obsidian #141419 and Champagne #D9C3A5. Playfair editorial headlines contrast with Manrope interface text. Photographic stories replace the prior pastel hero; a dark scrim protects white copy. Twenty preset palettes and the personal accent retain live preview/apply/cancel and calculated foreground contrast. All text must grow naturally with accessibility scaling.

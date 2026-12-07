@@ -14,3 +14,9 @@ Before beta: measure p50/p95 frame build/raster times on a physical mid-range An
 
 ## Living Fashion measurement
 The 12 original PNGs total 27,979,732 bytes (26.68 MiB). This is a known delivery-size limitation: files are original generation outputs, with no production image compression/thumbnail pipeline yet. Flutter requests screen images as used; the hero uses a bounded decode width. Release web compilation completed locally in 38.2 seconds for the first Living Fashion build. This is build duration, not runtime performance. No measured phone FPS, GPU memory, p95 load time or network-throttled benchmark is claimed. Before public release create optimized delivery variants, review visual fidelity, bound decoding for thumbnails, and profile low/mid-range Android devices. Genuine 3D needs separate LOD/texture/draw-call and sustained thermal budgets.
+
+
+## Infinity host-engine measurements — 2026-12-07
+Synthetic inventory benchmark under Flutter's Dart test runner, ten measured iterations after warm-up. The first implementation (24 candidates per role, repeated score/identity computation in sort) measured 652.684 ms median / 923.866 ms maximum for 100 items. Precomputing score/identity reduced that to 234.204 / 255.293 ms. A 16-per-role bound reduced a subsequent isolated run to 58.955 / 81.469 ms. The final full regression run measured 74.105 / 94.020 ms for 100-item experiments and 3.393 / 8.914 ms for search across 1,000 synthetic garments plus the guide index. Host load varies; these are medians/maxima, not Android p95 or frame-rate measurements. The candidate cap and ranking method are disclosed in the interface.
+
+Run `flutter test test/creative_performance_test.dart` in mobile to reproduce. Release-browser and physical Android frame/memory/latency profiling are pending. No 60 FPS, VR frame-rate or image-delivery performance is inferred from these host timings.

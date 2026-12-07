@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "groups": [
     {
       "name": "Tops",
@@ -585,6 +585,447 @@
         "t-shirt",
         "trousers",
         "sneakers"
+      ]
+    },
+    {
+      "name": "Old Money",
+      "description": "Use classic tailoring, restrained colors and repeatable combinations. This visual reference does not imply wealth or social standing.",
+      "essentials": [
+        "blazer",
+        "trousers",
+        "loafers"
+      ]
+    },
+    {
+      "name": "Korean Minimalism",
+      "description": "Explore clean layers, relaxed tailoring and a restrained palette. This is one contemporary styling direction, not a definition of Korean clothing.",
+      "essentials": [
+        "shirt",
+        "trousers",
+        "sneakers"
+      ]
+    },
+    {
+      "name": "Retro",
+      "description": "Choose one decade-inspired shape and anchor it with contemporary basics; avoid treating different eras as a single historical uniform.",
+      "essentials": [
+        "shirt",
+        "jeans",
+        "loafers"
+      ]
+    },
+    {
+      "name": "Soft Grunge",
+      "description": "Blend worn-in denim, a soft knit and muted contrast. Distressing is optional; comfort and rewear matter more than new purchases.",
+      "essentials": [
+        "sweater",
+        "jeans",
+        "boots"
+      ]
+    },
+    {
+      "name": "Punk",
+      "description": "Explore contrast, hardware and self-directed layering. Subcultures have distinct histories; styling notes are not claims of membership.",
+      "essentials": [
+        "t-shirt",
+        "leather jacket",
+        "boots"
+      ]
+    },
+    {
+      "name": "Emo",
+      "description": "Try dark denim, expressive tees and a narrow or relaxed silhouette of your choosing. Let accessories personalize the reference.",
+      "essentials": [
+        "t-shirt",
+        "jeans",
+        "sneakers"
+      ]
+    },
+    {
+      "name": "Romantic Academia",
+      "description": "Combine literary-inspired layers with soft colors, fluid shirts and small details. Use lighter layers in warm weather.",
+      "essentials": [
+        "blouse",
+        "cardigan",
+        "skirt"
+      ]
+    },
+    {
+      "name": "Ivy Style",
+      "description": "Layer collegiate-inspired knitwear and tailoring. A shirt, straight trousers and loafers offer an adaptable starting point.",
+      "essentials": [
+        "shirt",
+        "sweater",
+        "loafers"
+      ]
+    },
+    {
+      "name": "Cyberpunk",
+      "description": "Pair a dark base with technical-looking shapes and one sharp accent. Appearance alone does not establish protective or performance properties.",
+      "essentials": [
+        "jacket",
+        "cargo pants",
+        "boots"
+      ]
+    },
+    {
+      "name": "Business Casual",
+      "description": "Balance a tidy shirt or knit with tailored trousers and footwear appropriate to your actual workplace. Dress codes vary.",
+      "essentials": [
+        "shirt",
+        "trousers",
+        "loafers"
+      ]
+    },
+    {
+      "name": "Formalwear",
+      "description": "Coordinate structure, hem lengths and footwear for the event. Check the invitation rather than assuming one universal formal dress code.",
+      "essentials": [
+        "blazer",
+        "trousers",
+        "formal shoes"
+      ]
+    },
+    {
+      "name": "Contemporary Fashion",
+      "description": "Use current-feeling proportions without requiring a trend purchase. Contrast a familiar staple with one unexpected shape.",
+      "essentials": [
+        "shirt",
+        "trousers",
+        "sneakers"
+      ]
+    },
+    {
+      "name": "Normcore",
+      "description": "Build around practical familiar staples and comfortable proportions. An ordinary tee, denim and sneakers can be intentional.",
+      "essentials": [
+        "t-shirt",
+        "jeans",
+        "sneakers"
+      ]
+    },
+    {
+      "name": "Indie",
+      "description": "Mix personal finds, expressive layers and pieces with a story. There is no required brand or single indie uniform.",
+      "essentials": [
+        "shirt",
+        "cardigan",
+        "jeans"
+      ]
+    },
+    {
+      "name": "Coquette",
+      "description": "Experiment with delicate accents, soft contrasts and romantic details. Apply the reference to garments, without assigning personality or gender.",
+      "essentials": [
+        "blouse",
+        "skirt",
+        "ballet flats"
+      ]
+    },
+    {
+      "name": "Balletcore",
+      "description": "Borrow wrap shapes, soft knits and flat shoes as everyday styling references. This does not make clothing suitable for dance training.",
+      "essentials": [
+        "cardigan",
+        "leggings",
+        "ballet flats"
+      ]
+    },
+    {
+      "name": "Athleisure",
+      "description": "Combine athletic-looking pieces with everyday layers. Use verified material information before relying on moisture or weather performance.",
+      "essentials": [
+        "hoodie",
+        "joggers",
+        "sneakers"
+      ]
+    },
+    {
+      "name": "Sporty",
+      "description": "Use easy movement, practical footwear and coordinated separates. Select actual sports equipment based on activity requirements.",
+      "essentials": [
+        "t-shirt",
+        "shorts",
+        "running shoes"
+      ]
+    },
+    {
+      "name": "Skater",
+      "description": "Explore roomy denim, durable-looking layers and low-profile sneakers. A skate-inspired outfit does not replace appropriate protective equipment.",
+      "essentials": [
+        "t-shirt",
+        "jeans",
+        "sneakers"
+      ]
+    },
+    {
+      "name": "Rock-inspired",
+      "description": "Contrast denim or leather textures with a simple tee and grounded footwear. Use pieces you own rather than chasing a costume.",
+      "essentials": [
+        "t-shirt",
+        "leather jacket",
+        "boots"
+      ]
+    },
+    {
+      "name": "Biker",
+      "description": "Experiment with asymmetric outerwear, dark denim and sturdy shapes. Fashion garments are not certified motorcycle protection.",
+      "essentials": [
+        "leather jacket",
+        "jeans",
+        "boots"
+      ]
+    },
+    {
+      "name": "Avant-garde",
+      "description": "Make proportion or structure the focal point. Pair an unusual silhouette with quieter companions to explore balance.",
+      "essentials": [
+        "coat",
+        "trousers",
+        "boots"
+      ]
+    },
+    {
+      "name": "Art-inspired",
+      "description": "Build around a color relationship, composition or texture. Credit a specific artist when using their work; these notes reproduce no artworks.",
+      "essentials": [
+        "shirt",
+        "skirt",
+        "sneakers"
+      ]
+    },
+    {
+      "name": "Traditional Fusion",
+      "description": "Combine personally meaningful regional garments with everyday pieces, respecting their context and avoiding ceremonial misuse.",
+      "essentials": [
+        "kurta",
+        "trousers",
+        "sandals"
+      ]
+    },
+    {
+      "name": "Ethnic Contemporary",
+      "description": "Explore contemporary styling of regional garments with attention to origin and personal context. No single look represents every culture.",
+      "essentials": [
+        "kurta",
+        "nehru jacket",
+        "trousers"
+      ]
+    },
+    {
+      "name": "Gender-neutral fashion",
+      "description": "Choose garments by fit, comfort and expression. No clothing category requires a gender label to be explored.",
+      "essentials": [
+        "shirt",
+        "trousers",
+        "sneakers"
+      ]
+    },
+    {
+      "name": "Experimental fashion",
+      "description": "Try an unfamiliar proportion, color pairing or layer. Keep the experiment reversible and decide what feels useful to you.",
+      "essentials": [
+        "jacket",
+        "skirt",
+        "boots"
+      ]
+    },
+    {
+      "name": "Americana",
+      "description": "Explore denim, workwear references and casual layers. The term covers varied histories rather than one national identity.",
+      "essentials": [
+        "denim jacket",
+        "jeans",
+        "boots"
+      ]
+    },
+    {
+      "name": "Westernwear",
+      "description": "Try a Western-inspired boot or shirt as one accent. Avoid borrowing sacred or culturally specific motifs as decoration.",
+      "essentials": [
+        "shirt",
+        "jeans",
+        "boots"
+      ]
+    },
+    {
+      "name": "Military-inspired",
+      "description": "Use utility pockets, muted colors and functional layers. Do not imply service affiliation or protective capability.",
+      "essentials": [
+        "utility jacket",
+        "cargo pants",
+        "boots"
+      ]
+    },
+    {
+      "name": "Utility Fashion",
+      "description": "Prioritize useful pockets, easy layering and repeat wear. Choose features that support your routine rather than visual complexity alone.",
+      "essentials": [
+        "utility jacket",
+        "cargo pants",
+        "sneakers"
+      ]
+    },
+    {
+      "name": "Monochromatic",
+      "description": "Combine shades within one color family. Texture and value contrast can separate garments without adding another hue.",
+      "essentials": [
+        "shirt",
+        "trousers",
+        "loafers"
+      ]
+    },
+    {
+      "name": "Dopamine Dressing",
+      "description": "Explore colors and combinations you personally enjoy. The name is a styling term, not a promise about mood or brain chemistry.",
+      "essentials": [
+        "t-shirt",
+        "skirt",
+        "sneakers"
+      ]
+    },
+    {
+      "name": "Retro Futurism",
+      "description": "Contrast imagined-future shapes with vintage references. Metallic-looking details can be accents without needing an entirely new wardrobe.",
+      "essentials": [
+        "jacket",
+        "trousers",
+        "boots"
+      ]
+    },
+    {
+      "name": "1970s Fashion",
+      "description": "Explore flared shapes, earthy tones or flowing layers as selected 1970s references. Regional and subcultural dress varied widely.",
+      "essentials": [
+        "shirt",
+        "flared jeans",
+        "boots"
+      ]
+    },
+    {
+      "name": "1980s Fashion",
+      "description": "Try pronounced shoulders, bold color blocks or sport-inspired layers. These are selected references, not a complete historical survey.",
+      "essentials": [
+        "blazer",
+        "jeans",
+        "sneakers"
+      ]
+    },
+    {
+      "name": "1990s Fashion",
+      "description": "Explore straight denim, simple tees and relaxed layers. Choose a specific reference rather than merging every 1990s subculture.",
+      "essentials": [
+        "t-shirt",
+        "straight jeans",
+        "sneakers"
+      ]
+    },
+    {
+      "name": "2000s Fashion",
+      "description": "Play with compact layers, denim and expressive accessories as early-2000s references. Adapt silhouettes to your comfort.",
+      "essentials": [
+        "crop top",
+        "jeans",
+        "sneakers"
+      ]
+    },
+    {
+      "name": "Fairycore",
+      "description": "Combine botanical colors, gentle layers and airy shapes. Natural imagery is inspiration rather than a garment material claim.",
+      "essentials": [
+        "blouse",
+        "skirt",
+        "cardigan"
+      ]
+    },
+    {
+      "name": "Angelcore",
+      "description": "Explore pale tones, soft volume and luminous accents. Treat the theme as a visual mood, without moral or body judgments.",
+      "essentials": [
+        "blouse",
+        "skirt",
+        "ballet flats"
+      ]
+    },
+    {
+      "name": "Royalcore",
+      "description": "Experiment with jewel tones, structured outerwear and ornate-looking details. Everyday interpretation does not require ceremonial clothing.",
+      "essentials": [
+        "coat",
+        "blouse",
+        "trousers"
+      ]
+    },
+    {
+      "name": "Victorian-inspired",
+      "description": "Borrow a high collar, long silhouette or textured layer as a selected reference. Historical accuracy needs sources beyond a styling guide.",
+      "essentials": [
+        "blouse",
+        "maxi skirt",
+        "boots"
+      ]
+    },
+    {
+      "name": "Lolita Fashion",
+      "description": "Explore coordinated volume, modest-length silhouettes and detailed accessories in this Japanese street-fashion tradition; this is fashion, not a sexualized theme.",
+      "essentials": [
+        "blouse",
+        "skirt",
+        "ballet flats"
+      ]
+    },
+    {
+      "name": "Visual Kei",
+      "description": "Explore theatrical layering, contrast and expressive accessories inspired by diverse Japanese music-fashion scenes. Avoid reducing the scenes to one uniform.",
+      "essentials": [
+        "jacket",
+        "trousers",
+        "boots"
+      ]
+    },
+    {
+      "name": "City Pop-inspired",
+      "description": "Try clean casual tailoring and relaxed resort accents as an imagined editorial mood. Music and its visual histories span many styles.",
+      "essentials": [
+        "shirt",
+        "trousers",
+        "loafers"
+      ]
+    },
+    {
+      "name": "Acubi",
+      "description": "Explore muted colors, cropped or fitted base layers and relaxed bottoms as contemporary online styling references.",
+      "essentials": [
+        "t-shirt",
+        "cargo pants",
+        "sneakers"
+      ]
+    },
+    {
+      "name": "Blokecore",
+      "description": "Pair a sports-jersey silhouette with straightforward denim and sneakers. Use verified team merchandise only when ownership or provenance is known.",
+      "essentials": [
+        "t-shirt",
+        "jeans",
+        "sneakers"
+      ]
+    },
+    {
+      "name": "Tenniscore",
+      "description": "Explore polos, pleats and clean footwear as court-inspired everyday styling. Fashion footwear need not be suitable for play.",
+      "essentials": [
+        "polo",
+        "pleated skirt",
+        "sneakers"
+      ]
+    },
+    {
+      "name": "Resortwear",
+      "description": "Combine relaxed layers and breathable fabrics where verified. Match footwear and sun protection to the actual location and activity.",
+      "essentials": [
+        "linen shirt",
+        "shorts",
+        "sandals"
       ]
     }
   ],

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../main.dart';
 import '../design/garment_art.dart';
 import 'today.dart';
+import 'fashion_search.dart';
 import 'wardrobe.dart';
 import 'studio.dart';
 import 'discovery.dart';
@@ -63,6 +64,12 @@ class _AtelierShellState extends ConsumerState<AtelierShell> {
             ),
           ),
           actions: [
+            IconButton(
+              tooltip: "Universal fashion search",
+              onPressed: () =>
+                  openFashionSearch(context, app, () => navigate(2)),
+              icon: const Icon(Icons.search),
+            ),
             if (app.guest)
               Padding(
                 padding: const EdgeInsets.only(right: 8),
