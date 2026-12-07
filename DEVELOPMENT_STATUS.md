@@ -1,3 +1,9 @@
+# FITORA — current status
+
+Updated 2026-12-07. The Living Fashion frontend/catalog milestone is implemented; the complete immersive roadmap is unfinished. See [current implementation and verification](docs/LIVING_FASHION.md). Current local checks: 25 backend tests and 31 Flutter tests passed, analyzer has no errors/warnings, release web build passed. Cloud migrations and live services remain unverified.
+
+## Historical 3.0 baseline
+
 # FITORA 3.0 development status
 Updated 2026-12-06. The first user-facing 3.0 milestone is implemented. The full roadmap and production beta are not complete.
 
@@ -9,7 +15,7 @@ Updated 2026-12-06. The first user-facing 3.0 milestone is implemented. The full
 - Searchable wardrobe with editorial/compact views, category and favorites filters, archive, manual add/edit/delete and clothing details.
 - Interactive 2D flat-lay Studio: add pieces, position by drag, scale, rotation, layer ordering, removal, automatic layout, undo/redo, draft autosave, outfit naming/save and actual canvas PNG export via native share/download support.
 - Guest outfit generation uses the current sample inventory deterministically. Real accounts call the existing backend generator and save using actual clothing identifiers.
-- Fourteen named themes and a custom accent palette, global live preview, cancel/apply, persistence, system synchronization and reduced-motion handling.
+- Fourteen named themes (expanded to twenty in the Living Fashion milestone) and a custom accent palette, global live preview, cancel/apply, persistence, system synchronization and reduced-motion handling.
 - Editable onboarding preferences, selection-based Style DNA, actual inventory category counts, saved outfit compositions, six original discovery stories and follow/unfollow preferences.
 - Preserved real authentication with secure session storage; added registration/reset email UI. Camera/gallery photo workflow, consent, AI attribute review, Fit Check results/history/deletion, working-photo cleanup and retry queue. These live paths require credentials for verification.
 - New private signed-image URL endpoint and constrained Studio draft API. Second migration adds RLS-protected documents, SQL reference validation and draft export.

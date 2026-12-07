@@ -9,6 +9,10 @@
 | Manrope | Google Fonts / SIL Open Font License, bundled Manrope-OFL.txt | Offline functional typography |
 | User clothing photographs | Uploaded by the user, private Storage | Actual garment imagery; no training authorization implied |
 
-No external fashion photography, merchant catalogs, avatar rigs, Rive/Lottie files or 3D assets have been bundled at this milestone. Do not imply representative illustration is an exact replica or physical fit preview. Future assets must include origin, license, attribution, file hash, triangle count, texture sizes and Android performance results before shipping.
+No merchant catalogs, avatar rigs, Rive/Lottie files or 3D assets have been bundled. The new photographic assets below supersede the original illustration-only guest presentation. Do not imply representative illustration is an exact replica or physical fit preview. Future assets must include origin, license, attribution, file hash, triangle count, texture sizes and Android performance results before shipping.
 
 Font sources: https://github.com/google/fonts/tree/main/ofl/playfairdisplay and https://github.com/google/fonts/tree/main/ofl/manrope . The binaries are unmodified and their licenses ship with the app.
+
+
+## Living Fashion photographs
+`mobile/assets/living/` contains 12 original PNG outputs from the built-in image_gen tool, generated 2026-12-07: editorial-{quiet,street,coastal,vintage}.png and garment-{oxford,trousers,sneakers,knit,jeans,jacket,bag,tee}.png. They are AI-generated fictional editorial/sample imagery, not licensed merchant inventory, actual user garments or evidence of physical fit. No third-party brand/person identity was requested. Original outputs were copied unchanged; Flutter performs display cropping. Generation mode, exact prompts and final file paths are recorded in [LIVING_IMAGE_PROMPTS.json](docs/LIVING_IMAGE_PROMPTS.json). No claim of exclusivity or cleared commercial rights is made. Before commercial release review output rights and branding/likeness; rigged 3D assets require their own provenance.

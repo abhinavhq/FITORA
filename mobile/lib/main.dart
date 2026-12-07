@@ -63,7 +63,7 @@ class _FitoraAppState extends ConsumerState<FitoraApp> {
     return AnimatedBuilder(
       animation: app,
       builder: (context, child) => MaterialApp.router(
-        title: 'FITORA — Your style. Your world.',
+        title: 'FITORA — Fashion Without Limits.',
         debugShowCheckedModeBanner: false,
         routerConfig: router,
         themeAnimationDuration: app.motionReduced

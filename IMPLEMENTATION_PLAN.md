@@ -1,3 +1,13 @@
+# Living Fashion milestone sequencing
+
+1. Completed locally: photographic frontend, interactive Style Finder, choice-based results, shared taxonomy, 30 discovery guides, 20 themes and wardrobe/generation regression checks. See docs/LIVING_FASHION.md.
+2. Next: real Supabase third-migration execution, two-account cloud tests, richer preference dataset and image delivery optimization.
+3. Genuine 3D: licensed model/garment assets, renderer adapter and one working dressed-avatar slice, measured on Android.
+4. Specialized try-on: consented asynchronous provider, honest outputs/limitations, retention and deletion verification.
+5. Optional AR/VR: runtime capabilities, platform permission handling and physical device/headset testing.
+
+## Earlier roadmap
+
 # FITORA 3.0 implementation plan
 
 ## Milestone 1 — immediately usable fashion workspace

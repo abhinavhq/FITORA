@@ -1,3 +1,4 @@
+import 'fashion_catalog.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -18,6 +19,7 @@ class AppController extends ChangeNotifier {
     guest = !configured || Supabase.instance.client.auth.currentSession == null;
     restoreWorkspace();
   }
+  StyleChoices? styleChoices;
   List<Garment> wardrobe = [];
   List<SavedLook> saved = [];
   List<CanvasPiece> pieces = [];
@@ -61,6 +63,7 @@ class AppController extends ChangeNotifier {
   }
 
   void restoreWorkspace() {
+    styleChoices = null;
     wardrobe = guest ? [...sampleWardrobe] : [];
     saved = [];
     pieces = [];
@@ -89,6 +92,9 @@ class AppController extends ChangeNotifier {
       occasions = prefs.getStringList(key('occasions')) ?? [];
       fits = prefs.getStringList(key('fits')) ?? [];
       displayName = prefs.getString(key('name')) ?? '';
+      final choices = prefs.getString(key('styleFinder'));
+      if (choices != null)
+        styleChoices = StyleChoices.fromJson(jsonDecode(choices));
     } catch (_) {
       error =
           'A local draft could not be restored. Your server wardrobe has not been changed.';
@@ -124,7 +130,14 @@ class AppController extends ChangeNotifier {
       final p = profile.first['preferences'];
       displayName = p['display_name'] ?? '';
       aesthetics = List<String>.from(p['aesthetics'] ?? []);
+      colors = List<String>.from(p['colors'] ?? []);
+      fits = List<String>.from(p['fits'] ?? []);
+      occasions = List<String>.from(p['occasions'] ?? []);
     }
+    final finder = await api.get('/style-finder');
+    styleChoices = StyleChoices.fromJson(
+      Map<String, dynamic>.from(finder['state']),
+    );
     final restored = prefs.getString(key('draft'));
     if (restored == null) {
       final drafts = await api.get('/studio/draft');
@@ -234,10 +247,27 @@ class AppController extends ChangeNotifier {
         }))['outfits'],
       );
     final items = wardrobe.where((g) => !g.archived).toList();
-    final tops = items.where((g) => g.group == 'Tops'),
-        bottoms = items.where((g) => g.group == 'Bottoms'),
-        shoes = items.where((g) => g.group == 'Shoes');
+    final tops = items.where((g) => FashionCatalog.role(g.category) == 'top'),
+        bottoms = items.where(
+          (g) => FashionCatalog.role(g.category) == 'bottom',
+        ),
+        shoes = items.where(
+          (g) => FashionCatalog.role(g.category) == 'footwear',
+        );
     final combinations = <Map<String, dynamic>>[];
+    for (final dress in items.where(
+      (g) => FashionCatalog.role(g.category) == 'one_piece',
+    )) {
+      for (final shoe in shoes) {
+        combinations.add({
+          'name': '$occasion, considered',
+          'item_ids': [dress.id, shoe.id],
+          'explanation':
+              'A one-piece and footwear combination from your current workspace.',
+        });
+        if (combinations.length == 5) return combinations;
+      }
+    }
     for (final top in tops) {
       for (final bottom in bottoms) {
         for (final shoe in shoes) {
@@ -408,6 +438,41 @@ class AppController extends ChangeNotifier {
     }.entries) {
       await prefs.setStringList(key(entry.key), entry.value);
     }
+    notifyListeners();
+  }
+
+  Future<void> saveStyleChoices(
+    StyleChoices state, {
+    bool apply = false,
+  }) async {
+    if (!guest)
+      await api.put('/style-finder', {
+        'state': state.toJson(),
+        'apply_profile': apply,
+      });
+    await prefs.setString(key('styleFinder'), jsonEncode(state.toJson()));
+    styleChoices = state;
+    if (apply && state.enabled) {
+      aesthetics = state.scores.take(3).map((s) => s.name).toList();
+      colors = List.of(state.colors);
+      fits = List.of(state.fits);
+      occasions = List.of(state.occasions);
+      for (final e in {
+        'aesthetics': aesthetics,
+        'colors': colors,
+        'fits': fits,
+        'occasions': occasions,
+      }.entries) {
+        await prefs.setStringList(key(e.key), e.value);
+      }
+    }
+    notifyListeners();
+  }
+
+  Future<void> resetStyleChoices() async {
+    if (!guest) await api.delete('/style-finder');
+    await prefs.remove(key('styleFinder'));
+    styleChoices = null;
     notifyListeners();
   }
 

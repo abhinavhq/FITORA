@@ -1,3 +1,11 @@
+# Living Fashion design update
+
+The signature palette is Porcelain #FAF7F2, Obsidian #141419 and Champagne #D9C3A5. Playfair editorial headlines contrast with Manrope interface text. Photographic stories replace the prior pastel hero; a dark scrim protects white copy. Twenty preset palettes and the personal accent retain live preview/apply/cancel and calculated foreground contrast. All text must grow naturally with accessibility scaling.
+
+Four editorials and eight sample garment photographs are AI-generated and labeled. Actual wardrobe uploads take precedence; illustration fallback is explicit. Avoid implying merchant availability, ownership or exact physical fit. See ASSET_MANIFEST.md.
+
+## Earlier component foundations
+
 # Fashion in Motion
 
 FITORA 3.0 pairs bundled Playfair Display editorial headings with Manrope functional text. The default canvas is warm #FFF9F5, ink #201C2C, lavender #B9A7F8, blush #F5B8D0, peach #FFD0B5, mint #B5E8D5 and primary action #5946C8. Midnight Atelier uses #101018/#191925 with lavender #A89AFF. Theme definitions centralize canvas, surface, text, muted text, primary and decorative colors.
@@ -8,4 +16,4 @@ Original garment illustrations are created with Flutter vector painting and expl
 
 Reusable design surfaces: brand mark/wordmark, editorial section heading, pill action, garment art, clothing card, outfit composition, empty state, theme swatch and dock navigation. An internal gallery exposes real components for review. Every visible action either performs its task or clearly describes an unavailable integration.
 
-Theme Studio includes fourteen named palettes and a custom accent palette. Preview applies actual tokens globally; cancel restores the prior selection, apply saves it. System mode selects Editorial Dream or Midnight Atelier by device brightness. Arbitrary accents derive readable foregrounds using calculated luminance.
+Theme Studio includes twenty named palettes and a custom accent palette. Preview applies actual tokens globally; cancel restores the prior selection, apply saves it. System mode selects Editorial Dream or Midnight Atelier by device brightness. Arbitrary accents derive readable foregrounds using calculated luminance.

@@ -1,3 +1,4 @@
+import 'fashion_catalog.dart';
 import 'package:flutter/material.dart';
 
 Color garmentColor(String name) => switch (name.toLowerCase()) {
@@ -63,28 +64,7 @@ class Garment {
     archived: archived ?? this.archived,
     formality: formality,
   );
-  String get group => switch (category) {
-    'shirt' ||
-    't-shirt' ||
-    'polo' ||
-    'sweater' ||
-    'hoodie' ||
-    'cardigan' ||
-    'tank' => 'Tops',
-    'jeans' ||
-    'trousers' ||
-    'shorts' ||
-    'skirt' ||
-    'cargo pants' ||
-    'joggers' => 'Bottoms',
-    'sneakers' ||
-    'boots' ||
-    'loafers' ||
-    'sandals' ||
-    'formal shoes' => 'Shoes',
-    'jacket' || 'coat' || 'blazer' => 'Layers',
-    _ => 'Accessories',
-  };
+  String get group => FashionCatalog.group(category);
 }
 
 const sampleWardrobe = [

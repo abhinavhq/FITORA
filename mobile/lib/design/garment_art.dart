@@ -2,7 +2,21 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../core/models.dart';
 
-/// Original 2D vector garment illustration. Never represented as a 3D replica.
+String? samplePhoto(Garment garment) {
+  if (garment.imagePath != null || garment.imageUrl != null) return null;
+  for (final sample in sampleWardrobe) {
+    if (sample.id == garment.id &&
+        sample.category == garment.category &&
+        sample.color == garment.color) {
+      final name = garment.id.replaceFirst('sample-', '');
+      final file = {'shirt': 'oxford', 'shoes': 'sneakers'}[name] ?? name;
+      return 'assets/living/garment-$file.png';
+    }
+  }
+  return null;
+}
+
+/// Photograph when available, explicit illustration fallback otherwise.
 class GarmentArt extends StatelessWidget {
   final Garment garment;
   final double? size;
@@ -10,7 +24,11 @@ class GarmentArt extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     label:
-        '${garment.name}, ${garment.color} ${garment.category}${garment.imageUrl == null ? ', illustration' : ''}',
+        '${garment.name}, ${garment.color} ${garment.category}${garment.imageUrl != null
+            ? ', photograph'
+            : samplePhoto(garment) != null
+            ? ', AI-generated sample photograph'
+            : ', illustration'}',
     image: true,
     child: SizedBox(
       width: size,
@@ -25,6 +43,8 @@ class GarmentArt extends StatelessWidget {
                   ? child
                   : const Center(child: CircularProgressIndicator()),
             )
+          : samplePhoto(garment) != null
+          ? Image.asset(samplePhoto(garment)!, fit: BoxFit.contain)
           : CustomPaint(painter: _GarmentPainter(garment)),
     ),
   );

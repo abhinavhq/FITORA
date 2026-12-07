@@ -26,3 +26,9 @@ Midnight Atelier used white text on its light lavender primary button, creating 
 
 ## Verification limits
 Supabase and AI configuration is still missing or placeholder locally. No live account creation, two-account RLS validation, private photograph upload, cloud draft sync or real vision inference was tested. Physical Android camera, native PNG sharing, release signing, subscriptions and performance profiling remain pending. This session verifies implemented guest functionality and the existing mocked API-boundary test suite, not a production release.
+
+
+## Living Fashion — 2026-12-07
+25 backend tests passed; 31 Flutter tests passed. New coverage checks known category aliases/traditional roles/custom preservation, active dress-plus-shoe combinations, no-data/pass/skip/disabled scoring, deterministic normalized shares, validated/authenticated style state endpoints, guest persistence with explicit apply/reset, and the real finder reveal interaction. Existing Studio and wardrobe regression tests passed, including 390px/140% text scaling and theme contrast for all 20 presets.
+
+Analyzer exit 0 with --no-fatal-infos, no errors or warnings; informational SDK deprecations and style notices remain. Release web build succeeded. Actual browser journey on an isolated origin verified two editorial likes, one pass and one skip, cream/blue, Tailored and Work selections; calculated 28.6/28.6/28.6/14.3 preference shares; apply success and profile persistence after reload. User's existing 5173 workspace was not used for test data. No live Supabase migration or authenticated/cloud round trip was executed; CI build and physical Android testing are distinct gates.

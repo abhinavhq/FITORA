@@ -10,3 +10,7 @@ This milestone has functional verification, not a physical-device performance ce
 - Phone layout at 390 logical pixels and 140% text scaling is widget-tested. This is not a substitute for real Android accessibility and performance testing.
 
 Before beta: measure p50/p95 frame build/raster times on a physical mid-range Android device using Flutter DevTools, startup to interactive, image decode memory, 100-item wardrobe scrolling, offline recovery and upload latency. Set a device-specific baseline before claiming 60 FPS. Before any 3D activation, record asset triangles, texture memory, load time, camera interaction frame times, thermal behavior and 2D fallback.
+
+
+## Living Fashion measurement
+The 12 original PNGs total 27,979,732 bytes (26.68 MiB). This is a known delivery-size limitation: files are original generation outputs, with no production image compression/thumbnail pipeline yet. Flutter requests screen images as used; the hero uses a bounded decode width. Release web compilation completed locally in 38.2 seconds for the first Living Fashion build. This is build duration, not runtime performance. No measured phone FPS, GPU memory, p95 load time or network-throttled benchmark is claimed. Before public release create optimized delivery variants, review visual fidelity, bound decoding for thumbnails, and profile low/mid-range Android devices. Genuine 3D needs separate LOD/texture/draw-call and sustained thermal budgets.

@@ -9,3 +9,11 @@ Guest mode is an explicitly labeled local sample workspace, never a fallback tha
 Studio is a real 2D flat-lay editor: normalized coordinates, position, scale, rotation, layer order, undo/redo and debounced draft persistence. PNG export captures the actual Flutter canvas. It makes no claims about physical fit or 3D reconstruction. A later isolated GLB viewer will require a licensed asset catalog and physical Android testing before activation.
 
 Supabase remains the source of truth for private wardrobe data. Versioned migrations add Studio drafts and settings with ownership policies. Private image URLs are signed with the user's token; provider keys remain server-only. Current open release gates remain documented in DEVELOPMENT_STATUS.md.
+
+
+## Living Fashion catalog and preference boundary
+`backend/app/data/fashion_catalog.json` is canonical. `python tools/sync_catalog.py` emits the committed Dart map; CI runs `--check`. Category role overrides allow regional garments and one-pieces without deleting unknown custom categories. Inventory generation retains real item identifiers only and bounds returned candidates.
+
+`StyleChoices` is a typed workspace document, separate from manually applied profile preferences. Client and backend implement the same transparent scoring contract. `PUT /api/v1/style-finder` validates known look IDs/options; the invoker RPC atomically upserts owner-scoped JSON and optionally merges profile keys. Reset deletes only the exploration document. Privacy exports include it. RLS/auth remain required, with no service-role access in the client.
+
+Future immersive boundary: keep wardrobe IDs and scene selections in Flutter/domain services, pass only versioned scene/asset identifiers to a renderer adapter, and return camera/selection events. Renderer assets need provenance, scale, rig/skin compatibility, garment attachment data, LODs and memory budgets. A renderer failure must return to the working 2D Studio; a WebView model viewer must never be labeled headset VR. Specialized try-on is an asynchronous consented private-image job (upload, provider adapter, status, expiring result, deletion), separate from inventory recognition. No provider or renderer is wired yet; avoid placeholder success responses.

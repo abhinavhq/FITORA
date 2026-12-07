@@ -1,3 +1,4 @@
+import '../core/fashion_catalog.dart';
 import 'package:flutter/material.dart';
 import '../core/controller.dart';
 import '../core/models.dart';
@@ -53,11 +54,7 @@ Future<bool> editGarment(
                       'AI suggestion · confidence ${((recognized['confidence'] as num) * 100).round()}%\nReview and correct every attribute before saving.\n${recognized['notes'] ?? ''}',
                     ),
                   ),
-                for (final field in [
-                  (name, 'Name'),
-                  (category, 'Category'),
-                  (color, 'Color'),
-                ])
+                for (final field in [(name, 'Name'), (color, 'Color')])
                   Padding(
                     padding: const EdgeInsets.only(bottom: 14),
                     child: TextFormField(
@@ -69,6 +66,28 @@ Future<bool> editGarment(
                       decoration: InputDecoration(labelText: field.$2),
                     ),
                   ),
+                Autocomplete<String>(
+                  initialValue: TextEditingValue(text: category.text),
+                  optionsBuilder: (value) => FashionCatalog.categories
+                      .where((s) => s.contains(value.text.toLowerCase()))
+                      .take(8),
+                  onSelected: (s) => category.text = s,
+                  fieldViewBuilder: (c, controller, focus, onSubmit) =>
+                      TextFormField(
+                        controller: controller,
+                        focusNode: focus,
+                        maxLength: 80,
+                        decoration: const InputDecoration(
+                          labelText: 'Category',
+                          helperText:
+                              'Choose a suggestion or enter your own category.',
+                        ),
+                        onChanged: (s) => category.text = s,
+                        validator: (s) => s == null || s.trim().isEmpty
+                            ? 'Please enter a category.'
+                            : null,
+                      ),
+                ),
                 const Text('Occasion formality'),
                 Slider(
                   value: formality.toDouble(),
@@ -170,7 +189,9 @@ Future<void> showGarment(
             const SizedBox(height: 14),
             Text(
               garment.imagePath == null
-                  ? 'Original illustration · Add a photograph in your private wardrobe to see your actual piece.'
+                  ? samplePhoto(garment) != null
+                        ? 'AI-generated sample photograph · inspiration, not an owned item.'
+                        : 'Illustration · Add a photograph in your private wardrobe to see your actual piece.'
                   : 'Your clothing photograph · privately stored',
             ),
             const SectionTitle('Make it part of something'),

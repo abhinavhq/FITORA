@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../core/controller.dart';
 import '../design/components.dart';
 import 'workflows.dart';
+import 'style_finder.dart';
 
 class TodayPage extends StatelessWidget {
   final AppController app;
@@ -11,7 +12,6 @@ class TodayPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = app.palette(Theme.of(context).brightness),
         text = Theme.of(context).textTheme;
-    final garments = app.wardrobe.where((g) => !g.archived).take(3).toList();
     return ListView(
       key: const PageStorageKey('today-scroll'),
       padding: const EdgeInsets.fromLTRB(24, 8, 24, 28),
@@ -31,115 +31,84 @@ class TodayPage extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 20),
-        LayoutBuilder(
-          builder: (context, box) {
-            final wide = box.maxWidth > 680;
-            final copy = Padding(
-              padding: const EdgeInsets.all(28),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Eyebrow(
-                    app.guest
-                        ? 'YOUR SAMPLE STYLE WORLD'
-                        : 'A WARDROBE OF POSSIBILITIES',
-                    color: const Color(0xFF514270),
-                  ),
-                  const SizedBox(height: 18),
-                  Text(
-                    'A little more\nyou.',
-                    style: text.displayLarge?.copyWith(
-                      color: const Color(0xFF30233F),
-                      fontSize: wide ? 66 : 52,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  const Text(
-                    'New combinations. Unexpected favorites.\nA creative space for your everyday style.',
-                    style: TextStyle(
-                      color: Color(0xFF62536C),
-                      height: 1.6,
-                      fontSize: 14,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  FilledButton.icon(
-                    onPressed: () =>
-                        generateLooks(context, app, () => navigate(2)),
-                    icon: const Icon(Icons.auto_awesome, size: 18),
-                    label: const Text('Find my next outfit'),
-                  ),
-                ],
+        Stack(
+          children: [
+            Positioned.fill(
+              child: Image.asset(
+                'assets/living/editorial-quiet.png',
+                fit: BoxFit.cover,
+                alignment: Alignment.centerRight,
+                cacheWidth: 1200,
               ),
-            );
-            final art = SizedBox(
-              height: wide ? 390 : 300,
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    child: LookComposition(
-                      garments,
-                      background: Colors.transparent,
-                    ),
+            ),
+            const Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [Color(0xEE101014), Color(0x77101014)],
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
                   ),
-                  const Positioned(
-                    right: 16,
-                    bottom: 14,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: Color(0xFFECE7F4),
-                        borderRadius: BorderRadius.all(Radius.circular(20)),
-                      ),
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 8,
-                        ),
-                        child: Text(
-                          'a fresh point of view ✧',
-                          style: TextStyle(
-                            color: Color(0xFF514270),
-                            fontSize: 12,
-                          ),
-                        ),
+                ),
+              ),
+            ),
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 520),
+              child: Padding(
+                padding: const EdgeInsets.all(28),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    const Eyebrow(
+                      'THE LIVING FASHION EDIT',
+                      color: Colors.white,
+                    ),
+                    const SizedBox(height: 20),
+                    Text(
+                      'Fashion\nwithout limits.',
+                      style: text.displayLarge?.copyWith(
+                        color: Colors.white,
+                        fontSize: 54,
                       ),
                     ),
-                  ),
-                ],
-              ),
-            );
-            return Container(
-              clipBehavior: Clip.antiAlias,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(32),
-                gradient: const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    Color(0xFFE6DEFA),
-                    Color(0xFFF7E5E6),
-                    Color(0xFFFFEBD8),
+                    const SizedBox(height: 16),
+                    const Text(
+                      'Discover yourself through style.',
+                      style: TextStyle(color: Colors.white, fontSize: 16),
+                    ),
+                    const SizedBox(height: 24),
+                    FilledButton.icon(
+                      onPressed: () => openStyleFinder(context, app),
+                      icon: const Icon(Icons.explore_outlined),
+                      label: const Text('Find My Style'),
+                    ),
+                    TextButton(
+                      onPressed: () =>
+                          generateLooks(context, app, () => navigate(2)),
+                      child: const Text(
+                        'Build an outfit from my wardrobe →',
+                        style: TextStyle(color: Colors.white),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    const Text(
+                      'AI-generated editorial · inspiration, not owned items',
+                      style: TextStyle(color: Colors.white, fontSize: 10),
+                    ),
                   ],
                 ),
               ),
-              child: wide
-                  ? Row(
-                      children: [
-                        Expanded(child: copy),
-                        Expanded(child: art),
-                      ],
-                    )
-                  : Column(children: [copy, art]),
-            );
-          },
+            ),
+          ],
         ),
         if (app.guest)
           Padding(
             padding: const EdgeInsets.only(top: 12),
             child: Text(
-              'GUEST EXPLORATION · Original garment illustrations. Sample items are not your personal wardrobe.',
-              style: text.bodySmall?.copyWith(fontSize: 10, height: 1.5),
+              'GUEST EXPLORATION · AI-generated sample garment photographs. Samples are not your personal wardrobe.',
+              style: text.bodySmall,
             ),
           ),
         const SectionTitle('Your style, in motion'),

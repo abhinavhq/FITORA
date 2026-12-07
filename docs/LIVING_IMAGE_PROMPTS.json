@@ -1,0 +1,179 @@
+{
+  "mode": "built-in image_gen",
+  "label": "AI-generated editorial and representative sample imagery",
+  "prompts": [
+    [
+      "quiet",
+      "Use case: photorealistic-natural. Asset type: original fashion editorial photograph for FITORA mobile app, not a UI mockup. Create a luxury contemporary fashion campaign photograph: two adult fashion models with inclusive and distinct appearances in considered neutral tailoring, one in a sculptural cream blazer with black wide leg trousers and one in a charcoal relaxed jacket with ivory trousers, walking naturally through a sunlit limestone architectural courtyard. Realistic woven fabric, subtle garment folds, detailed seams, clean leather shoes. Full body outfits visible, elegant candid movement, quiet confident editorial art direction, warm porcelain, obsidian and champagne palette. Portrait 4:5 composition suitable for cropping into wide and tall app hero panels, subjects in center-right with useful darker architectural negative space to the left for independently rendered UI copy. Natural film color, soft directional late afternoon light, sophisticated not flashy. No logos, no lettering, no watermark, no product listings, no app interface."
+    ],
+    [
+      "street",
+      "Use case: photorealistic-natural. Asset type: original fashion editorial, full-body portrait 4:5. One adult androgynous fashion model in oversized charcoal cotton tee, navy wide-leg denim with realistic stitching, silver chain and substantial off-white sneakers, contemporary concrete city setting with bold architectural shadows. Realistic human features and fabric folds, subtly gritty magazine photography, natural confident stance, entire outfit and shoes visible. Tasteful streetwear, no logos, no text, no watermark, no UI. Clearly original fictional campaign subject."
+    ],
+    [
+      "coastal",
+      "Use case: photorealistic-natural. Asset type: original fashion editorial full-body portrait 4:5. One adult woman with short dark hair in an open pale-blue linen shirt over a cream tank, flowing natural ivory trousers, simple tan leather sandals and a woven tote. Sunlit whitewashed coastal architecture, windswept subtle fabric movement, realistic linen weave and garment folds. Premium magazine photography, relaxed natural posture, entire outfit including footwear visible. Porcelain, ice blue and sand colors. No logos, no lettering, no watermark, no UI."
+    ],
+    [
+      "vintage",
+      "Use case: photorealistic-natural. Asset type: original fashion editorial full-body portrait 4:5. One adult man with medium brown skin in a rich brown worn leather jacket over an ecru knit polo, dark pleated trousers and black leather loafers. Quiet vintage bookshop exterior with warm wooden doorway and stone sidewalk, subtle analog film texture, realistic leather grain, ribbed knit and seams, considered relaxed styling. Natural pose, entire outfit including shoes visible. Refined editorial photography. No readable signage, logos, text, watermark, or UI."
+    ],
+    [
+      "oxford",
+      "Use case: product-mockup. Asset type: original clothing catalog photograph, square composition. One unbranded pale-blue cotton Oxford button-down shirt, fully visible front view, laid naturally with subtle volume and authentic folds on a clean warm porcelain seamless studio background. Realistic woven cotton texture, neat collar, mother-of-pearl-like buttons, chest pocket, soft directional shadow. Centered garment with generous even margin all around, no other objects, no hanger, no person, no text, logo or watermark. Premium clothing photography, not an illustration or 3D render."
+    ],
+    [
+      "trousers",
+      "Use case: product-mockup. Asset type: original clothing catalog photograph, square composition. One unbranded pair of relaxed ivory pleated trousers, fully visible from waistband to hems, front view naturally laid on a clean warm porcelain seamless studio background. Realistic cotton twill texture, front pleats, belt loops, fine seams and soft garment folds. Centered with generous even margin, premium natural soft studio light and subtle shadows. No person, other objects, text, logos, watermark, illustration or visible tags."
+    ],
+    [
+      "sneakers",
+      "Use case: product-mockup. Asset type: original clothing catalog photograph, square composition. One pair of unbranded minimalist off-white leather low-top sneakers, both shoes entirely visible in a tasteful three-quarter arrangement on a clean warm porcelain seamless background. Realistic supple leather grain, stitched panels, cotton laces and rubber soles, soft directional studio shadow. Centered with generous even margin, luxury product photography. No person, props, logos, text, watermark, or illustration."
+    ],
+    [
+      "knit",
+      "Use case: product-mockup. Original premium clothing photograph, square composition. A single unbranded lavender rib-knit crewneck sweater, full front view, natural slight folds and true wool-like knit stitch detail, laid centered on warm porcelain seamless background with generous margins and a soft directional shadow. No person, text, logo, tag, hanger, or other objects. Real textile photography, not illustration."
+    ],
+    [
+      "jeans",
+      "Use case: product-mockup. Original premium garment photograph, square. Single pair of unbranded deep navy straight-leg jeans fully visible waistband to hems, front view laid on warm porcelain seamless background, authentic denim grain and stitching, waistband details, natural subtle folds. Centered generous margins, soft editorial studio light. No person, text, logo, hanger or props. Not an illustration."
+    ],
+    [
+      "jacket",
+      "Use case: product-mockup. Original clothing catalog photograph, square. Single unbranded sage green utility field jacket with collar, buttons and patch pockets, entirely visible front view on warm porcelain seamless background. Realistic matte cotton weave, crisp seams and natural soft volume. Centered with generous margins and soft studio shadows. No person, hanger, text, logos, other items or watermark. Realistic textile photography."
+    ],
+    [
+      "bag",
+      "Use case: product-mockup. Original premium accessory photograph, square. One unbranded small warm brown leather city handbag with a curved handle and restrained brass clasp, three-quarter front view, realistic fine leather grain and seams, soft natural volume. Centered on warm porcelain seamless background with generous margin, soft directional studio shadow. No person, text, logo, tags, watermark or other objects. Refined realistic product photograph."
+    ],
+    [
+      "tee",
+      "Use case: product-mockup. Original clothing catalog photograph, square. One unbranded charcoal black short-sleeve crewneck t-shirt entirely visible front view laid on a warm porcelain seamless background. Authentic cotton jersey grain, natural garment folds, clean collar and subtle seams, soft directional studio light, centered with generous margins. No person, hanger, logos, text, tags, watermark or other objects. Real fabric photography, not illustration."
+    ]
+  ],
+  "paths": [
+    "mobile/assets/living/editorial-coastal.png",
+    "mobile/assets/living/editorial-quiet.png",
+    "mobile/assets/living/editorial-street.png",
+    "mobile/assets/living/editorial-vintage.png",
+    "mobile/assets/living/garment-bag.png",
+    "mobile/assets/living/garment-jacket.png",
+    "mobile/assets/living/garment-jeans.png",
+    "mobile/assets/living/garment-knit.png",
+    "mobile/assets/living/garment-oxford.png",
+    "mobile/assets/living/garment-sneakers.png",
+    "mobile/assets/living/garment-tee.png",
+    "mobile/assets/living/garment-trousers.png"
+  ],
+  "assets": [
+    {
+      "path": "mobile/assets/living/editorial-coastal.png",
+      "bytes": 2486958,
+      "sha256": "1f940a3e838f1576308608d115b432344ef8e299c671ceab122664df7768272f",
+      "width": 1122,
+      "height": 1402,
+      "source": "built-in image_gen",
+      "label": "AI-generated fictional editorial/sample photograph"
+    },
+    {
+      "path": "mobile/assets/living/editorial-quiet.png",
+      "bytes": 2170504,
+      "sha256": "7a4336d465b3ed5254f3c1c76408e47e471efddc42ac2436147a063adc7ca5d6",
+      "width": 1122,
+      "height": 1402,
+      "source": "built-in image_gen",
+      "label": "AI-generated fictional editorial/sample photograph"
+    },
+    {
+      "path": "mobile/assets/living/editorial-street.png",
+      "bytes": 2544243,
+      "sha256": "f8a7c78ff0360d2baa91c2cb9b28a99435ac2e28d39ddb37f6b06e6f163d511a",
+      "width": 1122,
+      "height": 1402,
+      "source": "built-in image_gen",
+      "label": "AI-generated fictional editorial/sample photograph"
+    },
+    {
+      "path": "mobile/assets/living/editorial-vintage.png",
+      "bytes": 2957879,
+      "sha256": "1b3ae8214991547dddad3dd2df305f291fb21fd69ac1bef5ed035eac1fe0fcf6",
+      "width": 1122,
+      "height": 1402,
+      "source": "built-in image_gen",
+      "label": "AI-generated fictional editorial/sample photograph"
+    },
+    {
+      "path": "mobile/assets/living/garment-bag.png",
+      "bytes": 2180898,
+      "sha256": "5577e544fee1836059015da21dd36436561f943ddce9ed9c967ac04ac20f4376",
+      "width": 1254,
+      "height": 1254,
+      "source": "built-in image_gen",
+      "label": "AI-generated fictional editorial/sample photograph"
+    },
+    {
+      "path": "mobile/assets/living/garment-jacket.png",
+      "bytes": 2327276,
+      "sha256": "a86710b751354aa1239faf39d2ecb38d5a8f7f1f2d553522746ce17cef902d4c",
+      "width": 1254,
+      "height": 1254,
+      "source": "built-in image_gen",
+      "label": "AI-generated fictional editorial/sample photograph"
+    },
+    {
+      "path": "mobile/assets/living/garment-jeans.png",
+      "bytes": 2080211,
+      "sha256": "b12cffdaa64307ada2029bfcd8cdd6ef0f4589bae0011792adcd5d3bb41f3287",
+      "width": 1254,
+      "height": 1254,
+      "source": "built-in image_gen",
+      "label": "AI-generated fictional editorial/sample photograph"
+    },
+    {
+      "path": "mobile/assets/living/garment-knit.png",
+      "bytes": 2956852,
+      "sha256": "42bd99f96a166f8d150d5a722b65cc4275fde4e1fd5d42ab81277100fd0bd588",
+      "width": 1254,
+      "height": 1254,
+      "source": "built-in image_gen",
+      "label": "AI-generated fictional editorial/sample photograph"
+    },
+    {
+      "path": "mobile/assets/living/garment-oxford.png",
+      "bytes": 2302555,
+      "sha256": "a82cdfcba31ec25505b03a35386913ea2b01b9b16bbf12bc9d5f728a1c949a99",
+      "width": 1254,
+      "height": 1254,
+      "source": "built-in image_gen",
+      "label": "AI-generated fictional editorial/sample photograph"
+    },
+    {
+      "path": "mobile/assets/living/garment-sneakers.png",
+      "bytes": 2126570,
+      "sha256": "7e92a943b96cabf88775b686af9bdf97d88be2631d4eb585af81029d045456f1",
+      "width": 1254,
+      "height": 1254,
+      "source": "built-in image_gen",
+      "label": "AI-generated fictional editorial/sample photograph"
+    },
+    {
+      "path": "mobile/assets/living/garment-tee.png",
+      "bytes": 2129062,
+      "sha256": "2b80420a8ab029cf71f1b0b705945281237fb4a8b89ef3a574e629f43ff6173d",
+      "width": 1254,
+      "height": 1254,
+      "source": "built-in image_gen",
+      "label": "AI-generated fictional editorial/sample photograph"
+    },
+    {
+      "path": "mobile/assets/living/garment-trousers.png",
+      "bytes": 1716724,
+      "sha256": "ad3dba68133035c8463c271ab137e236a7bfbd425171fc06983469fc470aeb29",
+      "width": 1254,
+      "height": 1254,
+      "source": "built-in image_gen",
+      "label": "AI-generated fictional editorial/sample photograph"
+    }
+  ],
+  "generated_on": "2026-12-07"
+}

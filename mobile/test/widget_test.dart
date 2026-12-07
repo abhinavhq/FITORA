@@ -27,7 +27,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('GUEST'), findsOneWidget);
-      expect(find.text('A little more\nyou.'), findsOneWidget);
+      expect(find.text('Fashion\nwithout limits.'), findsOneWidget);
       await tester.tap(find.text('Wardrobe').last);
       await tester.pumpAndSettle();
       expect(find.text('Your wardrobe.'), findsOneWidget);

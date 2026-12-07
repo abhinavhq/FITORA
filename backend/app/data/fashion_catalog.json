@@ -1,0 +1,624 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "name": "Tops",
+      "role": "top",
+      "items": [
+        "t-shirt",
+        "graphic t-shirt",
+        "oversized t-shirt",
+        "polo",
+        "shirt",
+        "formal shirt",
+        "casual shirt",
+        "oxford shirt",
+        "flannel shirt",
+        "linen shirt",
+        "denim shirt",
+        "crop top",
+        "tank top",
+        "blouse",
+        "tunic",
+        "sweater",
+        "knitwear",
+        "cardigan",
+        "sweatshirt",
+        "hoodie",
+        "turtleneck",
+        "vest"
+      ]
+    },
+    {
+      "name": "Bottoms",
+      "role": "bottom",
+      "items": [
+        "jeans",
+        "skinny jeans",
+        "straight-fit jeans",
+        "relaxed-fit jeans",
+        "wide-leg jeans",
+        "baggy jeans",
+        "flared jeans",
+        "cargo pants",
+        "parachute pants",
+        "chinos",
+        "trousers",
+        "formal trousers",
+        "pleated trousers",
+        "joggers",
+        "track pants",
+        "shorts",
+        "bermuda shorts",
+        "leggings",
+        "skirt",
+        "mini skirt",
+        "midi skirt",
+        "maxi skirt",
+        "pleated skirt"
+      ]
+    },
+    {
+      "name": "Layers",
+      "role": "outerwear",
+      "items": [
+        "jacket",
+        "leather jacket",
+        "denim jacket",
+        "bomber jacket",
+        "varsity jacket",
+        "harrington jacket",
+        "trench coat",
+        "coat",
+        "overcoat",
+        "puffer jacket",
+        "windbreaker",
+        "blazer",
+        "suit jacket",
+        "parka",
+        "fleece jacket",
+        "utility jacket",
+        "motorcycle jacket",
+        "vintage jacket"
+      ]
+    },
+    {
+      "name": "One-pieces",
+      "role": "one_piece",
+      "items": [
+        "dress",
+        "casual dress",
+        "evening dress",
+        "formal dress",
+        "summer dress",
+        "maxi dress",
+        "midi dress",
+        "mini dress",
+        "shirt dress",
+        "jumpsuit",
+        "romper",
+        "overalls"
+      ]
+    },
+    {
+      "name": "Shoes",
+      "role": "footwear",
+      "items": [
+        "sneakers",
+        "casual sneakers",
+        "running shoes",
+        "chunky sneakers",
+        "retro sneakers",
+        "high-top sneakers",
+        "low-top sneakers",
+        "boots",
+        "chelsea boots",
+        "combat boots",
+        "hiking boots",
+        "ankle boots",
+        "loafers",
+        "oxford shoes",
+        "derby shoes",
+        "formal shoes",
+        "heels",
+        "platform shoes",
+        "ballet flats",
+        "sandals",
+        "slides"
+      ]
+    },
+    {
+      "name": "Accessories",
+      "role": "accessory",
+      "items": [
+        "ring",
+        "watch",
+        "necklace",
+        "bracelet",
+        "earrings",
+        "chain",
+        "sunglasses",
+        "eyeglasses",
+        "belt",
+        "tie",
+        "bow tie",
+        "scarf",
+        "hat",
+        "cap",
+        "beanie",
+        "gloves",
+        "bag",
+        "handbag",
+        "shoulder bag",
+        "crossbody bag",
+        "tote bag",
+        "backpack",
+        "wallet",
+        "brooch",
+        "hair accessory"
+      ]
+    },
+    {
+      "name": "Traditional",
+      "role": "one_piece",
+      "items": [
+        "kurta",
+        "kurta set",
+        "sherwani",
+        "saree",
+        "lehenga",
+        "salwar suit",
+        "nehru jacket",
+        "dhoti",
+        "kimono",
+        "yukata",
+        "hanbok",
+        "qipao",
+        "cheongsam",
+        "abaya",
+        "kaftan"
+      ]
+    },
+    {
+      "name": "Active & lounge",
+      "role": "other",
+      "items": [
+        "sportswear",
+        "activewear",
+        "gym clothing",
+        "outdoor clothing",
+        "loungewear",
+        "sleepwear",
+        "swimwear",
+        "workwear",
+        "uniform",
+        "maternity clothing",
+        "adaptive clothing",
+        "custom garment"
+      ]
+    }
+  ],
+  "aliases": {
+    "tee": "t-shirt",
+    "tees": "t-shirt",
+    "tshirts": "t-shirt",
+    "tank": "tank top",
+    "sari": "saree",
+    "pants": "trousers",
+    "sneaker": "sneakers",
+    "trainers": "sneakers",
+    "jewelry": "necklace"
+  },
+  "role_overrides": {
+    "kurta": "top",
+    "nehru jacket": "outerwear",
+    "dhoti": "bottom"
+  },
+  "looks": [
+    {
+      "id": "quiet",
+      "title": "Quiet, by design",
+      "aesthetic": "Quiet Luxury",
+      "tags": [
+        "Minimalism",
+        "Smart Casual"
+      ],
+      "image": "editorial-quiet.png",
+      "colors": [
+        "cream",
+        "black",
+        "grey"
+      ],
+      "fits": [
+        "Tailored",
+        "Structured"
+      ],
+      "essentials": [
+        "blazer",
+        "trousers",
+        "loafers"
+      ],
+      "description": "Clean tailoring, tonal layers and a little breathing room. Consider the cut and texture, rather than a brand or price tag."
+    },
+    {
+      "id": "street",
+      "title": "Your city. Your rules.",
+      "aesthetic": "Streetwear",
+      "tags": [
+        "Contemporary",
+        "Relaxed"
+      ],
+      "image": "editorial-street.png",
+      "colors": [
+        "black",
+        "navy",
+        "cream"
+      ],
+      "fits": [
+        "Oversized",
+        "Relaxed"
+      ],
+      "essentials": [
+        "t-shirt",
+        "jeans",
+        "sneakers"
+      ],
+      "description": "Expressive proportions, substantial footwear and everyday layers. Choose one focal point and let the rest give it room."
+    },
+    {
+      "id": "coastal",
+      "title": "An easier kind of day",
+      "aesthetic": "Coastal",
+      "tags": [
+        "Minimalism",
+        "Relaxed"
+      ],
+      "image": "editorial-coastal.png",
+      "colors": [
+        "blue",
+        "cream",
+        "brown"
+      ],
+      "fits": [
+        "Flowing",
+        "Relaxed"
+      ],
+      "essentials": [
+        "shirt",
+        "trousers",
+        "sandals"
+      ],
+      "description": "Pale blue, natural neutrals and loose layers create an open-air feeling. Adapt the fabrics to the weather and what you actually own."
+    },
+    {
+      "id": "vintage",
+      "title": "A story worth keeping",
+      "aesthetic": "Vintage",
+      "tags": [
+        "Workwear",
+        "Smart Casual"
+      ],
+      "image": "editorial-vintage.png",
+      "colors": [
+        "brown",
+        "cream",
+        "black"
+      ],
+      "fits": [
+        "Straight",
+        "Layered"
+      ],
+      "essentials": [
+        "leather jacket",
+        "trousers",
+        "loafers"
+      ],
+      "description": "Warm textures, classic shapes and pieces with character. A repaired, reworn or secondhand favorite can be the center of the look."
+    }
+  ],
+  "aesthetics": [
+    {
+      "name": "Quiet Luxury",
+      "description": "Consider cut, texture and tonal balance rather than labels.",
+      "essentials": [
+        "blazer",
+        "trousers",
+        "loafers"
+      ]
+    },
+    {
+      "name": "Minimalism",
+      "description": "A limited palette and considered shapes leave room for each piece.",
+      "essentials": [
+        "shirt",
+        "trousers",
+        "sneakers"
+      ]
+    },
+    {
+      "name": "Streetwear",
+      "description": "Explore expressive proportions with practical, personal everyday layers.",
+      "essentials": [
+        "t-shirt",
+        "jeans",
+        "sneakers"
+      ]
+    },
+    {
+      "name": "Vintage",
+      "description": "Combine a characterful older piece with familiar contemporary staples.",
+      "essentials": [
+        "leather jacket",
+        "jeans",
+        "loafers"
+      ]
+    },
+    {
+      "name": "Coastal",
+      "description": "Light colors and relaxed layers suggest an open-air feeling.",
+      "essentials": [
+        "linen shirt",
+        "trousers",
+        "sandals"
+      ]
+    },
+    {
+      "name": "Smart Casual",
+      "description": "Balance one tailored element with one more relaxed piece.",
+      "essentials": [
+        "shirt",
+        "chinos",
+        "loafers"
+      ]
+    },
+    {
+      "name": "Dark Academia",
+      "description": "Earth tones, knitwear and structured layers are a useful starting point.",
+      "essentials": [
+        "sweater",
+        "trousers",
+        "blazer"
+      ]
+    },
+    {
+      "name": "Light Academia",
+      "description": "Explore cream, soft tailoring and lighter layered textures.",
+      "essentials": [
+        "cardigan",
+        "pleated trousers",
+        "loafers"
+      ]
+    },
+    {
+      "name": "Seoul Minimal",
+      "description": "An editorial direction exploring clean layers and relaxed silhouettes; not a definition of all Korean fashion.",
+      "essentials": [
+        "shirt",
+        "trousers",
+        "sneakers"
+      ]
+    },
+    {
+      "name": "Korean Streetwear",
+      "description": "Explore contemporary layering and proportion while recognizing the diversity of Korean designers and wearers.",
+      "essentials": [
+        "hoodie",
+        "wide-leg jeans",
+        "sneakers"
+      ]
+    },
+    {
+      "name": "Japanese Minimalism",
+      "description": "An exploration of restraint, shape and considered material; one direction within diverse Japanese fashion.",
+      "essentials": [
+        "shirt",
+        "wide-leg jeans",
+        "loafers"
+      ]
+    },
+    {
+      "name": "Japanese Streetwear",
+      "description": "Explore experimental everyday combinations without treating a whole culture as one uniform.",
+      "essentials": [
+        "graphic t-shirt",
+        "cargo pants",
+        "sneakers"
+      ]
+    },
+    {
+      "name": "Harajuku",
+      "description": "A broad, evolving scene of personal expression; experiment with details rather than a single fixed costume.",
+      "essentials": [
+        "graphic t-shirt",
+        "skirt",
+        "bag"
+      ]
+    },
+    {
+      "name": "Workwear",
+      "description": "Utility details, durable-looking layers and practical footwear create the direction.",
+      "essentials": [
+        "utility jacket",
+        "jeans",
+        "boots"
+      ]
+    },
+    {
+      "name": "Gorpcore",
+      "description": "Outdoor-inspired layering and practical accessories meet everyday clothes.",
+      "essentials": [
+        "fleece jacket",
+        "cargo pants",
+        "hiking boots"
+      ]
+    },
+    {
+      "name": "Techwear",
+      "description": "Explore functional shapes, pockets and an edited dark palette; performance properties need verified material information.",
+      "essentials": [
+        "windbreaker",
+        "cargo pants",
+        "boots"
+      ]
+    },
+    {
+      "name": "Gothic",
+      "description": "Dark palettes, expressive layering and chosen accessories can create depth.",
+      "essentials": [
+        "shirt",
+        "skirt",
+        "boots"
+      ]
+    },
+    {
+      "name": "Soft Gothic",
+      "description": "Softer textures and restrained dark layers create a gentler interpretation.",
+      "essentials": [
+        "blouse",
+        "skirt",
+        "boots"
+      ]
+    },
+    {
+      "name": "Grunge",
+      "description": "Relaxed denim, layered shirts and well-worn textures are useful starting points.",
+      "essentials": [
+        "flannel shirt",
+        "jeans",
+        "boots"
+      ]
+    },
+    {
+      "name": "Y2K",
+      "description": "Explore late-1990s and early-2000s references with proportions that feel comfortable to you.",
+      "essentials": [
+        "crop top",
+        "wide-leg jeans",
+        "bag"
+      ]
+    },
+    {
+      "name": "Preppy",
+      "description": "Try crisp layers, knitwear and a few collegiate references.",
+      "essentials": [
+        "polo",
+        "chinos",
+        "loafers"
+      ]
+    },
+    {
+      "name": "Scandinavian",
+      "description": "Explore practical layers, balanced volume and a limited palette as one broad editorial direction.",
+      "essentials": [
+        "sweater",
+        "trousers",
+        "sneakers"
+      ]
+    },
+    {
+      "name": "Parisian Chic",
+      "description": "Classic shapes and a personal detail can suggest an effortless editorial direction.",
+      "essentials": [
+        "shirt",
+        "jeans",
+        "loafers"
+      ]
+    },
+    {
+      "name": "Italian Tailoring",
+      "description": "Consider tailoring, movement and the relationship between jacket, trouser and shoe.",
+      "essentials": [
+        "blazer",
+        "trousers",
+        "loafers"
+      ]
+    },
+    {
+      "name": "Bohemian",
+      "description": "Flowing shapes, layered textures and personal accessories can guide exploration.",
+      "essentials": [
+        "blouse",
+        "maxi skirt",
+        "sandals"
+      ]
+    },
+    {
+      "name": "Cottagecore",
+      "description": "Soft layers, floral references and relaxed rural-inspired details set the mood.",
+      "essentials": [
+        "blouse",
+        "maxi dress",
+        "cardigan"
+      ]
+    },
+    {
+      "name": "Maximalism",
+      "description": "Repeat a color or motif to give expressive combinations an intentional thread.",
+      "essentials": [
+        "graphic t-shirt",
+        "skirt",
+        "bag"
+      ]
+    },
+    {
+      "name": "Monochrome",
+      "description": "Explore one color family through contrasting textures and proportions.",
+      "essentials": [
+        "shirt",
+        "trousers",
+        "sneakers"
+      ]
+    },
+    {
+      "name": "Contemporary",
+      "description": "Blend current personal favorites without needing a permanent aesthetic label.",
+      "essentials": [
+        "shirt",
+        "jeans",
+        "sneakers"
+      ]
+    },
+    {
+      "name": "Relaxed",
+      "description": "Prioritize ease and movement in the silhouettes you enjoy wearing.",
+      "essentials": [
+        "t-shirt",
+        "trousers",
+        "sneakers"
+      ]
+    }
+  ],
+  "colors": [
+    "cream",
+    "black",
+    "navy",
+    "blue",
+    "sage",
+    "brown",
+    "pink",
+    "lavender",
+    "grey"
+  ],
+  "fits": [
+    "Oversized",
+    "Relaxed",
+    "Straight",
+    "Slim",
+    "Tailored",
+    "Layered",
+    "Structured",
+    "Flowing",
+    "Minimal",
+    "Experimental"
+  ],
+  "occasions": [
+    "College",
+    "Work",
+    "Casual",
+    "Dates",
+    "Parties",
+    "Travel",
+    "Formal events",
+    "Everyday wear"
+  ]
+}

@@ -71,7 +71,7 @@ class _StudioPageState extends State<StudioPage> {
               onPressed: () => inform(
                 context,
                 'Make room for your ideas',
-                'Tap a piece in the tray to add it. Drag to position, then use the controls to resize, rotate or reorder. Drafts save on this device automatically. Flat-lay illustrations are 2D; 3D and avatar modes are not available yet.',
+                'Tap a piece in the tray to add it. Drag to position, then use the controls to resize, rotate or reorder. Drafts save on this device automatically. Flat-lay photographs and illustration fallbacks are 2D; 3D and avatar modes are not available yet.',
               ),
               icon: const Icon(Icons.help_outline),
             ),

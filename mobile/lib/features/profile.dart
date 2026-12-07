@@ -6,6 +6,7 @@ import '../core/models.dart';
 import '../design/components.dart';
 import '../design/garment_art.dart';
 import 'auth.dart';
+import 'style_finder.dart';
 import 'workflows.dart';
 
 class ProfilePage extends StatelessWidget {
@@ -51,6 +52,22 @@ class ProfilePage extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 24),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Find My Style'),
+          subtitle: Text(
+            app.styleChoices == null
+                ? 'Discover preferences through visual choices'
+                : app.styleChoices!.enabled
+                ? app.styleChoices!.scores
+                      .take(3)
+                      .map((s) => '${s.name} ${s.percentage}')
+                      .join(' · ')
+                : 'Personalization disabled',
+          ),
+          trailing: const Icon(Icons.north_east),
+          onTap: () => openStyleFinder(context, app),
+        ),
         Wrap(
           spacing: 16,
           runSpacing: 12,
@@ -338,6 +355,7 @@ class ProfilePage extends StatelessWidget {
                               .toList(),
                           'saved': app.saved.map((o) => o.toJson()).toList(),
                           'draft': app.draft,
+                          'style_finder': app.styleChoices?.toJson(),
                         }
                       : await app.api.get('/privacy/export');
                   await SharePlus.instance.share(
@@ -490,7 +508,7 @@ class ProfilePage extends StatelessWidget {
               spacing: 8,
               children: [
                 Chip(label: Text('Selected aesthetic')),
-                Chip(label: Text('Original illustration')),
+                Chip(label: Text('AI-generated sample photo')),
               ],
             ),
             const SizedBox(height: 20),

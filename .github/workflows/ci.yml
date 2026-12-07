@@ -9,6 +9,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r backend/requirements.txt
+      - run: python tools/sync_catalog.py --check
       - run: python -m pytest backend/tests -q
         env:
           PYTHONPATH: backend
