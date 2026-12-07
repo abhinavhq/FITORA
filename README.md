@@ -1,71 +1,198 @@
-# FITORA
+# FITORA INFINITY
+
 **Fashion Without Limits.**
 
-Android-first fashion application under active development. This repository contains a Flutter client, FastAPI backend, Supabase SQL migrations and deterministic wardrobe recommendation engine. **This is a prerelease implementation, not a production-ready or commercially launched product.** See [development status](DEVELOPMENT_STATUS.md) for verification gaps.
+Discover. Create. Experiment. Express.
 
-## FITORA INFINITY creative milestone
+An Android-first fashion application built with Flutter, FastAPI and Supabase. Explore your style, organize a wardrobe and create outfits in an interactive 2D Studio. A clearly labeled guest workspace works without service credentials.
 
-Explore universal search, Fashion Roulette with garment locks, metadata-based Style Remix, named Aesthetic Fusions and editable Moodboards. The catalog now includes 79 curated aesthetic guides and 31 theme presets. See [what works and what remains](docs/INFINITY_MILESTONE.md) and [quality acceptance criteria](QUALITY_ACCEPTANCE_CRITERIA.md). These tools make no AI calls; immersive/avatar/try-on/AR/VR features remain unavailable.
+**Status:** prerelease. The creative milestone is implemented; the full immersive fashion roadmap is unfinished. See [development status](DEVELOPMENT_STATUS.md) and [quality acceptance criteria](QUALITY_ACCEPTANCE_CRITERIA.md).
 
-## Open the actual application
+![Actual FITORA application screenshot](docs/screenshots/infinity-after.jpg)
 
-The Flutter interface now works in a clearly labeled guest workspace without Supabase or AI credentials. It includes Today, searchable/editable sample wardrobe, outfit combinations, a flat-lay Studio, saved outfits, curated discovery and 31 named themes plus a personal accent palette.
+## What works today
+
+| Experience | Available functionality |
+|---|---|
+| Today and Discover | Photographic editorials, 79 curated aesthetic guides, wardrobe highlights and working feature navigation |
+| Find My Style | Five-stage discovery, like/pass/skip choices, colors, silhouettes, occasions and transparent preference shares |
+| Wardrobe | Manual add/edit/delete, category suggestions, custom categories, search, favorites and archive; shared 148-category taxonomy |
+| Studio | Drag, resize, rotate, layering, automatic arrangement, undo/redo, draft autosave, saved outfits and canvas PNG export |
+| Universal search | Actual loaded clothing, saved outfits, guides, moodboards and fusions; filters, suggestions and recent searches |
+| Fashion Roulette and Style Remix | Complete inventory-based combinations, garment locks, occasion/style/color controls and explanations |
+| Aesthetic Fusion | Name and save combinations of two or three curated styles, then try them in the lab |
+| Moodboards | Create, edit and remove boards containing wardrobe references, editorial inspiration, notes and palettes |
+| Personalization | 31 theme presets, personal accent, live preview/apply/cancel, system theme and reduced motion |
+| Configured services | Authentication, private wardrobe/photo storage, cloud documents, vision recognition, Fit Check and data export; live verification remains pending |
+
+Roulette, Remix, search and Style Finder use explicit choices and deterministic rules, with **no AI inference calls**. They never invent owned clothing. Ranking uses recorded metadata and does not guarantee physical fit, fabric performance or weather suitability. Guest imagery is labeled as AI-generated sample/editorial content; it is not merchant inventory or evidence of ownership.
+
+## Run from Windows PowerShell
+
+### 1. Open the frontend
+
+Use Python and the Flutter version pinned in [CI](.github/workflows/ci.yml), currently **3.50.2**. Flutter must be on `PATH`, or installed locally at `.tooling/flutter`. The SDK and generated web build are not committed.
+
+From your existing checkout:
 
 ```powershell
 cd D:\FITORA
 python tools/run_preview.py
 ```
 
-Open http://127.0.0.1:5173 . This is the user interface; `/docs` on the backend is a separate developer API tool. Keep the preview terminal open. Use `python tools/run_preview.py --rebuild` after Flutter source changes. The launcher uses the project-local Flutter SDK when present, otherwise Flutter on PATH. A clean checkout needs Flutter stable installed first. The SDK itself is not committed.
+Open [http://127.0.0.1:5173](http://127.0.0.1:5173/). Keep the terminal open; **Ctrl+C** stops the preview. The first launch builds the real Flutter interface and can take a few minutes. Guest exploration needs no `.env`, Supabase project or AI key.
 
-Guest edits and drafts remain on this device and are never mixed into a signed-in account. Private photos and AI require service configuration and all Supabase migrations. No AI responses or 3D interactions are simulated.
+After changing Flutter code, rebuild:
 
-The 3.0 architecture and milestones are in [ARCHITECTURE.md](ARCHITECTURE.md), [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md), [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), and [ASSET_MANIFEST.md](ASSET_MANIFEST.md).
-
-## Living Fashion milestone
-
-Photographic Today and Discover, a five-stage Find My Style flow, transparent choice-derived preference shares, 30 searchable aesthetics and a shared 148-category clothing catalog are implemented. Guest choices persist locally; signed-in persistence uses the third migration, and creative collections use the fourth migration. Original AI-generated editorial/sample photographs are explicitly labeled. Genuine 3D, avatar dressing, virtual try-on, AR and VR remain future integrations. See [milestone report](docs/LIVING_FASHION.md).
-
-## Start here
-Read [architecture, database, API, design, roadmap, services, environment, testing and cost plan](docs/FOUNDATION.md).
-
-### Backend
-Python 3.12 or newer:
 ```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r backend/requirements.txt
-Copy-Item .env.example .env
-# Fill your project settings; keep AI disabled until limits and privacy are reviewed.
-python -m uvicorn app.main:app --app-dir backend --env-file .env --host 127.0.0.1 --port 8001
+python tools/run_preview.py --rebuild
 ```
-API documentation: http://127.0.0.1:8001/docs. Health: /health. No development authentication bypass exists.
 
-### Supabase
-Create a project and apply all files in `supabase/migrations/` in timestamp order using the SQL editor or Supabase CLI migration workflow. Enable email/password authentication, configure confirmation redirects and production SMTP. Use the publishable/anon key and each user's token; never put a service-role key in the application. The private bucket is created by the migration. Verify ownership with two accounts before real-user use. No Supabase project was configured during initial development.
+If port 5173 is already occupied, use the existing preview or choose another port:
 
-### Flutter / Android
-Install Flutter stable and Android SDK using https://docs.flutter.dev/install. Native Android and web platform scaffolding is committed. Flutter was installed locally under `.tooling/flutter` during development; that SDK is ignored by Git. On a clean machine install Flutter, then run:
 ```powershell
-cd mobile
-flutter pub get
-flutter run --dart-define=API_URL=https://YOUR_API --dart-define=SUPABASE_URL=https://YOUR_PROJECT.supabase.co --dart-define=SUPABASE_ANON_KEY=YOUR_PUBLIC_KEY
-flutter analyze
-flutter test
+python tools/run_preview.py --port 5174
+```
+
+Then open [http://127.0.0.1:5174](http://127.0.0.1:5174/). Different hostnames or ports have separate guest storage. Clearing browser/site data removes local guest edits.
+
+### 2. Start the backend when using connected services
+
+Use **Python 3.12** as in CI. Run from the repository root so `.env` and the backend path resolve correctly:
+
+```powershell
+cd D:\FITORA
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+notepad .env
+```
+
+Fill in your own service settings using [.env.example](.env.example). Keep `AI_ENABLED=false` until the provider, consent, retention and spending controls are configured. Then run:
+
+```powershell
+.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --env-file .env --host 127.0.0.1 --port 8001
+```
+
+- Health: [http://127.0.0.1:8001/health](http://127.0.0.1:8001/health)
+- Developer API documentation: [http://127.0.0.1:8001/docs](http://127.0.0.1:8001/docs)
+- User interface: the separate Flutter frontend on port **5173**
+
+Port 8001 avoids the default port 8000 socket-permission issue encountered during local setup. If another port is needed, update the frontend's `API_URL` to match. Private endpoints require authentication; there is no development authentication bypass.
+
+### 3. Configure Supabase and the connected frontend
+
+Create a development Supabase project and apply **all four migrations in timestamp order**:
+
+1. [Core wardrobe/auth policies](supabase/migrations/202612060001_core.sql)
+2. [Studio drafts](supabase/migrations/202612060002_studio.sql)
+3. [Style Finder](supabase/migrations/202612070003_style_finder.sql)
+4. [Creative collections and export](supabase/migrations/202612070004_creative.sql)
+
+Configure email authentication, confirmation/reset redirects and SMTP. Verify ownership policies, exports and deletion behavior with two accounts before using personal data. These migrations have not been verified against a live project during this milestone.
+
+Create `mobile/config.public.json` locally; Git ignores it:
+
+```json
+{
+  "API_URL": "http://127.0.0.1:8001",
+  "SUPABASE_URL": "https://YOUR_PROJECT.supabase.co",
+  "SUPABASE_ANON_KEY": "YOUR_PUBLIC_ANON_KEY"
+}
+```
+
+`API_URL` is the backend origin, without `/api/v1`. Include only public client settings here. Keep AI keys and service-role credentials on the backend.
+
+In another terminal, use your Flutter executable:
+
+```powershell
+cd D:\FITORA\mobile
+flutter pub get --enforce-lockfile
+flutter run -d chrome --web-port 5173 --dart-define-from-file=config.public.json
+```
+
+Stop an existing preview first if it uses port 5173. The simple preview launcher builds the guest configuration; use the command above for a connected development client. Backend `CORS_ORIGINS` must include the frontend origin.
+
+## Android builds
+
+Install the Android SDK and a compatible Java toolchain, then check the setup with `flutter doctor`. From `mobile/`:
+
+```powershell
+flutter pub get --enforce-lockfile
+flutter run --dart-define-from-file=config.public.json
+flutter build apk --debug
+```
+
+For a physical phone, set `API_URL` to an HTTPS backend reachable from that phone. `127.0.0.1` on the phone or emulator refers to that device, not the Windows computer. Camera permissions, installation and performance still need physical-device testing.
+
+Production build commands, **after configuring release signing**, are:
+
+```powershell
 flutter build apk --release --dart-define-from-file=config.public.json
 flutter build appbundle --release --dart-define-from-file=config.public.json
 ```
-Create ignored `config.public.json` containing only the three public settings. Release builds require a private signing keystore and Gradle signing configuration; do not distribute a debug-signed build. Follow https://docs.flutter.dev/deployment/android. HTTPS is required on devices; localhost on an Android emulator refers to the emulator itself. The photo workflow offers gallery and camera capture; physical-device permissions and camera behavior still require verification.
 
-### Tests
+The current [Gradle configuration](mobile/android/app/build.gradle.kts) uses the **debug signing key even for release builds**. Replace that configuration with your private release keystore before distribution. Signing files and keystores must remain outside Git. Store submission, billing and legal requirements are not completed.
+
+## Verification
+
+The INFINITY code milestone at [`300d269`](https://github.com/abhinavhq/FITORA/commit/300d269945443e65a0f546090611df0938d35f55) passed:
+
+- **30 backend tests** and **50 Flutter tests**.
+- Flutter analysis with no errors or warnings; informational SDK/style notices remain.
+- Android debug APK and release web builds in [GitHub Actions](https://github.com/abhinavhq/FITORA/actions/runs/47838083983).
+- Actual browser search, fusion creation, locked-piece regeneration, Studio handoff, moodboard editing and full-reload restoration.
+- Phone-width visual inspection at 390 × 844. [Screenshots](docs/screenshots/) are actual application captures.
+
+Download the milestone's [debug APK artifact](https://github.com/abhinavhq/FITORA/actions/runs/47838083983/artifacts/16068166667) or find newer artifacts in [Actions](https://github.com/abhinavhq/FITORA/actions). GitHub artifacts require appropriate access and expire.
+
+Reproduce checks from the repository root:
+
 ```powershell
 $env:PYTHONPATH = 'backend'
 python -m pytest backend/tests -q
+python tools/sync_catalog.py --check
+python tools/validate_immersive_assets.py
+cd mobile
+flutter analyze --no-fatal-infos
+flutter test
+flutter build web --release --no-wasm-dry-run
 ```
-Tests use isolated dependency overrides for API boundaries. They do not prove live Supabase RLS, real provider quality, or Android compatibility.
 
-### Deployment
-Build with `docker build -t fitora-api backend`. Run behind a managed HTTPS ingress with environment secrets and health checks. Apply SQL before traffic. Enable provider-side budget caps, monitoring, backups and restore drills. Do not enable AI for real users until global spending controls, retention/deletion and data-processing agreements are complete. Backend uses timeouts and RLS-preserving calls; no provider credentials are delivered to mobile.
+Install the backend requirements into the Python environment used for these commands. If Flutter is installed only inside this checkout, use `..\.tooling\flutter\bin\flutter.bat` from `mobile/` instead of `flutter`.
 
-### External configuration required
-Supabase account/project and SMTP; vision-provider account/key/model, retention settings and cost limits; Flutter/Android SDK and physical device; HTTPS hosting and secrets; Play Console, signing and store legal disclosures at launch. Current dependency ranges are compatibility candidates; resolve and commit Flutter lockfile after successful SDK verification. Python tested versions are in `backend/requirements.lock.txt`.
+Host measurements for 100-item experiments and 1,000-item search are in [PERFORMANCE.md](docs/PERFORMANCE.md). They do not establish Android frame rates or VR performance. See the [test report](docs/TEST_REPORT.md) for coverage and limits.
+
+## Architecture and repository map
+
+| Location | Purpose |
+|---|---|
+| `mobile/` | Flutter client, native Android runner, web runner and tests |
+| `backend/app/` | FastAPI endpoints, validation, inventory ranking and AI adapter |
+| `backend/app/data/fashion_catalog.json` | Canonical clothing and style catalog |
+| `supabase/migrations/` | Private data schema, ownership policies and document functions |
+| `tools/` | Preview launcher, catalog generation and asset intake checks |
+| `immersive/` | Future 3D asset contract; intentionally empty asset manifest |
+| `docs/` | Milestone reports, performance evidence and screenshots |
+
+After editing the canonical catalog, run `python tools/sync_catalog.py` and commit the generated Dart data. CI checks for drift. The catalog is bundled into the client; arbitrary live catalog updates without rebuilding are not implemented.
+
+Read [architecture](ARCHITECTURE.md), [design system](DESIGN_SYSTEM.md), [implementation plan](IMPLEMENTATION_PLAN.md), [asset provenance](ASSET_MANIFEST.md), [device compatibility](DEVICE_COMPATIBILITY.md), [AI costs](AI_COST_ANALYSIS.md) and the [INFINITY milestone report](docs/INFINITY_MILESTONE.md).
+
+## What remains unfinished
+
+- Genuine avatar customization/dressing, real-time 3D boutiques/worlds/runways, specialized virtual try-on, camera AR and headset VR. No compatible licensed 3D assets or renderer are bundled; asset intake validation is not a working 3D experience.
+- Streaming AI Stylist, richer personalization, Style Battle, expanded garment variants, planning/usage analytics and other advanced creative workflows.
+- Background/texture/typography/navigation/lighting/environment customization beyond the current themes and personal accent.
+- Live Supabase/RLS/export/deletion verification, real AI quality evaluation, physical Android profiling and broader accessibility/end-to-end/golden testing.
+- Optimized delivery versions of the original PNG imagery, production signing, subscriptions, store readiness and commercial validation.
+
+No feature is assigned an unsupported “100/100” score. External services, assets and hardware are documented dependencies, not simulated successful integrations.
+
+## Backend deployment
+
+```powershell
+docker build -t fitora-api backend
+```
+
+Provide backend secrets at runtime and deploy behind HTTPS. The container listens on port 8000. Apply migrations before traffic, configure allowed origins, and establish backups, monitoring and spending limits. Complete privacy, retention/deletion and live service verification before accepting real users' personal photographs. No provider secrets belong in the mobile build.
