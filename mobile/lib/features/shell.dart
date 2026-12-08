@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../main.dart';
 import '../design/garment_art.dart';
 import 'today.dart';
+import 'auth.dart';
 import 'fashion_search.dart';
 import 'wardrobe.dart';
 import 'studio.dart';
@@ -88,23 +89,28 @@ class _AtelierShellState extends ConsumerState<AtelierShell> {
             ),
             Padding(
               padding: const EdgeInsets.only(right: 16),
-              child: IconButton(
-                tooltip: 'Your profile',
-                onPressed: () => navigate(4),
-                icon: CircleAvatar(
-                  radius: 17,
-                  backgroundColor: theme.colorScheme.primaryContainer,
-                  child: Text(
-                    app.displayName.isEmpty
-                        ? 'f'
-                        : app.displayName[0].toUpperCase(),
-                    style: TextStyle(
-                      fontFamily: 'Playfair',
-                      color: theme.colorScheme.onPrimaryContainer,
+              child: app.guest
+                  ? TextButton(
+                      onPressed: () => showAuth(context, app),
+                      child: const Text('Sign in'),
+                    )
+                  : IconButton(
+                      tooltip: 'Your profile',
+                      onPressed: () => navigate(4),
+                      icon: CircleAvatar(
+                        radius: 17,
+                        backgroundColor: theme.colorScheme.primaryContainer,
+                        child: Text(
+                          app.displayName.isEmpty
+                              ? 'f'
+                              : app.displayName[0].toUpperCase(),
+                          style: TextStyle(
+                            fontFamily: 'Playfair',
+                            color: theme.colorScheme.onPrimaryContainer,
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-              ),
             ),
           ],
         ),

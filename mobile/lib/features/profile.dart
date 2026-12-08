@@ -292,7 +292,7 @@ class ProfilePage extends StatelessWidget {
               await app.perform(app.signOut);
             }
           },
-          child: Text(app.guest ? 'Connect my private account' : 'Sign out'),
+          child: Text(app.guest ? 'Sign in or create an account' : 'Sign out'),
         ),
         const SizedBox(height: 20),
         Center(

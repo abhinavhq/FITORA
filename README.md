@@ -23,6 +23,7 @@ An Android-first fashion application built with Flutter, FastAPI and Supabase. E
 | Aesthetic Fusion | Name and save combinations of two or three curated styles, then try them in the lab |
 | Moodboards | Create, edit and remove boards containing wardrobe references, editorial inspiration, notes and palettes |
 | Personalization | 31 theme presets, personal accent, live preview/apply/cancel, system theme and reduced motion |
+| Login interface | Visible Sign in entry, email/password login, account creation, password visibility and reset-email flow; guest access remains available |
 | Configured services | Authentication, private wardrobe/photo storage, cloud documents, vision recognition, Fit Check and data export; live verification remains pending |
 
 Roulette, Remix, search and Style Finder use explicit choices and deterministic rules, with **no AI inference calls**. They never invent owned clothing. Ranking uses recorded metadata and does not guarantee physical fit, fabric performance or weather suitability. Guest imagery is labeled as AI-generated sample/editorial content; it is not merchant inventory or evidence of ownership.
@@ -112,6 +113,10 @@ flutter run -d chrome --web-port 5173 --dart-define-from-file=config.public.json
 ```
 
 Stop an existing preview first if it uses port 5173. The simple preview launcher builds the guest configuration; use the command above for a connected development client. Backend `CORS_ORIGINS` must include the frontend origin.
+
+### Open the login interface
+
+Select **Sign in** in the application header, or **Sign in or create an account** in Profile. The form is visible even in guest-only builds. If account services are not connected, it explains that limitation and disables account submission; it never simulates authentication. Real sign-in requires the connected frontend configuration above. Guest edits are not automatically imported into an account. See [login interface verification](docs/LOGIN_INTERFACE.md).
 
 ## Android builds
 

@@ -28,6 +28,13 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('GUEST'), findsOneWidget);
       expect(find.text('Fashion\nwithout limits.'), findsOneWidget);
+      await tester.tap(find.text('Sign in'));
+      await tester.pumpAndSettle();
+      expect(find.text('Welcome back.'), findsOneWidget);
+      expect(find.text('Email address'), findsOneWidget);
+      await tester.ensureVisible(find.text('Continue as guest'));
+      await tester.tap(find.text('Continue as guest'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Wardrobe').last);
       await tester.pumpAndSettle();
       expect(find.text('Your wardrobe.'), findsOneWidget);

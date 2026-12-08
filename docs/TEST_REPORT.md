@@ -42,3 +42,9 @@ The initial moodboard test exposed disposal of text controllers before the closi
 Live Supabase migration/RLS/export/pruning round trips, real AI/try-on, physical Android, actual renderer, AR and headset VR remain unverified. Screenshot and browser interaction evidence are recorded separately in INFINITY_MILESTONE.md; screenshots alone are not accepted as interaction proof.
 
 Manual Infinity browser verification passed for actual-record search/detail navigation, named fusion creation, locked-piece regeneration, Studio transfer, moodboard creation/edit and full-reload restoration. Responsive screenshots were captured at 390×844. Guest test data stayed on isolated port 5177; the user's existing workspace was not used for writes. See INFINITY_MILESTONE.md for exact steps and evidence paths.
+
+
+## Login interface — 2026-12-08
+57 Flutter tests passed locally. Seven new gateway-injected UI tests exercise service availability, validation/reveal, provider-error retry and successful workspace handoff callback, registration password confirmation/email confirmation state, recovery-email confirmation, loading/repeat-submission prevention, and 390px layout at 140% text scale. The existing complete guest journey now enters the form via the header and returns to guest mode before wardrobe/Studio checks. These tests do not authenticate against a live provider or prove cloud data hydration/email delivery.
+
+Login release web build passed, and actual browser review confirmed account mode navigation and guest return on an isolated preview origin. Screenshots were captured on desktop and at 390px phone width; no real credentials were entered or submitted.
