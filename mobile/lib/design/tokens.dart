@@ -14,6 +14,57 @@ Color accentForeground(Color background) {
       : Colors.black;
 }
 
+class CozyRadius {
+  static const double sm = 14;
+  static const double md = 18;
+  static const double lg = 22;
+  static const double xl = 28;
+  static const double pill = 999;
+}
+
+class CozySpace {
+  static const double xs = 4;
+  static const double sm = 8;
+  static const double md = 12;
+  static const double lg = 16;
+  static const double xl = 24;
+  static const double xxl = 32;
+  static const double xxxl = 48;
+}
+
+class CozyPaletteColors {
+  static const warmCream = Color(0xFFFAF3E8);
+  static const warmLinen = Color(0xFFFFFDF9);
+  static const terracotta = Color(0xFF96442D);
+  static const terracottaSoft = Color(0xFFF3DDD5);
+  static const sage = Color(0xFF557354);
+  static const sageSoft = Color(0xFFE1EAD9);
+  static const dustyRose = Color(0xFF9E5A64);
+  static const dustyRoseSoft = Color(0xFFF5E2E5);
+  static const amber = Color(0xFFD4944A);
+  static const amberSoft = Color(0xFFFBEAD2);
+  static const espresso = Color(0xFF2B1E18);
+  static const cozyNightCanvas = Color(0xFF181210);
+  static const cozyNightSurface = Color(0xFF251C18);
+}
+
+class CozyTypography {
+  static const List<String> friendlySansFallback = [
+    'Nunito',
+    'Quicksand',
+    'Plus Jakarta Sans',
+    'sans-serif',
+  ];
+
+  static TextStyle? scriptAccent(BuildContext context, {Color? color}) =>
+      Theme.of(context).textTheme.headlineMedium?.copyWith(
+        fontFamily: 'Playfair',
+        fontStyle: FontStyle.italic,
+        letterSpacing: -0.3,
+        color: color,
+      );
+}
+
 class AtelierTheme {
   final String name, mood;
   final Color canvas, surface, ink, muted, accent, soft, secondary;
@@ -30,6 +81,30 @@ class AtelierTheme {
     this.secondary, {
     this.dark = false,
   });
+
+  List<BoxShadow> get cozyShadow => [
+    BoxShadow(
+      color: (dark ? Colors.black : ink).withValues(alpha: dark ? .32 : .06),
+      blurRadius: 24,
+      spreadRadius: -4,
+      offset: const Offset(0, 10),
+    ),
+    BoxShadow(
+      color: accent.withValues(alpha: dark ? .10 : .04),
+      blurRadius: 12,
+      offset: const Offset(0, 2),
+    ),
+  ];
+
+  List<BoxShadow> get cozyGlow => [
+    BoxShadow(
+      color: (dark ? secondary : accent).withValues(alpha: dark ? .22 : .18),
+      blurRadius: 26,
+      spreadRadius: 1,
+      offset: const Offset(0, 6),
+    ),
+  ];
+
   ThemeData get data {
     final scheme =
         ColorScheme.fromSeed(
@@ -39,34 +114,40 @@ class AtelierTheme {
           primary: accent,
           surface: surface,
           onSurface: ink,
+          onSurfaceVariant: muted,
+          primaryContainer: soft,
+          onPrimaryContainer: accentForeground(soft),
+          secondary: secondary,
           onPrimary: accentForeground(accent),
         );
     return ThemeData(
       useMaterial3: true,
       fontFamily: 'Manrope',
+      fontFamilyFallback: CozyTypography.friendlySansFallback,
       colorScheme: scheme,
       scaffoldBackgroundColor: canvas,
       textTheme: TextTheme(
         displayLarge: TextStyle(
           fontFamily: 'Playfair',
           fontFamilyFallback: const ['serif'],
-          fontSize: 58,
-          height: 1.05,
-          letterSpacing: -2.5,
+          fontSize: 54,
+          height: 1.06,
+          letterSpacing: -2.0,
           color: ink,
         ),
         headlineLarge: TextStyle(
           fontFamily: 'Playfair',
           fontFamilyFallback: const ['serif'],
-          fontSize: 36,
-          height: 1.12,
-          letterSpacing: -1,
+          fontSize: 34,
+          height: 1.14,
+          letterSpacing: -0.8,
           color: ink,
         ),
         headlineMedium: TextStyle(
           fontFamily: 'Playfair',
           fontFamilyFallback: const ['serif'],
-          fontSize: 28,
+          fontSize: 26,
+          height: 1.2,
           color: ink,
         ),
         titleMedium: TextStyle(
@@ -74,9 +155,9 @@ class AtelierTheme {
           fontWeight: FontWeight.w600,
           color: ink,
         ),
-        bodyLarge: TextStyle(fontSize: 16, height: 1.5, color: ink),
-        bodyMedium: TextStyle(fontSize: 14, height: 1.5, color: ink),
-        bodySmall: TextStyle(fontSize: 12, color: muted),
+        bodyLarge: TextStyle(fontSize: 16, height: 1.55, color: ink),
+        bodyMedium: TextStyle(fontSize: 14, height: 1.55, color: ink),
+        bodySmall: TextStyle(fontSize: 12, height: 1.4, color: muted),
       ),
       appBarTheme: AppBarTheme(
         backgroundColor: canvas,
@@ -84,17 +165,31 @@ class AtelierTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
       ),
+      cardTheme: CardThemeData(
+        color: surface,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(CozyRadius.lg),
+        ),
+      ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: surface,
-        contentPadding: const EdgeInsets.all(18),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 18,
+          vertical: 16,
+        ),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: muted.withValues(alpha: .25)),
+          borderRadius: BorderRadius.circular(CozyRadius.md),
+          borderSide: BorderSide(color: muted.withValues(alpha: .22)),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: muted.withValues(alpha: .25)),
+          borderRadius: BorderRadius.circular(CozyRadius.md),
+          borderSide: BorderSide(color: muted.withValues(alpha: .22)),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(CozyRadius.md),
+          borderSide: BorderSide(color: accent, width: 1.6),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
@@ -102,7 +197,7 @@ class AtelierTheme {
           minimumSize: const Size(48, 52),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(CozyRadius.md),
           ),
         ),
       ),
@@ -110,13 +205,15 @@ class AtelierTheme {
         style: OutlinedButton.styleFrom(
           minimumSize: const Size(48, 52),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(CozyRadius.md),
           ),
         ),
       ),
       chipTheme: ChipThemeData(
-        side: BorderSide.none,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+        side: BorderSide(color: muted.withValues(alpha: .16)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(CozyRadius.pill),
+        ),
         selectedColor: soft,
         backgroundColor: surface,
       ),
@@ -128,26 +225,60 @@ class AtelierTheme {
 const palettes = [
   AtelierTheme(
     'Editorial Dream',
-    'Fashion Without Limits.',
-    Color(0xFFFAF7F2),
-    Color(0xFFFFFFFF),
-    Color(0xFF141419),
-    Color(0xFF67615A),
-    Color(0xFF242126),
-    Color(0xFFECE5DA),
-    Color(0xFFD9C3A5),
+    'Golden hour at home · warm cream & terracotta.',
+    Color(0xFFFAF3E8),
+    Color(0xFFFFFDF9),
+    Color(0xFF2B1E18),
+    Color(0xFF6C584E),
+    Color(0xFF96442D),
+    Color(0xFFEFE3D3),
+    Color(0xFFD4944A),
   ),
   AtelierTheme(
     'Midnight Atelier',
-    'Your after-hours creative space.',
-    Color(0xFF101018),
-    Color(0xFF191925),
-    Color(0xFFF8F5FF),
-    Color(0xFFABA7BD),
-    Color(0xFFA89AFF),
-    Color(0xFF393150),
-    Color(0xFFECA5C8),
+    'Cozy night · deep espresso & amber candlelight.',
+    Color(0xFF181210),
+    Color(0xFF251C18),
+    Color(0xFFF7EFE6),
+    Color(0xFFC1AFA3),
+    Color(0xFFE2A55B),
+    Color(0xFF3D2E25),
+    Color(0xFFC98A92),
     dark: true,
+  ),
+  AtelierTheme(
+    'Golden Hour',
+    'Soft blankets, warm tea & afternoon sun.',
+    Color(0xFFFBF2E4),
+    Color(0xFFFFFDF8),
+    Color(0xFF2E211B),
+    Color(0xFF69564C),
+    Color(0xFF9C4930),
+    Color(0xFFF3E2CA),
+    Color(0xFFD4944A),
+  ),
+  AtelierTheme(
+    'Cozy Night',
+    'Warm umber, dim lamps & quiet evenings.',
+    Color(0xFF17110F),
+    Color(0xFF261D19),
+    Color(0xFFF8F0E7),
+    Color(0xFFC5B3A6),
+    Color(0xFFE5A95E),
+    Color(0xFF3E2D24),
+    Color(0xFFD5969E),
+    dark: true,
+  ),
+  AtelierTheme(
+    'Sage & Linen',
+    'Muted sage leaves & unbleached linen.',
+    Color(0xFFF5F3EC),
+    Color(0xFFFFFEFA),
+    Color(0xFF242B24),
+    Color(0xFF5D675C),
+    Color(0xFF4F6F4E),
+    Color(0xFFE1EAD9),
+    Color(0xFFC98A92),
   ),
   AtelierTheme(
     'Tokyo Neon',

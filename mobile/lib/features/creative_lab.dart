@@ -3,6 +3,9 @@ import '../core/controller.dart';
 import '../core/creative.dart';
 import '../core/fashion_catalog.dart';
 import '../design/components.dart';
+import '../design/cozy_illustrations.dart';
+import '../design/motion.dart';
+import '../design/tokens.dart';
 import 'dialogs.dart';
 import 'moodboards.dart';
 
@@ -12,7 +15,7 @@ Future<void> openCreativeLab(
   VoidCallback openStudio, {
   int section = 0,
 }) => Navigator.of(context).push(
-  MaterialPageRoute<void>(
+  CozyPageRoute<void>(
     builder: (_) =>
         CreativeLab(app: app, openStudio: openStudio, section: section),
   ),
@@ -205,12 +208,17 @@ class _CreativeLabState extends State<CreativeLab> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('The Experiment Lab')),
-    body: AnimatedBuilder(
-      animation: app,
-      builder: (c, _) => ListView(
-        padding: const EdgeInsets.all(24),
+  Widget build(BuildContext context) => MotionPreferences(
+    reduced: app.motionReduced,
+    ambient: app.ambientEnabled,
+    child: Scaffold(
+      appBar: AppBar(title: const Text('The Experiment Lab')),
+    body: CozyBackdrop(
+      showDust: false,
+      child: AnimatedBuilder(
+        animation: app,
+        builder: (c, _) => ListView(
+          padding: const EdgeInsets.all(24),
         children: [
           const Eyebrow('DISCOVER. CREATE. EXPERIMENT. EXPRESS.'),
           const SizedBox(height: 14),
@@ -279,11 +287,20 @@ class _CreativeLabState extends State<CreativeLab> {
             const SizedBox(height: 16),
             if (result != null) ...[
               const SizedBox(height: 24),
-              SizedBox(
-                height: 340,
-                child: LookComposition(
-                  result!.garments,
-                  background: app.palette(Theme.of(context).brightness).soft,
+              ClipRRect(
+                borderRadius: BorderRadius.circular(CozyRadius.lg),
+                child: SizedBox(
+                  height: 340,
+                  child: AnimatedSwitcher(
+                    duration: motionDisabled(context)
+                        ? Duration.zero
+                        : MotionTokens.medium,
+                    child: LookComposition(
+                      result!.garments,
+                      key: ValueKey(result!.ids.join('-')),
+                      background: app.palette(Theme.of(context).brightness).soft,
+                    ),
+                  ),
                 ),
               ),
               const SizedBox(height: 14),
@@ -514,6 +531,8 @@ class _CreativeLabState extends State<CreativeLab> {
             ),
         ],
       ),
+    ),
+    ),
     ),
   );
 }

@@ -22,7 +22,7 @@ An Android-first fashion application built with Flutter, FastAPI and Supabase. E
 | Fashion Roulette and Style Remix | Complete inventory-based combinations, garment locks, occasion/style/color controls and explanations |
 | Aesthetic Fusion | Name and save combinations of two or three curated styles, then try them in the lab |
 | Moodboards | Create, edit and remove boards containing wardrobe references, editorial inspiration, notes and palettes |
-| Personalization | 31 theme presets, personal accent, live preview/apply/cancel, system theme and reduced motion |
+| Personalization | 34 theme presets, personal accent, live preview/apply/cancel, system theme and reduced motion |
 | Login interface | Visible Sign in entry, email/password login, account creation, password visibility and reset-email flow; guest access remains available |
 | Configured services | Authentication, private wardrobe/photo storage, cloud documents, vision recognition, Fit Check and data export; live verification remains pending |
 
@@ -116,7 +116,7 @@ Stop an existing preview first if it uses port 5173. The simple preview launcher
 
 ### Open the login interface
 
-Select **Sign in** in the application header, or **Sign in or create an account** in Profile. The form is visible even in guest-only builds. If account services are not connected, it explains that limitation and disables account submission; it never simulates authentication. Real sign-in requires the connected frontend configuration above. Guest edits are not automatically imported into an account. See [login interface verification](docs/LOGIN_INTERFACE.md).
+The login screen appears on first launch. Choose **Continue as guest** to enter the sample workspace; the app remembers that choice. You can reopen login using **Sign in** in the application header, or **Sign in or create an account** in Profile. The form is visible even in guest-only builds. If account services are not connected, it explains that limitation and disables account submission; it never simulates authentication. Real sign-in requires the connected frontend configuration above. Guest edits are not automatically imported into an account. See [login interface verification](docs/LOGIN_INTERFACE.md).
 
 ## Android builds
 
@@ -168,6 +168,16 @@ Install the backend requirements into the Python environment used for these comm
 
 Host measurements for 100-item experiments and 1,000-item search are in [PERFORMANCE.md](docs/PERFORMANCE.md). They do not establish Android frame rates or VR performance. See the [test report](docs/TEST_REPORT.md) for coverage and limits.
 
+## Interface motion & Cozy Design System
+
+FITORA uses a warm, golden-hour design language (`Golden Hour` warm cream/terracotta/sage/espresso in light mode and `Cozy Night` deep umber/amber candlelight in dark mode) paired with a unified motion system in `mobile/lib/design/motion.dart`:
+
+- **Motion tokens (`MotionTokens`)**: `fast` (150ms), `medium` (250ms), `slow` (400ms), `delight` (600ms), `easeOutBack`, `easeOutCubic`, and `spring(1, 80, 12)`.
+- **Reusable primitives**: `CozySpringPop`, `CozyStaggerReveal`, `CozyParallaxHeader`, `CozyTypewriterHeading`, `CozyShake`, `CozyCheckmark`, `CozyParticleBurst`, `CozySkeletonShimmer`, `CozySwipeDismiss`, `CozyCurtainReveal`, and `CozyPageRoute`.
+- **Login & onboarding**: Animated organic blobs, drifting sunlight dust motes, cursor-following lamp glow, reactive steaming tea cup & swaying plant illustration (`CozyCornerScene`), spring logo pop, letter-by-letter heading reveal, error shake, valid checkmarks, and radial curtain transition.
+- **Cozy features**: Personalized Today dashboard (animated greeting, daily mood card, selectable weather layering cues, ritual streak), Notifications center with spring swipe-to-dismiss, Activity feed & keepsake badges, editable Profile emblem & counting stats, Fuzzy-highlighted Universal Search, and Atmosphere & Settings (Day/Night switcher, ambient motion toggle, reduced motion, offline quiet mode preview).
+- **Accessibility**: Reduced motion (Profile, Settings, or system accessibility setting) makes transitions immediate and disables ambient loops while preserving WCAG AA >= 4.5 contrast across every palette.
+
 ## Architecture and repository map
 
 | Location | Purpose |
@@ -201,3 +211,7 @@ docker build -t fitora-api backend
 ```
 
 Provide backend secrets at runtime and deploy behind HTTPS. The container listens on port 8000. Apply migrations before traffic, configure allowed origins, and establish backups, monitoring and spending limits. Complete privacy, retention/deletion and live service verification before accepting real users' personal photographs. No provider secrets belong in the mobile build.
+
+
+### Resumed login and animation verification
+The combined login-first and cozy-animation update passes **68 Flutter tests** locally. First launch opens the account interface; Continue as guest is remembered without rewriting wardrobe data. Additional activity, notifications, emblems and mood controls are local workspace features. Layering temperatures are example presets, not live weather. Settings can disable ambient loops, and reduced motion also disables them. The offline indicator preview does not disconnect the network. Live Supabase authentication remains dependent on a connected build and separate verification.

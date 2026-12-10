@@ -5,8 +5,9 @@ import 'package:share_plus/share_plus.dart';
 import '../core/controller.dart';
 import '../design/components.dart';
 import '../design/garment_art.dart';
-import 'workflows.dart';
+import '../design/motion.dart';
 import 'creative_lab.dart';
+import 'workflows.dart';
 
 class StudioPage extends StatefulWidget {
   final AppController app;
@@ -55,7 +56,7 @@ class _StudioPageState extends State<StudioPage> {
     final palette = app.palette(Theme.of(context).brightness);
     return ListView(
       key: const PageStorageKey('studio-scroll'),
-      padding: const EdgeInsets.fromLTRB(24, 8, 24, 28),
+      padding: const EdgeInsets.fromLTRB(24, 8, 24, 112),
       children: [
         const Eyebrow('AN OPEN CANVAS. YOUR POINT OF VIEW.'),
         const SizedBox(height: 10),
@@ -133,11 +134,15 @@ class _StudioPageState extends State<StudioPage> {
                   child: AspectRatio(
                     aspectRatio: wide ? .92 : 1.08,
                     child: LayoutBuilder(
-                      builder: (context, box) => Container(
+                      builder: (context, box) => AnimatedContainer(
+                        duration: app.motionReduced
+                            ? Duration.zero
+                            : MotionTokens.medium,
                         clipBehavior: Clip.hardEdge,
                         decoration: BoxDecoration(
                           color: Color(app.boardColor),
                           borderRadius: BorderRadius.circular(24),
+                          boxShadow: palette.cozyShadow,
                         ),
                         child: Stack(
                           children: [
@@ -479,19 +484,36 @@ class _StudioPageState extends State<StudioPage> {
             onTap: () => setState(() => selected = i),
             child: Transform.rotate(
               angle: piece.angle,
-              child: Container(
+              child: AnimatedContainer(
+                duration: app.motionReduced
+                    ? Duration.zero
+                    : MotionTokens.fast,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(14),
+                  boxShadow: selected == i && !exporting
+                      ? [
+                          BoxShadow(
+                            color: app
+                                .palette(Theme.of(context).brightness)
+                                .secondary
+                                .withValues(alpha: .32),
+                            blurRadius: 16,
+                          ),
+                        ]
+                      : null,
                   border: selected == i && !exporting
                       ? Border.all(
                           color: app
                               .palette(Theme.of(context).brightness)
                               .accent,
-                          width: 1.5,
+                          width: 1.8,
                         )
                       : null,
                 ),
-                child: GarmentArt(found.first),
+                child: CozySpringPop(
+                  reduced: app.motionReduced,
+                  child: GarmentArt(found.first),
+                ),
               ),
             ),
           ),

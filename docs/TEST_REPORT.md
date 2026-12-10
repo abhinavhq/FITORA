@@ -48,3 +48,13 @@ Manual Infinity browser verification passed for actual-record search/detail navi
 57 Flutter tests passed locally. Seven new gateway-injected UI tests exercise service availability, validation/reveal, provider-error retry and successful workspace handoff callback, registration password confirmation/email confirmation state, recovery-email confirmation, loading/repeat-submission prevention, and 390px layout at 140% text scale. The existing complete guest journey now enters the form via the header and returns to guest mode before wardrobe/Studio checks. These tests do not authenticate against a live provider or prove cloud data hydration/email delivery.
 
 Login release web build passed, and actual browser review confirmed account mode navigation and guest return on an isolated preview origin. Screenshots were captured on desktop and at 390px phone width; no real credentials were entered or submitted.
+
+
+## Login-first entry and motion
+60 Flutter tests passed. Added coverage for initial login display, remembered guest choice, unchanged wardrobe contents, finite entrance completion, reduced-motion bypass and pointer press/tap preservation. Existing guest app tests explicitly start from an already-dismissed welcome state and still verify login re-entry via the header. Analyzer completed without errors/warnings under --no-fatal-infos; informational framework/style notices remain.
+
+
+## Resumed combined update — 2026-12-10
+The current combined tree passed 68 Flutter tests, including expanded cozy motion, local mood/day-night controls, notifications/settings and achievements coverage. Analyzer exited 0 using --no-fatal-infos with 78 informational notices and no errors/warnings. These results supersede the earlier 60-test snapshot. Preset temperatures are now explicitly labeled as examples; the ritual badge requires a recorded action rather than a default mood. Live provider authentication, push notifications and physical-device animation performance are not claimed.
+
+The resumed release web build passed. Actual browser review on isolated origin 5180 verified automatic login entry, Continue as guest, wardrobe tab navigation and remembered guest entry after full reload. Screenshots: docs/screenshots/login-motion-resumed.jpg and motion-dashboard-resumed.jpg. No real credentials were submitted. Physical-device frame rate and live account services remain unverified.

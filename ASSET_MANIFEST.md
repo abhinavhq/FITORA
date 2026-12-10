@@ -20,3 +20,7 @@ Font sources: https://github.com/google/fonts/tree/main/ofl/playfairdisplay and 
 
 ## Infinity additions
 No new raster/merchant/3D content is introduced. The existing original AI-generated editorials and sample images are reused with explicit source/ownership labels in moodboards and experiments. Actual before/after and creative-browser screenshots are saved under docs/screenshots/infinity-*.jpg. The future 3D manifest is empty; typed metadata and file-intake checks are architecture, not distributed models or a working renderer. Independent license/geometry/rig/device review is still required.
+
+
+## Cozy interface illustrations and motion
+`mobile/lib/design/cozy_illustrations.dart` adds original code-drawn decorative illustrations, backdrops and ambient effects. They are 2D interface decoration, not realistic garment replicas, avatar models or 3D scenes. Existing AI-generated sample/editorial photos retain their source labels. No additional third-party model or image download is bundled by this update.

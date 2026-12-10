@@ -1,3 +1,12 @@
+# Golden Hour Cozy Update
+
+The application adopts a "golden hour at home" design language: warm cream `#FAF3E8` and linen `#FFFDF9` surfaces, deep espresso `#2B1E18` ink, rich terracotta `#96442D`, muted sage `#557354`, dusty rose `#9E5A64`, and warm amber `#D4944A`. Dark mode features `Cozy Night` (`#181210` / `#251C18` with warm amber candlelight accents).
+
+Motion tokens are standardized in `mobile/lib/design/motion.dart`:
+- Durations: `150ms` (fast), `250ms` (medium), `400ms` (slow), `600ms` (delight), `240ms` (theme).
+- Curves and physics: `Curves.easeOutBack`, `Curves.easeOutCubic`, and `SpringDescription(mass: 1, stiffness: 80, damping: 12)`.
+- Reusable components: `CozySpringPop`, `CozyStaggerReveal`, `CozyTypewriterHeading`, `CozyShake`, `CozyCheckmark`, `CozyParticleBurst`, `CozySkeletonShimmer`, `CozySwipeDismiss`, `CozyParallaxHeader`, `CozyCurtainReveal`, `CozyGlassCard`, `CozyBackdrop`, and `CozyCornerScene`.
+
 # Infinity composition update
 
 Today adds a universal search entry and an obsidian Infinity editorial section. The creative lab prioritizes the actual composition and garment locks, with tune controls in an expandable panel; explanations disclose the rule-based method. Moodboards use varied editorial and garment image sizes with source labels. The hero uses a contained image on wide layouts so full silhouettes remain visible. Thirty-one presets include every requested Infinity theme name while preserving existing selections. Personal accent editing and motion settings remain; other advanced appearance settings are deferred.

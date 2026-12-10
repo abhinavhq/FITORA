@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import '../core/controller.dart';
 import '../core/fashion_catalog.dart';
 import '../core/models.dart';
+import '../design/cozy_illustrations.dart';
+import '../design/motion.dart';
+import '../design/tokens.dart';
 
 Future<void> openStyleFinder(BuildContext context, AppController app) =>
-    Navigator.of(
-      context,
-    ).push(MaterialPageRoute<void>(builder: (_) => StyleFinderPage(app: app)));
+    Navigator.of(context).push(
+      CozyPageRoute<void>(builder: (_) => StyleFinderPage(app: app)),
+    );
 
 class StyleFinderPage extends StatefulWidget {
   final AppController app;
@@ -93,14 +96,40 @@ class _StyleFinderPageState extends State<StyleFinderPage> {
   Widget build(BuildContext context) {
     final look = FashionCatalog.looks[lookIndex];
     final scores = choices.scores;
-    return Scaffold(
-      appBar: AppBar(title: const Text('Find My Style')),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 760),
-          child: ListView(
-            padding: const EdgeInsets.all(24),
-            children: [
+    return MotionPreferences(
+      reduced: widget.app.motionReduced,
+      ambient: widget.app.ambientEnabled,
+      child: Scaffold(
+        appBar: AppBar(title: const Text('Find My Style')),
+      body: CozyBackdrop(
+        showDust: false,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 760),
+            child: ListView(
+              padding: const EdgeInsets.all(24),
+              children: [
+                Row(
+                  children: [
+                    for (var i = 0; i < 5; i++)
+                      AnimatedContainer(
+                        duration: motionDisabled(context)
+                            ? Duration.zero
+                            : MotionTokens.medium,
+                        curve: MotionTokens.easeOutBack,
+                        margin: const EdgeInsets.only(right: 6),
+                        width: step == i ? 24 : 8,
+                        height: 8,
+                        decoration: BoxDecoration(
+                          color: i <= step
+                              ? Theme.of(context).colorScheme.primary
+                              : Theme.of(context).colorScheme.primaryContainer,
+                          borderRadius: BorderRadius.circular(CozyRadius.pill),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 12),
               Text(
                 '0${step + 1} / 05 · YOUR STYLE, YOUR CHOICES',
                 style: Theme.of(context).textTheme.bodySmall,
@@ -122,14 +151,23 @@ class _StyleFinderPageState extends State<StyleFinderPage> {
               ),
               const SizedBox(height: 24),
               if (step == 0) ...[
-                SizedBox(
-                  height: 390,
-                  child: Image.asset(
-                    'assets/living/${look['image']}',
-                    semanticLabel:
-                        'AI-generated ${look['aesthetic']} styling editorial',
-                    cacheWidth: 1000,
-                    fit: BoxFit.cover,
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(CozyRadius.lg),
+                  child: SizedBox(
+                    height: 390,
+                    child: AnimatedSwitcher(
+                      duration: motionDisabled(context)
+                          ? Duration.zero
+                          : MotionTokens.medium,
+                      child: Image.asset(
+                        'assets/living/${look['image']}',
+                        key: ValueKey(look['id']),
+                        semanticLabel:
+                            'AI-generated ${look['aesthetic']} styling editorial',
+                        cacheWidth: 1000,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
                   ),
                 ),
                 const Text(
@@ -295,10 +333,12 @@ class _StyleFinderPageState extends State<StyleFinderPage> {
                     ),
                 ],
               ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
+    ),
     );
   }
 }

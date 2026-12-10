@@ -7,7 +7,7 @@ import 'package:fitora/features/style_finder.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  setUp(() => SharedPreferences.setMockInitialValues({'ambientMotion': false}));
   test('Catalog aliases and real vote shares agree with backend contract', () {
     expect(FashionCatalog.canonical(' Tees '), 't-shirt');
     expect(FashionCatalog.role('sari'), 'one_piece');

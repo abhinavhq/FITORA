@@ -1,3 +1,11 @@
+# Resumed login and animation verification — 2026-12-10
+
+The combined login-first, cozy motion and local settings/activity update passes 68 Flutter tests; analyzer reports no errors or warnings. New account entry remembers guest choice without replacing wardrobe data. Ambient loops are optional and disabled by reduced motion. Layering values are labeled examples, not live weather. Local tips/activity/emblems are not cloud analytics, push services or realistic avatars. Live account authentication still requires separate configured-service verification.
+
+# Login-first entry and motion update
+
+The login interface now appears before the first guest session; Continue as guest is remembered without changing wardrobe data. Added finite entrance, form-resize, tab/selection and garment press/hover animations with reduced-motion support. All 60 Flutter tests passed locally. Live account services remain a separate configuration and verification requirement. See docs/LOGIN_INTERFACE.md.
+
 # Login interface update — 2026-12-08
 
 A visible header Sign in entry and responsive account interface now support login, registration/password confirmation, password reveal, reset-email requests and guest return. The form is also visible in unconfigured builds with honest disabled service controls. All 57 Flutter tests passed locally; live Supabase authentication and recovery redirects remain unverified. See [account UI details](docs/LOGIN_INTERFACE.md).

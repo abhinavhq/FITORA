@@ -40,7 +40,7 @@ Future<AppController> launch(
   TestAccountGateway gateway, {
   Future<void> Function()? onAuthenticated,
 }) async {
-  SharedPreferences.setMockInitialValues({});
+  SharedPreferences.setMockInitialValues({'ambientMotion': false});
   final app = AppController(await SharedPreferences.getInstance());
   await tester.pumpWidget(
     MaterialApp(

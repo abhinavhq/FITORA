@@ -8,7 +8,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/api.dart';
 import 'core/controller.dart';
 import 'design/tokens.dart';
-import 'features/shell.dart';
+import 'design/motion.dart';
+import 'features/account_entry.dart';
 
 final appProvider = Provider<AppController>(
   (ref) => throw StateError('AppController must be initialized'),
@@ -48,7 +49,10 @@ class FitoraApp extends ConsumerStatefulWidget {
 class _FitoraAppState extends ConsumerState<FitoraApp> {
   late final router = GoRouter(
     routes: [
-      GoRoute(path: '/', builder: (context, state) => const AtelierShell()),
+      GoRoute(
+        path: '/',
+        builder: (context, state) => AccountEntry(app: ref.read(appProvider)),
+      ),
     ],
   );
   @override
@@ -64,6 +68,11 @@ class _FitoraAppState extends ConsumerState<FitoraApp> {
       animation: app,
       builder: (context, child) => MaterialApp.router(
         title: 'FITORA — Fashion Without Limits.',
+        builder: (context, child) => MotionPreferences(
+          reduced: app.motionReduced,
+          ambient: app.ambientEnabled,
+          child: child ?? const SizedBox.shrink(),
+        ),
         debugShowCheckedModeBanner: false,
         routerConfig: router,
         themeAnimationDuration: app.motionReduced

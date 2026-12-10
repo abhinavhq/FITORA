@@ -1,4 +1,5 @@
 import 'creative.dart';
+import 'cozy_state.dart';
 import 'fashion_catalog.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -13,13 +14,23 @@ class AppController extends ChangeNotifier {
   final SharedPreferences prefs;
   final FitoraApi api;
   AppController(this.prefs, {FitoraApi? api}) : api = api ?? FitoraApi() {
+    welcomeDismissed = prefs.getBool('accountWelcomeDismissed') ?? false;
     themeName = prefs.getString('theme') ?? 'Editorial Dream';
     systemTheme = prefs.getBool('systemTheme') ?? false;
     reduceMotion = prefs.getBool('reduceMotion') ?? false;
-    customAccent = Color(prefs.getInt('customAccent') ?? 0xFF5946C8);
+    ambientMotion = prefs.getBool('ambientMotion') ?? true;
+    offlineMode = prefs.getBool('offlineMode') ?? false;
+    customAccent = Color(prefs.getInt('customAccent') ?? 0xFF96442D);
     guest = !configured || Supabase.instance.client.auth.currentSession == null;
     restoreWorkspace();
   }
+  bool welcomeDismissed = false;
+  Future<void> dismissWelcome() async {
+    await prefs.setBool('accountWelcomeDismissed', true);
+    welcomeDismissed = true;
+    notifyListeners();
+  }
+
   CreativeWorkspace creative = const CreativeWorkspace();
   StyleChoices? styleChoices;
   List<Garment> wardrobe = [];
@@ -28,11 +39,21 @@ class AppController extends ChangeNotifier {
   final List<List<CanvasPiece>> _undo = [], _redo = [];
   String themeName = 'Editorial Dream',
       displayName = '',
-      draftName = 'Untitled edit';
+      draftName = 'Untitled edit',
+      dailyMood = 'Golden Hour',
+      weatherLabel = 'Golden Breeze',
+      avatarId = 'mark';
   String? previewTheme;
-  Color customAccent = const Color(0xFF5946C8);
-  int boardColor = 0xFFF0EBE5;
-  bool guest = true, busy = false, systemTheme = false, reduceMotion = false;
+  Color customAccent = const Color(0xFF96442D);
+  int boardColor = 0xFFF0EBE5, streakDays = 1;
+  bool guest = true,
+      busy = false,
+      systemTheme = false,
+      reduceMotion = false,
+      ambientMotion = true,
+      offlineMode = false;
+  List<CozyNotification> notifications = [...defaultCozyNotifications];
+  List<CozyActivity> activityFeed = [];
   String? error;
   bool get motionReduced =>
       reduceMotion ||
@@ -41,6 +62,16 @@ class AppController extends ChangeNotifier {
           .platformDispatcher
           .accessibilityFeatures
           .disableAnimations;
+  bool get ambientEnabled => ambientMotion && !motionReduced;
+  int get unreadNotifications => notifications.where((n) => !n.read).length;
+  Set<String> get unlockedAchievements => {
+    if (prefs.getString(key('lastActiveDay')) != null) 'cozy_ritual',
+    if (wardrobe.where((g) => !g.archived).length >= 8) 'wardrobe_curator',
+    if (saved.isNotEmpty) 'first_look',
+    if (creative.boards.isNotEmpty) 'moodboard_weaver',
+    if (creative.fusions.isNotEmpty) 'fusion_alchemist',
+    if (themeName != 'Editorial Dream' || colors.isNotEmpty) 'palette_explorer',
+  };
   List<String> aesthetics = [], colors = [], occasions = [], fits = [];
   Timer? _autosave;
   bool get canUndo => _undo.isNotEmpty;
@@ -101,6 +132,29 @@ class AppController extends ChangeNotifier {
       final choices = prefs.getString(key('styleFinder'));
       if (choices != null)
         styleChoices = StyleChoices.fromJson(jsonDecode(choices));
+      dailyMood = prefs.getString(key('dailyMood')) ?? 'Golden Hour';
+      weatherLabel = prefs.getString(key('weatherLabel')) ?? 'Golden Breeze';
+      avatarId = prefs.getString(key('avatarId')) ?? 'mark';
+      streakDays = prefs.getInt(key('streakDays')) ?? 1;
+      final savedNotes = prefs.getString(key('notifications'));
+      notifications = savedNotes != null
+          ? (jsonDecode(savedNotes) as List)
+                .map(
+                  (j) =>
+                      CozyNotification.fromJson(Map<String, dynamic>.from(j)),
+                )
+                .toList()
+          : [
+              ...defaultCozyNotifications.where(
+                (n) => guest || n.id != 'guest-note',
+              ),
+            ];
+      final savedFeed = prefs.getString(key('activityFeed'));
+      activityFeed = savedFeed != null
+          ? (jsonDecode(savedFeed) as List)
+                .map((j) => CozyActivity.fromJson(Map<String, dynamic>.from(j)))
+                .toList()
+          : [];
     } catch (_) {
       error =
           'A local draft could not be restored. Your server wardrobe has not been changed.';
@@ -201,6 +255,11 @@ class AppController extends ChangeNotifier {
       wardrobe[index] = result;
     }
     await persistWardrobe();
+    await recordActivity(
+      editing ? 'Updated garment' : 'Added to wardrobe',
+      '${result.name} · ${result.color} ${result.category}',
+      'wardrobe',
+    );
     notifyListeners();
   }
 
@@ -249,6 +308,16 @@ class AppController extends ChangeNotifier {
     }
     draftName = name;
     await persistDraft();
+    await recordActivity(
+      'Saved outfit look',
+      '$name (${ids.length} pieces)',
+      'studio',
+    );
+    await pushNotification(
+      'Outfit saved to your atelier',
+      '$name is ready to revisit or remix anytime.',
+      category: 'Studio',
+    );
     notifyListeners();
   }
 
@@ -428,6 +497,125 @@ class AppController extends ChangeNotifier {
   Future<void> motion(bool value) async {
     reduceMotion = value;
     await prefs.setBool('reduceMotion', value);
+    notifyListeners();
+  }
+
+  Future<void> setAmbientMotion(bool value) async {
+    ambientMotion = value;
+    await prefs.setBool('ambientMotion', value);
+    notifyListeners();
+  }
+
+  Future<void> setOfflineMode(bool value) async {
+    offlineMode = value;
+    await prefs.setBool('offlineMode', value);
+    notifyListeners();
+  }
+
+  Future<void> toggleDayNight(Brightness currentBrightness) async {
+    if (currentBrightness == Brightness.dark) {
+      await applyTheme('Golden Hour');
+    } else {
+      await applyTheme('Cozy Night');
+    }
+  }
+
+  Future<void> setDailyMood(String mood) async {
+    dailyMood = mood;
+    await prefs.setString(key('dailyMood'), mood);
+    await _bumpStreak();
+    await recordActivity('Set daily mood', mood, 'mood');
+    notifyListeners();
+  }
+
+  Future<void> setWeatherLabel(String label) async {
+    weatherLabel = label;
+    await prefs.setString(key('weatherLabel'), label);
+    await recordActivity('Updated layering cue', label, 'weather');
+    notifyListeners();
+  }
+
+  Future<void> setAvatar(String id) async {
+    avatarId = id;
+    await prefs.setString(key('avatarId'), id);
+    await recordActivity('Updated atelier emblem', id, 'profile');
+    notifyListeners();
+  }
+
+  Future<void> _bumpStreak() async {
+    final today = DateTime.now().toIso8601String().substring(0, 10);
+    final last = prefs.getString(key('lastActiveDay'));
+    if (last != today) {
+      if (last != null) {
+        final prev = DateTime.tryParse(last);
+        final diff = prev == null
+            ? 2
+            : DateTime.parse(today).difference(prev).inDays;
+        streakDays = diff == 1 ? streakDays + 1 : 1;
+      } else {
+        streakDays = 1;
+      }
+      await prefs.setInt(key('streakDays'), streakDays);
+      await prefs.setString(key('lastActiveDay'), today);
+    }
+  }
+
+  Future<void> recordActivity(String title, String detail, String kind) async {
+    final now = DateTime.now();
+    final hh = now.hour.toString().padLeft(2, '0');
+    final mm = now.minute.toString().padLeft(2, '0');
+    activityFeed = [
+      CozyActivity(
+        id: '${now.microsecondsSinceEpoch}',
+        title: title,
+        detail: detail,
+        kind: kind,
+        timeLabel: '$hh:$mm',
+      ),
+      ...activityFeed,
+    ].take(25).toList();
+    await prefs.setString(
+      key('activityFeed'),
+      jsonEncode(activityFeed.map((a) => a.toJson()).toList()),
+    );
+  }
+
+  Future<void> pushNotification(
+    String title,
+    String body, {
+    String category = 'Atelier',
+  }) async {
+    notifications = [
+      CozyNotification(
+        id: '${DateTime.now().microsecondsSinceEpoch}',
+        title: title,
+        body: body,
+        category: category,
+        timeLabel: 'Just now',
+      ),
+      ...notifications,
+    ].take(20).toList();
+    await prefs.setString(
+      key('notifications'),
+      jsonEncode(notifications.map((n) => n.toJson()).toList()),
+    );
+  }
+
+  Future<void> dismissNotification(String id) async {
+    notifications = notifications.where((n) => n.id != id).toList();
+    await prefs.setString(
+      key('notifications'),
+      jsonEncode(notifications.map((n) => n.toJson()).toList()),
+    );
+    notifyListeners();
+  }
+
+  Future<void> markAllNotificationsRead() async {
+    notifications = [for (final n in notifications) n.copyWith(read: true)];
+    await prefs.setString(
+      key('notifications'),
+      jsonEncode(notifications.map((n) => n.toJson()).toList()),
+    );
     notifyListeners();
   }
 

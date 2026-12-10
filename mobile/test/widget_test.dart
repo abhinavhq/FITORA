@@ -6,7 +6,10 @@ import 'package:fitora/main.dart';
 import 'package:fitora/core/controller.dart';
 
 Future<AppController> workspace() async {
-  SharedPreferences.setMockInitialValues({});
+  SharedPreferences.setMockInitialValues({
+    'accountWelcomeDismissed': true,
+    'ambientMotion': false,
+  });
   return AppController(await SharedPreferences.getInstance());
 }
 

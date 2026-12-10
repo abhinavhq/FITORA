@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../core/controller.dart';
 import '../design/components.dart';
+import '../design/motion.dart';
 import 'workflows.dart';
 
 class WardrobePage extends StatefulWidget {
@@ -32,10 +33,13 @@ class _WardrobePageState extends State<WardrobePage> {
     return RefreshIndicator(
       onRefresh: () async {
         await app.perform(app.refresh);
+        if (context.mounted) {
+          showCozyToast(context, 'Wardrobe refreshed.');
+        }
       },
       child: ListView(
         key: const PageStorageKey('wardrobe-scroll'),
-        padding: const EdgeInsets.fromLTRB(24, 8, 24, 28),
+        padding: const EdgeInsets.fromLTRB(24, 8, 24, 112),
         children: [
           const Eyebrow('THE THINGS YOU LOVE'),
           const SizedBox(height: 12),
@@ -134,16 +138,21 @@ class _WardrobePageState extends State<WardrobePage> {
                     mainAxisSpacing: 24,
                     childAspectRatio: compact ? .7 : .73,
                   ),
-                  itemBuilder: (context, i) => GarmentCard(
-                    items[i],
-                    background: i % 3 == 0
-                        ? palette.soft.withValues(alpha: .45)
-                        : palette.surface,
-                    onTap: () => showGarment(context, app, items[i]),
-                    favorite: () => app.perform(
-                      () => app.saveGarment(
-                        items[i].copy(favorite: !items[i].favorite),
-                        editing: true,
+                  itemBuilder: (context, i) => CozyStaggerReveal(
+                    key: ValueKey('wardrobe-${items[i].id}'),
+                    index: i,
+                    stepDelay: const Duration(milliseconds: 35),
+                    child: GarmentCard(
+                      items[i],
+                      background: i % 3 == 0
+                          ? palette.soft.withValues(alpha: .45)
+                          : palette.surface,
+                      onTap: () => showGarment(context, app, items[i]),
+                      favorite: () => app.perform(
+                        () => app.saveGarment(
+                          items[i].copy(favorite: !items[i].favorite),
+                          editing: true,
+                        ),
                       ),
                     ),
                   ),

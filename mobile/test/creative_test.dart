@@ -10,7 +10,7 @@ import 'package:fitora/features/fashion_search.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  setUp(() => SharedPreferences.setMockInitialValues({'ambientMotion': false}));
   test(
     'Roulette preserves locked pieces and complete active inventory across seeds',
     () {

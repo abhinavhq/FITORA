@@ -2,148 +2,256 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 import '../core/controller.dart';
+import '../core/cozy_state.dart';
 import '../core/models.dart';
 import '../design/components.dart';
+import '../design/cozy_illustrations.dart';
 import '../design/garment_art.dart';
+import '../design/motion.dart';
+import '../design/tokens.dart';
+import 'activity_achievements.dart';
 import 'auth.dart';
-import 'style_finder.dart';
 import 'creative_lab.dart';
+import 'notifications.dart';
+import 'settings.dart';
+import 'style_finder.dart';
 import 'workflows.dart';
 
 class ProfilePage extends StatelessWidget {
   final AppController app;
   final VoidCallback openStudio;
   const ProfilePage({super.key, required this.app, required this.openStudio});
+
+  Future<void> _pickAvatar(BuildContext context) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (c) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Choose your atelier emblem.',
+                style: Theme.of(c).textTheme.headlineMedium,
+              ),
+              const SizedBox(height: 16),
+              Wrap(
+                spacing: 12,
+                runSpacing: 12,
+                children: [
+                  for (final option in cozyAvatars)
+                    MotionPress(
+                      child: ChoiceChip(
+                        avatar: Icon(option.icon, size: 18),
+                        label: Text(option.label),
+                        selected: app.avatarId == option.id,
+                        onSelected: (_) async {
+                          await app.setAvatar(option.id);
+                          if (c.mounted) {
+                            Navigator.pop(c);
+                            showCozyToast(
+                              context,
+                              'Emblem updated to ${option.label}.',
+                            );
+                          }
+                        },
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _avatarBadge(BuildContext context, AtelierTheme palette) {
+    final option = cozyAvatars.firstWhere(
+      (a) => a.id == app.avatarId,
+      orElse: () => cozyAvatars.first,
+    );
+    if (option.id == 'mark') return const BrandMark(size: 36);
+    if (option.id == 'initial') {
+      return Text(
+        app.displayName.isEmpty ? 'f' : app.displayName[0].toUpperCase(),
+        style: Theme.of(context).textTheme.headlineMedium,
+      );
+    }
+    return Icon(option.icon, size: 30, color: palette.accent);
+  }
+
   @override
   Widget build(BuildContext context) {
     final palette = app.palette(Theme.of(context).brightness);
     return ListView(
       key: const PageStorageKey('profile-scroll'),
-      padding: const EdgeInsets.fromLTRB(24, 8, 24, 28),
+      padding: const EdgeInsets.fromLTRB(24, 8, 24, 112),
       children: [
         const Eyebrow('YOUR VERY OWN ATELIER'),
         const SizedBox(height: 20),
-        Row(
-          children: [
-            CircleAvatar(
-              radius: 36,
-              backgroundColor: palette.soft,
-              child: const BrandMark(size: 36),
-            ),
-            const SizedBox(width: 18),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    app.displayName.isEmpty
-                        ? 'Hello, individual.'
-                        : app.displayName,
-                    style: Theme.of(context).textTheme.headlineMedium,
+        CozyStaggerReveal(
+          index: 0,
+          child: Row(
+            children: [
+              MotionPress(
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(40),
+                  onTap: () => _pickAvatar(context),
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      CircleAvatar(
+                        radius: 36,
+                        backgroundColor: palette.soft,
+                        child: _avatarBadge(context, palette),
+                      ),
+                      Positioned(
+                        right: -2,
+                        bottom: -2,
+                        child: Container(
+                          padding: const EdgeInsets.all(5),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.primary,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            Icons.edit_outlined,
+                            size: 13,
+                            color: Theme.of(context).colorScheme.onPrimary,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                  Text(
-                    app.guest
-                        ? 'Guest workspace · saved on this device'
-                        : 'Your private fashion workspace',
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                ],
+                ),
               ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 24),
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          title: const Text('Find My Style'),
-          subtitle: Text(
-            app.styleChoices == null
-                ? 'Discover preferences through visual choices'
-                : app.styleChoices!.enabled
-                ? app.styleChoices!.scores
-                      .take(3)
-                      .map((s) => '${s.name} ${s.percentage}')
-                      .join(' · ')
-                : 'Personalization disabled',
+              const SizedBox(width: 18),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      app.displayName.isEmpty
+                          ? 'Hello, individual.'
+                          : app.displayName,
+                      style: Theme.of(context).textTheme.headlineMedium,
+                    ),
+                    Text(
+                      app.guest
+                          ? 'Guest workspace · saved on this device'
+                          : 'Your private fashion workspace',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-          trailing: const Icon(Icons.north_east),
-          onTap: () => openStyleFinder(context, app),
         ),
-        Wrap(
-          spacing: 16,
-          runSpacing: 12,
-          children: [
-            _stat(
-              context,
-              '${app.wardrobe.where((g) => !g.archived).length}',
-              app.guest ? 'sample pieces' : 'wardrobe pieces',
+        const SizedBox(height: 20),
+        CozyStaggerReveal(
+          index: 1,
+          child: ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Find My Style'),
+            subtitle: Text(
+              app.styleChoices == null
+                  ? 'Discover preferences through visual choices'
+                  : app.styleChoices!.enabled
+                  ? app.styleChoices!.scores
+                        .take(3)
+                        .map((s) => '${s.name} ${s.percentage}')
+                        .join(' · ')
+                  : 'Personalization disabled',
             ),
-            _stat(context, '${app.saved.length}', 'saved outfits'),
-            _stat(
-              context,
-              '${app.wardrobe.where((g) => g.favorite).length}',
-              'favorite pieces',
-            ),
-          ],
+            trailing: const Icon(Icons.north_east),
+            onTap: () => openStyleFinder(context, app),
+          ),
+        ),
+        CozyStaggerReveal(
+          index: 2,
+          child: Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: [
+              _stat(
+                context,
+                app.wardrobe.where((g) => !g.archived).length,
+                app.guest ? 'sample pieces' : 'wardrobe pieces',
+              ),
+              _stat(context, app.saved.length, 'saved outfits'),
+              _stat(
+                context,
+                app.wardrobe.where((g) => g.favorite).length,
+                'favorite pieces',
+              ),
+              _stat(context, app.streakDays, 'day ritual'),
+            ],
+          ),
         ),
         SectionTitle(
           'Your Style DNA',
           action: 'Edit ↗',
           onTap: () => showOnboarding(context, app),
         ),
-        Container(
-          padding: const EdgeInsets.all(24),
-          decoration: BoxDecoration(
-            color: palette.soft,
-            borderRadius: BorderRadius.circular(28),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Eyebrow('AN EVOLVING POINT OF VIEW'),
-              const SizedBox(height: 16),
-              Text(
-                app.aesthetics.isEmpty
-                    ? 'Not a label.\nA possibility.'
-                    : app.aesthetics.take(3).join('\n'),
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
-              const SizedBox(height: 16),
-              Wrap(
-                spacing: 8,
-                children: app.colors
-                    .map(
-                      (s) => Tooltip(
-                        message: s,
-                        child: Container(
-                          width: 30,
-                          height: 30,
-                          decoration: BoxDecoration(
-                            color: garmentColor(s),
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: palette.muted.withValues(alpha: .3),
+        CozyStaggerReveal(
+          index: 3,
+          child: CozyGlassCard(
+            padding: const EdgeInsets.all(24),
+            borderRadius: CozyRadius.xl,
+            tint: palette.soft,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Eyebrow('AN EVOLVING POINT OF VIEW'),
+                const SizedBox(height: 14),
+                Text(
+                  app.aesthetics.isEmpty
+                      ? 'Not a label.\nA possibility.'
+                      : app.aesthetics.take(3).join('\n'),
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
+                const SizedBox(height: 14),
+                Wrap(
+                  spacing: 8,
+                  children: app.colors
+                      .map(
+                        (s) => Tooltip(
+                          message: s,
+                          child: Container(
+                            width: 30,
+                            height: 30,
+                            decoration: BoxDecoration(
+                              color: garmentColor(s),
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: palette.muted.withValues(alpha: .3),
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    )
-                    .toList(),
-              ),
-              const SizedBox(height: 16),
-              const Text(
-                'Based on your own selections. No inferred personality labels or invented style percentages.',
-              ),
-              const SizedBox(height: 12),
-              TextButton(
-                onPressed: () => showOnboarding(context, app),
-                child: const Text('Shape my style profile →'),
-              ),
-            ],
+                      )
+                      .toList(),
+                ),
+                const SizedBox(height: 14),
+                const Text(
+                  'Based on your own selections. No inferred personality labels or invented style percentages.',
+                ),
+                const SizedBox(height: 10),
+                TextButton(
+                  onPressed: () => showOnboarding(context, app),
+                  child: const Text('Shape my style profile →'),
+                ),
+              ],
+            ),
           ),
         ),
         const SectionTitle('Your wardrobe, at a glance'),
-        for (final group in [
+        for (final group in const [
           'Tops',
           'Bottoms',
           'Layers',
@@ -158,13 +266,25 @@ class ProfilePage extends StatelessWidget {
                 Expanded(
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(8),
-                    child: LinearProgressIndicator(
-                      minHeight: 8,
-                      value: app.wardrobe.isEmpty
-                          ? 0
-                          : app.wardrobe.where((g) => g.group == group).length /
-                                app.wardrobe.length,
-                      backgroundColor: palette.soft,
+                    child: TweenAnimationBuilder<double>(
+                      tween: Tween(
+                        begin: 0,
+                        end: app.wardrobe.isEmpty
+                            ? 0
+                            : app.wardrobe
+                                      .where((g) => g.group == group)
+                                      .length /
+                                  app.wardrobe.length,
+                      ),
+                      duration: app.motionReduced
+                          ? Duration.zero
+                          : MotionTokens.delight,
+                      curve: MotionTokens.easeOutCubic,
+                      builder: (context, v, _) => LinearProgressIndicator(
+                        minHeight: 8,
+                        value: v,
+                        backgroundColor: palette.soft,
+                      ),
                     ),
                   ),
                 ),
@@ -186,6 +306,15 @@ class ProfilePage extends StatelessWidget {
           trailing: const Icon(Icons.north_east),
           onTap: () => openCreativeLab(context, app, openStudio, section: 2),
         ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Rituals, badges & activity'),
+          subtitle: Text(
+            '${app.unlockedAchievements.length} of ${cozyAchievements.length} badges · ${app.activityFeed.length} recent moments',
+          ),
+          trailing: const Icon(Icons.north_east),
+          onTap: () => openActivityAndStreaks(context, app),
+        ),
         const SectionTitle('Saved for another day'),
         if (app.saved.isEmpty)
           EmptyState(
@@ -198,48 +327,53 @@ class ProfilePage extends StatelessWidget {
         ...app.saved.map(
           (look) => Padding(
             padding: const EdgeInsets.only(bottom: 16),
-            child: Material(
-              clipBehavior: Clip.antiAlias,
-              color: palette.surface,
-              borderRadius: BorderRadius.circular(24),
-              child: Column(
-                children: [
-                  SizedBox(
-                    height: 240,
-                    child: LookComposition(
-                      app.wardrobe
-                          .where((g) => look.itemIds.contains(g.id))
-                          .toList(),
-                      background: palette.soft,
-                    ),
-                  ),
-                  ListTile(
-                    title: Text(look.name),
-                    subtitle: Text('${look.itemIds.length} pieces'),
-                    onTap: () {
-                      app.arrange(
-                        look.itemIds
-                            .where((id) => app.wardrobe.any((g) => g.id == id))
+            child: MotionPress(
+              child: Material(
+                clipBehavior: Clip.antiAlias,
+                color: palette.surface,
+                borderRadius: BorderRadius.circular(24),
+                child: Column(
+                  children: [
+                    SizedBox(
+                      height: 240,
+                      child: LookComposition(
+                        app.wardrobe
+                            .where((g) => look.itemIds.contains(g.id))
                             .toList(),
-                      );
-                      app.draftName = look.name;
-                      app.changed();
-                      openStudio();
-                    },
-                    trailing: IconButton(
-                      tooltip: 'Delete saved outfit',
-                      icon: const Icon(Icons.delete_outline),
-                      onPressed: () async {
-                        if (await confirm(
-                          context,
-                          'Delete this saved look?',
-                          'Your individual clothing pieces will be kept.',
-                        ))
-                          await app.perform(() => app.deleteLook(look));
-                      },
+                        background: palette.soft,
+                      ),
                     ),
-                  ),
-                ],
+                    ListTile(
+                      title: Text(look.name),
+                      subtitle: Text('${look.itemIds.length} pieces'),
+                      onTap: () {
+                        app.arrange(
+                          look.itemIds
+                              .where(
+                                (id) => app.wardrobe.any((g) => g.id == id),
+                              )
+                              .toList(),
+                        );
+                        app.draftName = look.name;
+                        app.changed();
+                        openStudio();
+                      },
+                      trailing: IconButton(
+                        tooltip: 'Delete saved outfit',
+                        icon: const Icon(Icons.delete_outline),
+                        onPressed: () async {
+                          if (await confirm(
+                            context,
+                            'Delete this saved look?',
+                            'Your individual clothing pieces will be kept.',
+                          )) {
+                            await app.perform(() => app.deleteLook(look));
+                          }
+                        },
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -250,6 +384,18 @@ class ProfilePage extends StatelessWidget {
           'Theme studio',
           palette.name,
           () => showThemeStudio(context, app),
+        ),
+        _setting(
+          Icons.settings_outlined,
+          'Atmosphere & settings',
+          'Day/night switcher, ambient motion & offline mode',
+          () => openCozySettings(context, app),
+        ),
+        _setting(
+          Icons.notifications_none_rounded,
+          'Notifications center',
+          '${app.unreadNotifications} unread atelier notes',
+          () => openNotificationsCenter(context, app),
         ),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
@@ -280,19 +426,21 @@ class ProfilePage extends StatelessWidget {
         _setting(
           Icons.widgets_outlined,
           'Design gallery',
-          'Review FITORA components',
+          'Review FITORA components & motion tokens',
           () => gallery(context),
         ),
         const SizedBox(height: 20),
-        FilledButton(
-          onPressed: () async {
-            if (app.guest) {
-              await showAuth(context, app);
-            } else {
-              await app.perform(app.signOut);
-            }
-          },
-          child: Text(app.guest ? 'Sign in or create an account' : 'Sign out'),
+        MotionPress(
+          child: FilledButton(
+            onPressed: () async {
+              if (app.guest) {
+                await showAuth(context, app);
+              } else {
+                await app.perform(app.signOut);
+              }
+            },
+            child: Text(app.guest ? 'Sign in or create an account' : 'Sign out'),
+          ),
         ),
         const SizedBox(height: 20),
         Center(
@@ -305,20 +453,12 @@ class ProfilePage extends StatelessWidget {
     );
   }
 
-  Widget _stat(BuildContext context, String value, String label) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-    decoration: BoxDecoration(
-      color: Theme.of(context).colorScheme.surface,
-      borderRadius: BorderRadius.circular(20),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(value, style: Theme.of(context).textTheme.headlineMedium),
-        Text(label, style: Theme.of(context).textTheme.bodySmall),
-      ],
-    ),
+  Widget _stat(BuildContext context, int value, String label) => CozyGlassCard(
+    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+    borderRadius: 20,
+    child: CozyAnimatedStat(value: value, label: label),
   );
+
   Widget _setting(
     IconData icon,
     String title,
@@ -332,6 +472,7 @@ class ProfilePage extends StatelessWidget {
     trailing: const Icon(Icons.chevron_right),
     onTap: action,
   );
+
   Future<void> privacy(BuildContext context) async {
     await showModalBottomSheet<void>(
       context: context,
@@ -449,8 +590,9 @@ class ProfilePage extends StatelessWidget {
     if (!await app.perform(() async {
           history = await app.api.get('/fit-check');
         }) ||
-        !context.mounted)
+        !context.mounted) {
       return;
+    }
     await showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
@@ -496,7 +638,7 @@ class ProfilePage extends StatelessWidget {
   }
 
   Future<void> gallery(BuildContext context) => Navigator.of(context).push(
-    MaterialPageRoute<void>(
+    CozyPageRoute<void>(
       builder: (c) => Scaffold(
         appBar: AppBar(title: const Text('Design gallery')),
         body: ListView(
@@ -504,13 +646,25 @@ class ProfilePage extends StatelessWidget {
           children: [
             const BrandMark(size: 64),
             const SectionTitle('Fashion in Motion'),
-            const Eyebrow('EDITORIAL / COMPONENT SYSTEM'),
-            const SizedBox(height: 24),
+            const Eyebrow('COZY EDITORIAL / MOTION TOKENS'),
+            const SizedBox(height: 16),
+            const Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: [
+                CozyLoader(kind: CozyLoaderKind.cup, label: 'Steaming cup'),
+                CozyLoader(kind: CozyLoaderKind.candle, label: 'Candlelight'),
+                CozyLoader(kind: CozyLoaderKind.plant, label: 'Growing plant'),
+              ],
+            ),
+            const SizedBox(height: 16),
+            const CozySkeletonShimmer(height: 52),
+            const SizedBox(height: 16),
             FilledButton(
               onPressed: () => inform(
                 c,
                 'Primary action',
-                'This component uses the active theme tokens.',
+                'This component uses the active theme tokens and 150/250/400/600ms motion scale.',
               ),
               child: const Text('Primary action'),
             ),

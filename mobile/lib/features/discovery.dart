@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../core/controller.dart';
 import '../core/fashion_catalog.dart';
 import '../design/components.dart';
+import '../design/motion.dart';
+import '../design/tokens.dart';
 import 'style_finder.dart';
 
 class DiscoveryPage extends StatefulWidget {
@@ -143,7 +145,7 @@ class _DiscoveryPageState extends State<DiscoveryPage> {
 
   @override
   Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.fromLTRB(24, 8, 24, 28),
+    padding: const EdgeInsets.fromLTRB(24, 8, 24, 112),
     children: [
       const Eyebrow('THE STYLE FILES'),
       const SizedBox(height: 16),
@@ -170,39 +172,50 @@ class _DiscoveryPageState extends State<DiscoveryPage> {
           spacing: 16,
           runSpacing: 24,
           children: [
-            for (final look in FashionCatalog.looks)
+            for (var i = 0; i < FashionCatalog.looks.length; i++)
               SizedBox(
                 width: box.maxWidth > 700
                     ? (box.maxWidth - 16) / 2
                     : box.maxWidth,
-                child: InkWell(
-                  onTap: () => detail(
-                    FashionCatalog.aesthetics.firstWhere(
-                      (s) => s['name'] == look['aesthetic'],
-                    ),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      AspectRatio(
-                        aspectRatio: 1.15,
-                        child: Image.asset(
-                          'assets/living/${look['image']}',
-                          fit: BoxFit.cover,
+                child: CozyStaggerReveal(
+                  index: i,
+                  child: MotionPress(
+                    hoverGlow: Theme.of(c).colorScheme.secondary,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(CozyRadius.lg),
+                      onTap: () => detail(
+                        FashionCatalog.aesthetics.firstWhere(
+                          (s) =>
+                              s['name'] == FashionCatalog.looks[i]['aesthetic'],
                         ),
                       ),
-                      const SizedBox(height: 12),
-                      Text(
-                        look['title'],
-                        style: Theme.of(c).textTheme.headlineMedium,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(CozyRadius.lg),
+                            child: AspectRatio(
+                              aspectRatio: 1.15,
+                              child: Image.asset(
+                                'assets/living/${FashionCatalog.looks[i]['image']}',
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            FashionCatalog.looks[i]['title'],
+                            style: Theme.of(c).textTheme.headlineMedium,
+                          ),
+                          Text(FashionCatalog.looks[i]['description']),
+                          const SizedBox(height: 6),
+                          Text(
+                            'AI-generated editorial',
+                            style: Theme.of(c).textTheme.bodySmall,
+                          ),
+                        ],
                       ),
-                      Text(look['description']),
-                      const SizedBox(height: 6),
-                      Text(
-                        'AI-generated editorial',
-                        style: Theme.of(c).textTheme.bodySmall,
-                      ),
-                    ],
+                    ),
                   ),
                 ),
               ),
