@@ -6,7 +6,7 @@ Discover. Create. Experiment. Express.
 
 An Android-first fashion application built with Flutter, FastAPI and Supabase. Explore your style, organize a wardrobe and create outfits in an interactive 2D Studio. A clearly labeled guest workspace works without service credentials.
 
-**Status:** prerelease. The creative milestone is implemented; the full immersive fashion roadmap is unfinished. See [development status](DEVELOPMENT_STATUS.md) and [quality acceptance criteria](QUALITY_ACCEPTANCE_CRITERIA.md).
+**Status:** prerelease. Login, creative tools, outfit planning, wear insights and a dated Trend Radar are implemented; the full immersive fashion roadmap is unfinished. See [development status](DEVELOPMENT_STATUS.md) and [quality acceptance criteria](QUALITY_ACCEPTANCE_CRITERIA.md).
 
 ![Actual FITORA application screenshot](docs/screenshots/infinity-after.jpg)
 
@@ -145,15 +145,15 @@ The current [Gradle configuration](mobile/android/app/build.gradle.kts) uses the
 
 ## Verification
 
-The INFINITY code milestone at [`300d269`](https://github.com/abhinavhq/FITORA/commit/300d269945443e65a0f546090611df0938d35f55) passed:
+The latest feature commit, [`21ac0e5`](https://github.com/abhinavhq/FITORA/commit/21ac0e50b879c8cb84b4d6f6d94d4913093c455b), passed [GitHub Actions](https://github.com/abhinavhq/FITORA/actions/runs/48818201371) on 11 December 2026:
 
-- **30 backend tests** and **50 Flutter tests**.
+- **34 backend tests** and the full Flutter suite (**76 test cases**).
 - Flutter analysis with no errors or warnings; informational SDK/style notices remain.
-- Android debug APK and release web builds in [GitHub Actions](https://github.com/abhinavhq/FITORA/actions/runs/47838083983).
-- Actual browser search, fusion creation, locked-piece regeneration, Studio handoff, moodboard editing and full-reload restoration.
-- Phone-width visual inspection at 390 × 844. [Screenshots](docs/screenshots/) are actual application captures.
+- Android debug APK and release web builds.
+- Local browser checks covering login-first entry, guest access, plan creation, explicit wear logging, entered purchase cost, cost-per-wear calculation, undo, reload persistence and Trend Radar handoff to Creative Lab.
+- A 390px-wide, enlarged-text widget regression for weekly planning. Earlier [screenshots](docs/screenshots/) document previous browser inspections; they do not represent every new screen.
 
-Download the milestone's [debug APK artifact](https://github.com/abhinavhq/FITORA/actions/runs/47838083983/artifacts/16068166667) or find newer artifacts in [Actions](https://github.com/abhinavhq/FITORA/actions). GitHub artifacts require appropriate access and expire.
+Download the [debug APK](https://github.com/abhinavhq/FITORA/actions/runs/48818201371/artifacts/16540661552) or [web preview](https://github.com/abhinavhq/FITORA/actions/runs/48818201371/artifacts/16539088232). GitHub artifacts require appropriate access and expire. A successful APK build does not establish physical-device performance or production readiness.
 
 Reproduce checks from the repository root:
 
@@ -179,8 +179,8 @@ FITORA uses a warm, golden-hour design language (`Golden Hour` warm cream/terrac
 - **Motion tokens (`MotionTokens`)**: `fast` (150ms), `medium` (250ms), `slow` (400ms), `delight` (600ms), `easeOutBack`, `easeOutCubic`, and `spring(1, 80, 12)`.
 - **Reusable primitives**: `CozySpringPop`, `CozyStaggerReveal`, `CozyParallaxHeader`, `CozyTypewriterHeading`, `CozyShake`, `CozyCheckmark`, `CozyParticleBurst`, `CozySkeletonShimmer`, `CozySwipeDismiss`, `CozyCurtainReveal`, and `CozyPageRoute`.
 - **Login & onboarding**: Animated organic blobs, drifting sunlight dust motes, cursor-following lamp glow, reactive steaming tea cup & swaying plant illustration (`CozyCornerScene`), spring logo pop, letter-by-letter heading reveal, error shake, valid checkmarks, and radial curtain transition.
-- **Cozy features**: Personalized Today dashboard (animated greeting, daily mood card, selectable weather layering cues, ritual streak), Notifications center with spring swipe-to-dismiss, Activity feed & keepsake badges, editable Profile emblem & counting stats, Fuzzy-highlighted Universal Search, and Atmosphere & Settings (Day/Night switcher, ambient motion toggle, reduced motion, offline quiet mode preview).
-- **Accessibility**: Reduced motion (Profile, Settings, or system accessibility setting) makes transitions immediate and disables ambient loops while preserving WCAG AA >= 4.5 contrast across every palette.
+- **Cozy features**: Personalized Today dashboard (animated greeting, daily mood card, selectable example layering cues, ritual streak), Notifications center with spring swipe-to-dismiss, Activity feed & keepsake badges, editable Profile emblem & counting stats, Fuzzy-highlighted Universal Search, and Atmosphere & Settings (Day/Night switcher, ambient motion toggle, reduced motion, offline quiet mode preview).
+- **Accessibility**: Reduced motion (Profile, Settings, or system accessibility setting) makes transitions immediate and disables ambient loops while retaining the tested text/action contrast behavior. Automated contrast checks do not constitute full accessibility certification.
 
 ## Architecture and repository map
 
@@ -201,7 +201,7 @@ Read [architecture](ARCHITECTURE.md), [design system](DESIGN_SYSTEM.md), [implem
 ## What remains unfinished
 
 - Genuine avatar customization/dressing, real-time 3D boutiques/worlds/runways, specialized virtual try-on, camera AR and headset VR. No compatible licensed 3D assets or renderer are bundled; asset intake validation is not a working 3D experience.
-- Streaming AI Stylist, richer personalization, Style Battle, expanded garment variants, planning/usage analytics and other advanced creative workflows.
+- Streaming AI Stylist, richer personalization, Style Battle, expanded garment variants, automated usage inference and other advanced creative workflows. Explicit planning and wear analytics are available now.
 - Background/texture/typography/navigation/lighting/environment customization beyond the current themes and personal accent.
 - Live Supabase/RLS/export/deletion verification, real AI quality evaluation, physical Android profiling and broader accessibility/end-to-end/golden testing.
 - Optimized delivery versions of the original PNG imagery, production signing, subscriptions, store readiness and commercial validation.
@@ -217,9 +217,12 @@ docker build -t fitora-api backend
 Provide backend secrets at runtime and deploy behind HTTPS. The container listens on port 8000. Apply migrations before traffic, configure allowed origins, and establish backups, monitoring and spending limits. Complete privacy, retention/deletion and live service verification before accepting real users' personal photographs. No provider secrets belong in the mobile build.
 
 
-### Resumed login and animation verification
-The combined login-first and cozy-animation update passes **68 Flutter tests** locally. First launch opens the account interface; Continue as guest is remembered without rewriting wardrobe data. Additional activity, notifications, emblems and mood controls are local workspace features. Layering temperatures are example presets, not live weather. Settings can disable ambient loops, and reduced motion also disables them. The offline indicator preview does not disconnect the network. Live Supabase authentication remains dependent on a connected build and separate verification.
+## Login and motion behavior
+
+First launch opens the account interface; Continue as guest is remembered without rewriting wardrobe data. Activity, notifications, emblems and mood controls are local workspace features. Layering temperatures are example presets. Settings can disable ambient loops, and reduced motion also disables them. The offline indicator preview does not disconnect the network. Live Supabase authentication requires a connected build and separate verification.
 
 ## Planning and trend update — 11 December 2026
 
 Planner, packing and wardrobe insights work locally for guests. Plans never count as wears until explicitly logged. Costs use entered purchase prices and distinct recorded wear days; missing inputs stay unknown and currencies are never combined. The dated Trend Radar links research to experiments with existing wardrobe pieces. See [research and feature decisions](docs/TRENDS_2026_2027.md). Connected storage requires migration 005 and live verification.
+
+Open **Profile → Planner & wear insights** to create plans, pack selected garments, log wear or enter purchase prices. Use **Discover → Trend Radar** for the dated research snapshot and wardrobe experiments. Weekly/day filters narrow the plans and combined packing list. You can undo wear records; missing prices or wear history remain unknown.
