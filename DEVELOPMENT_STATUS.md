@@ -77,3 +77,8 @@ Keep Flutter, Riverpod, GoRouter, Dio and FastAPI. Preserve Supabase RLS by forw
 
 ## Latest follow-up test session
 20 backend tests passed in 4.64 seconds; 22 Flutter tests passed in 34 seconds. Actual browser testing on an isolated local origin verified manual clothing creation/editing, search/favorite updates, Studio dragging/resizing/rotation, outfit saving, and persistence of the garment, draft transforms, saved outfit and dark theme after a full reload. A dark-theme action-label contrast issue was fixed and covered by new preset/custom-color contrast tests. See docs/TEST_REPORT.md for evidence and limits. Live Supabase/AI and physical Android verification remain pending.
+
+
+## 11 December 2026 — planning and dated trend research
+
+Added weekly outfit plans, combined packing, explicit wear history with undo, wardrobe utilization, entered purchase prices and per-item cost per wear. A dated Trend Radar links primary research to working wardrobe experiments. Guest persistence is implemented; cloud endpoints and migration 005 are supplied but need live verification. Research, scope and external dependencies are recorded in [the feature notes](docs/TRENDS_2026_2027.md). The immersive roadmap remains unfinished.

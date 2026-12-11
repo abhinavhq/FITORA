@@ -1,3 +1,4 @@
+import 'lifestyle.dart';
 import 'creative.dart';
 import 'cozy_state.dart';
 import 'fashion_catalog.dart';
@@ -31,6 +32,7 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
+  LifestyleState lifestyle = const LifestyleState();
   CreativeWorkspace creative = const CreativeWorkspace();
   StyleChoices? styleChoices;
   List<Garment> wardrobe = [];
@@ -96,6 +98,7 @@ class AppController extends ChangeNotifier {
   }
 
   void restoreWorkspace() {
+    lifestyle = const LifestyleState();
     creative = const CreativeWorkspace();
     styleChoices = null;
     wardrobe = guest ? [...sampleWardrobe] : [];
@@ -126,6 +129,9 @@ class AppController extends ChangeNotifier {
       occasions = prefs.getStringList(key('occasions')) ?? [];
       fits = prefs.getStringList(key('fits')) ?? [];
       displayName = prefs.getString(key('name')) ?? '';
+      final lifestyleData = prefs.getString(key('lifestyle'));
+      if (lifestyleData != null)
+        lifestyle = LifestyleState.fromJson(jsonDecode(lifestyleData));
       final creativeData = prefs.getString(key('creative'));
       if (creativeData != null)
         creative = CreativeWorkspace.fromJson(jsonDecode(creativeData));
@@ -194,6 +200,10 @@ class AppController extends ChangeNotifier {
       fits = List<String>.from(p['fits'] ?? []);
       occasions = List<String>.from(p['occasions'] ?? []);
     }
+    final lifestyleRows = await api.get('/lifestyle');
+    lifestyle = LifestyleState.fromJson(
+      Map<String, dynamic>.from(lifestyleRows['document']),
+    );
     final creativeRows = await api.get('/creative');
     creative = CreativeWorkspace.fromJson(
       Map<String, dynamic>.from(creativeRows['document']),
@@ -266,6 +276,8 @@ class AppController extends ChangeNotifier {
   Future<void> deleteGarment(Garment item) async {
     if (!guest) await api.delete('/wardrobe/${item.id}');
     wardrobe.removeWhere((g) => g.id == item.id);
+    lifestyle = lifestyle.withoutItem(item.id);
+    await prefs.setString(key('lifestyle'), jsonEncode(lifestyle.toJson()));
     creative = creative.copy(
       boards: [
         for (final b in creative.boards)
@@ -652,6 +664,106 @@ class AppController extends ChangeNotifier {
     }
     notifyListeners();
   }
+
+  bool _savingLifestyle = false;
+  Future<void> saveLifestyle(LifestyleState document) async {
+    if (_savingLifestyle)
+      throw StateError(
+        'A planner change is still saving. Try again in a moment.',
+      );
+    if (document.plans.length > 100 ||
+        document.wears.length > 500 ||
+        document.purchases.length > 300)
+      throw StateError(
+        'This workspace has reached its planner or log limit. Export and remove old records to make room.',
+      );
+    final scope = workspace;
+    _savingLifestyle = true;
+    try {
+      if (!guest) await api.put('/lifestyle', {'document': document.toJson()});
+      if (scope != workspace)
+        throw StateError('The workspace changed. Reopen your planner.');
+      await prefs.setString(
+        'workspace.$scope.lifestyle',
+        jsonEncode(document.toJson()),
+      );
+      lifestyle = document;
+      notifyListeners();
+    } finally {
+      _savingLifestyle = false;
+    }
+  }
+
+  Future<void> packForPlans(
+    Set<String> planIds,
+    String itemId,
+    bool packed,
+  ) async => saveLifestyle(
+    lifestyle.copy(
+      plans: [
+        for (final p in lifestyle.plans)
+          if (planIds.contains(p.id) && p.itemIds.contains(itemId))
+            p.copy(
+              packedIds: packed
+                  ? {...p.packedIds, itemId}.toList()
+                  : p.packedIds.where((id) => id != itemId).toList(),
+            )
+          else
+            p,
+      ],
+    ),
+  );
+  Future<void> logPlan(OutfitPlan plan) async {
+    if (plan.worn) return;
+    if (plan.date.compareTo(calendarDate(DateTime.now())) > 0)
+      throw StateError('Future plans cannot be marked worn yet.');
+    if (plan.itemIds.isEmpty ||
+        plan.itemIds.any((id) => !wardrobe.any((g) => g.id == id)))
+      throw StateError(
+        'This plan has unavailable pieces. Edit it before logging wear.',
+      );
+    final signature = (List<String>.of(plan.itemIds)..sort()).join('|');
+    if (lifestyle.wears.any(
+      (w) =>
+          w.date == plan.date &&
+          (List<String>.of(w.itemIds)..sort()).join('|') == signature,
+    ))
+      throw StateError('This outfit is already logged on that date.');
+    final entry = WearEntry(
+      'wear-${DateTime.now().microsecondsSinceEpoch}',
+      plan.date,
+      List.of(plan.itemIds),
+      planId: plan.id,
+    );
+    await saveLifestyle(
+      lifestyle.copy(
+        plans: [
+          for (final p in lifestyle.plans)
+            p.id == plan.id ? p.copy(worn: true) : p,
+        ],
+        wears: [...lifestyle.wears, entry],
+      ),
+    );
+  }
+
+  Future<void> removeWear(WearEntry wear) async => saveLifestyle(
+    lifestyle.copy(
+      wears: lifestyle.wears.where((w) => w.id != wear.id).toList(),
+      plans: [
+        for (final p in lifestyle.plans)
+          p.id == wear.planId ? p.copy(worn: false) : p,
+      ],
+    ),
+  );
+  Future<void> removePlan(OutfitPlan plan) async => saveLifestyle(
+    lifestyle.copy(
+      plans: lifestyle.plans.where((p) => p.id != plan.id).toList(),
+      wears: [
+        for (final w in lifestyle.wears)
+          w.planId == plan.id ? WearEntry(w.id, w.date, w.itemIds) : w,
+      ],
+    ),
+  );
 
   bool _savingCreative = false;
   Future<void> saveCreative(CreativeWorkspace document) async {

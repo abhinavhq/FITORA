@@ -1,3 +1,5 @@
+import 'planner.dart';
+import 'trend_radar.dart';
 import 'package:flutter/material.dart';
 import '../core/controller.dart';
 import '../core/cozy_state.dart';
@@ -441,6 +443,24 @@ class _TodayPageState extends State<TodayPage> {
               ],
             ),
           ),
+        ),
+        const SizedBox(height: 22),
+        Wrap(
+          spacing: 12,
+          runSpacing: 8,
+          children: [
+            OutlinedButton.icon(
+              onPressed: () => openPlanner(context, app),
+              icon: const Icon(Icons.calendar_month_outlined),
+              label: const Text('Planner & wear insights'),
+            ),
+            OutlinedButton.icon(
+              onPressed: () =>
+                  openTrendRadar(context, app, () => widget.navigate(2)),
+              icon: const Icon(Icons.explore_outlined),
+              label: const Text('Trend Radar · 2027'),
+            ),
+          ],
         ),
         const SectionTitle('Your style, in motion'),
         LayoutBuilder(

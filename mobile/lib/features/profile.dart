@@ -1,3 +1,4 @@
+import 'planner.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
@@ -315,6 +316,15 @@ class ProfilePage extends StatelessWidget {
           trailing: const Icon(Icons.north_east),
           onTap: () => openActivityAndStreaks(context, app),
         ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Planner & wear insights'),
+          subtitle: Text(
+            '${app.lifestyle.plans.length} plans · ${app.lifestyle.wears.length} explicit wear logs',
+          ),
+          trailing: const Icon(Icons.north_east),
+          onTap: () => openPlanner(context, app),
+        ),
         const SectionTitle('Saved for another day'),
         if (app.saved.isEmpty)
           EmptyState(
@@ -439,7 +449,9 @@ class ProfilePage extends StatelessWidget {
                 await app.perform(app.signOut);
               }
             },
-            child: Text(app.guest ? 'Sign in or create an account' : 'Sign out'),
+            child: Text(
+              app.guest ? 'Sign in or create an account' : 'Sign out',
+            ),
           ),
         ),
         const SizedBox(height: 20),
@@ -508,6 +520,7 @@ class ProfilePage extends StatelessWidget {
                           'draft': app.draft,
                           'style_finder': app.styleChoices?.toJson(),
                           'creative': app.creative.toJson(),
+                          'lifestyle': app.lifestyle.toJson(),
                         }
                       : await app.api.get('/privacy/export');
                   await SharePlus.instance.share(

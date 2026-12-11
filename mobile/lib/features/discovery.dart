@@ -1,3 +1,4 @@
+import 'trend_radar.dart';
 import 'package:flutter/material.dart';
 import '../core/controller.dart';
 import '../core/fashion_catalog.dart';
@@ -148,6 +149,15 @@ class _DiscoveryPageState extends State<DiscoveryPage> {
     padding: const EdgeInsets.fromLTRB(24, 8, 24, 112),
     children: [
       const Eyebrow('THE STYLE FILES'),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: TextButton.icon(
+          onPressed: () =>
+              openTrendRadar(context, widget.app, widget.openStudio),
+          icon: const Icon(Icons.explore_outlined),
+          label: const Text('Trend Radar · researched 11 Dec 2026'),
+        ),
+      ),
       const SizedBox(height: 16),
       Text(
         'Discover your next chapter.',

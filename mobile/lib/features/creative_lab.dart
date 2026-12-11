@@ -14,10 +14,17 @@ Future<void> openCreativeLab(
   AppController app,
   VoidCallback openStudio, {
   int section = 0,
+  List<String> initialStyles = const [],
+  List<String> initialColors = const [],
 }) => Navigator.of(context).push(
   CozyPageRoute<void>(
-    builder: (_) =>
-        CreativeLab(app: app, openStudio: openStudio, section: section),
+    builder: (_) => CreativeLab(
+      app: app,
+      openStudio: openStudio,
+      section: section,
+      initialStyles: initialStyles,
+      initialColors: initialColors,
+    ),
   ),
 );
 
@@ -25,11 +32,14 @@ class CreativeLab extends StatefulWidget {
   final AppController app;
   final VoidCallback openStudio;
   final int section;
+  final List<String> initialStyles, initialColors;
   const CreativeLab({
     super.key,
     required this.app,
     required this.openStudio,
     this.section = 0,
+    this.initialStyles = const [],
+    this.initialColors = const [],
   });
   @override
   State<CreativeLab> createState() => _CreativeLabState();
@@ -50,6 +60,8 @@ class _CreativeLabState extends State<CreativeLab> {
   void initState() {
     super.initState();
     section = widget.section;
+    styles = List.of(widget.initialStyles);
+    colors = List.of(widget.initialColors);
     generate();
   }
 
@@ -213,326 +225,339 @@ class _CreativeLabState extends State<CreativeLab> {
     ambient: app.ambientEnabled,
     child: Scaffold(
       appBar: AppBar(title: const Text('The Experiment Lab')),
-    body: CozyBackdrop(
-      showDust: false,
-      child: AnimatedBuilder(
-        animation: app,
-        builder: (c, _) => ListView(
-          padding: const EdgeInsets.all(24),
-        children: [
-          const Eyebrow('DISCOVER. CREATE. EXPERIMENT. EXPRESS.'),
-          const SizedBox(height: 14),
-          Text(
-            'A different side of you.',
-            style: Theme.of(context).textTheme.headlineLarge,
-          ),
-          const SizedBox(height: 12),
-          Text(
-            app.guest
-                ? 'Working with your sample workspace. Rule-based experiments, no AI calls or purchases.'
-                : 'Working with your loaded wardrobe. Rule-based experiments, no AI calls or purchases.',
-          ),
-          const SizedBox(height: 20),
-          Wrap(
-            spacing: 8,
+      body: CozyBackdrop(
+        showDust: false,
+        child: AnimatedBuilder(
+          animation: app,
+          builder: (c, _) => ListView(
+            padding: const EdgeInsets.all(24),
             children: [
-              for (var i = 0; i < 3; i++)
-                ChoiceChip(
-                  label: Text(
-                    ['Play & remix', 'Aesthetic fusions', 'Moodboards'][i],
-                  ),
-                  selected: section == i,
-                  onSelected: (_) => setState(() {
-                    section = i;
-                    error = null;
-                  }),
-                ),
-            ],
-          ),
-          const SizedBox(height: 24),
-          if (section == 0) ...[
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final name in ['Roulette', 'Style Remix'])
-                  ChoiceChip(
-                    label: Text(name),
-                    selected: mode == name,
-                    onSelected: (_) => setState(() => mode = name),
-                  ),
-              ],
-            ),
-            if (mode == 'Style Remix') ...[
-              const SizedBox(height: 12),
-              const Text(
-                'Use your Studio look as a starting point, then change the occasion or aesthetic. Only real replacements in your wardrobe can be suggested.',
-              ),
-              TextButton.icon(
-                onPressed: app.pieces.isEmpty
-                    ? null
-                    : () => setState(() {
-                        locked.clear();
-                        final ids = app.pieces.map((p) => p.itemId).toList();
-                        result = CreativeLook(
-                          app.wardrobe
-                              .where((g) => ids.contains(g.id) && !g.archived)
-                              .toList(),
-                          'Your current Studio pieces. Choose a direction and remix.',
-                        );
-                      }),
-                icon: const Icon(Icons.layers_outlined),
-                label: const Text('Use current Studio look'),
-              ),
-            ],
-            const SizedBox(height: 16),
-            if (result != null) ...[
-              const SizedBox(height: 24),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(CozyRadius.lg),
-                child: SizedBox(
-                  height: 340,
-                  child: AnimatedSwitcher(
-                    duration: motionDisabled(context)
-                        ? Duration.zero
-                        : MotionTokens.medium,
-                    child: LookComposition(
-                      result!.garments,
-                      key: ValueKey(result!.ids.join('-')),
-                      background: app.palette(Theme.of(context).brightness).soft,
-                    ),
-                  ),
-                ),
-              ),
+              const Eyebrow('DISCOVER. CREATE. EXPERIMENT. EXPRESS.'),
               const SizedBox(height: 14),
-              const Text('Lock a piece to keep it in the next combination.'),
+              Text(
+                'A different side of you.',
+                style: Theme.of(context).textTheme.headlineLarge,
+              ),
+              const SizedBox(height: 12),
+              Text(
+                app.guest
+                    ? 'Working with your sample workspace. Rule-based experiments, no AI calls or purchases.'
+                    : 'Working with your loaded wardrobe. Rule-based experiments, no AI calls or purchases.',
+              ),
+              const SizedBox(height: 20),
               Wrap(
-                spacing: 6,
+                spacing: 8,
                 children: [
-                  for (final g in result!.garments)
-                    FilterChip(
-                      label: Text(g.name),
-                      avatar: Icon(
-                        locked.contains(g.id) ? Icons.lock : Icons.lock_open,
-                        size: 16,
+                  for (var i = 0; i < 3; i++)
+                    ChoiceChip(
+                      label: Text(
+                        ['Play & remix', 'Aesthetic fusions', 'Moodboards'][i],
                       ),
-                      selected: locked.contains(g.id),
-                      onSelected: (v) => setState(
-                        () => v ? locked.add(g.id) : locked.remove(g.id),
-                      ),
+                      selected: section == i,
+                      onSelected: (_) => setState(() {
+                        section = i;
+                        error = null;
+                      }),
                     ),
                 ],
               ),
-              if (locked.isNotEmpty)
-                TextButton(
-                  onPressed: () => setState(locked.clear),
-                  child: const Text('Unlock all'),
-                ),
-              const SizedBox(height: 12),
-              ExpansionTile(
-                tilePadding: EdgeInsets.zero,
-                title: const Text('Why this combination'),
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: Text(result!.explanation),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 14),
-              OutlinedButton.icon(
-                onPressed: openResult,
-                icon: const Icon(Icons.open_in_new),
-                label: const Text('Open in Studio'),
-              ),
-            ],
-            FilledButton.icon(
-              onPressed: () => setState(generate),
-              icon: const Icon(Icons.shuffle),
-              label: Text(
-                mode == 'Roulette'
-                    ? 'Explore another combination'
-                    : 'Remix this look',
-              ),
-            ),
-            const SizedBox(height: 12),
-            ExpansionTile(
-              key: const PageStorageKey('experiment-controls'),
-              tilePadding: EdgeInsets.zero,
-              title: const Text('Tune this experiment'),
-              subtitle: Text(
-                '$occasion · ${styles.isEmpty ? 'any style' : styles.join(' + ')}',
-              ),
-              children: [
-                DropdownButtonFormField<String>(
-                  initialValue: occasion,
-                  decoration: const InputDecoration(labelText: 'Occasion'),
-                  items: [
-                    for (final s in [
-                      'casual',
-                      'college',
-                      'work',
-                      'date',
-                      'travel',
-                      'interview',
-                      'formal',
-                    ])
-                      DropdownMenuItem(value: s, child: Text(s)),
-                  ],
-                  onChanged: (s) => setState(() => occasion = s!),
-                ),
-                const SizedBox(height: 16),
-                DropdownButtonFormField<String>(
-                  key: ValueKey(styles.join('|')),
-                  initialValue: styles.length == 1
-                      ? styles.first
-                      : 'Any direction',
-                  isExpanded: true,
-                  decoration: const InputDecoration(
-                    labelText: 'Style direction',
-                  ),
-                  items: [
-                    const DropdownMenuItem(
-                      value: 'Any direction',
-                      child: Text('Any direction'),
-                    ),
-                    for (final s in FashionCatalog.aesthetics)
-                      DropdownMenuItem(
-                        value: s['name'] as String,
-                        child: Text(s['name']),
-                      ),
-                  ],
-                  onChanged: (s) =>
-                      setState(() => styles = s == 'Any direction' ? [] : [s!]),
-                ),
-                if (styles.length > 1)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 12),
-                    child: Text('Fusion active: ${styles.join(' + ')}'),
-                  ),
-                const SizedBox(height: 16),
-                const Text('Color preferences · optional'),
+              const SizedBox(height: 24),
+              if (section == 0) ...[
                 Wrap(
-                  spacing: 6,
+                  spacing: 8,
                   children: [
-                    for (final s in FashionCatalog.colors)
-                      FilterChip(
-                        label: Text(s),
-                        selected: colors.contains(s),
-                        onSelected: (v) => setState(
-                          () => v ? colors.add(s) : colors.remove(s),
+                    for (final name in ['Roulette', 'Style Remix'])
+                      ChoiceChip(
+                        label: Text(name),
+                        selected: mode == name,
+                        onSelected: (_) => setState(() => mode = name),
+                      ),
+                  ],
+                ),
+                if (mode == 'Style Remix') ...[
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Use your Studio look as a starting point, then change the occasion or aesthetic. Only real replacements in your wardrobe can be suggested.',
+                  ),
+                  TextButton.icon(
+                    onPressed: app.pieces.isEmpty
+                        ? null
+                        : () => setState(() {
+                            locked.clear();
+                            final ids = app.pieces
+                                .map((p) => p.itemId)
+                                .toList();
+                            result = CreativeLook(
+                              app.wardrobe
+                                  .where(
+                                    (g) => ids.contains(g.id) && !g.archived,
+                                  )
+                                  .toList(),
+                              'Your current Studio pieces. Choose a direction and remix.',
+                            );
+                          }),
+                    icon: const Icon(Icons.layers_outlined),
+                    label: const Text('Use current Studio look'),
+                  ),
+                ],
+                const SizedBox(height: 16),
+                if (result != null) ...[
+                  const SizedBox(height: 24),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(CozyRadius.lg),
+                    child: SizedBox(
+                      height: 340,
+                      child: AnimatedSwitcher(
+                        duration: motionDisabled(context)
+                            ? Duration.zero
+                            : MotionTokens.medium,
+                        child: LookComposition(
+                          result!.garments,
+                          key: ValueKey(result!.ids.join('-')),
+                          background: app
+                              .palette(Theme.of(context).brightness)
+                              .soft,
                         ),
                       ),
-                  ],
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  const Text(
+                    'Lock a piece to keep it in the next combination.',
+                  ),
+                  Wrap(
+                    spacing: 6,
+                    children: [
+                      for (final g in result!.garments)
+                        FilterChip(
+                          label: Text(g.name),
+                          avatar: Icon(
+                            locked.contains(g.id)
+                                ? Icons.lock
+                                : Icons.lock_open,
+                            size: 16,
+                          ),
+                          selected: locked.contains(g.id),
+                          onSelected: (v) => setState(
+                            () => v ? locked.add(g.id) : locked.remove(g.id),
+                          ),
+                        ),
+                    ],
+                  ),
+                  if (locked.isNotEmpty)
+                    TextButton(
+                      onPressed: () => setState(locked.clear),
+                      child: const Text('Unlock all'),
+                    ),
+                  const SizedBox(height: 12),
+                  ExpansionTile(
+                    tilePadding: EdgeInsets.zero,
+                    title: const Text('Why this combination'),
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: Text(result!.explanation),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  OutlinedButton.icon(
+                    onPressed: openResult,
+                    icon: const Icon(Icons.open_in_new),
+                    label: const Text('Open in Studio'),
+                  ),
+                ],
+                FilledButton.icon(
+                  onPressed: () => setState(generate),
+                  icon: const Icon(Icons.shuffle),
+                  label: Text(
+                    mode == 'Roulette'
+                        ? 'Explore another combination'
+                        : 'Remix this look',
+                  ),
                 ),
                 const SizedBox(height: 12),
-                Text(
-                  'Creativity · ${creativity < .34
-                      ? 'Focused'
-                      : creativity < .7
-                      ? 'Exploratory'
-                      : 'Unexpected'}',
-                ),
-                Slider(
-                  value: creativity,
-                  min: 0,
-                  max: 1,
-                  divisions: 10,
-                  semanticFormatterCallback: (v) =>
-                      '${(v * 100).round()} percent candidate variety',
-                  onChanged: (v) => setState(() => creativity = v),
+                ExpansionTile(
+                  key: const PageStorageKey('experiment-controls'),
+                  tilePadding: EdgeInsets.zero,
+                  title: const Text('Tune this experiment'),
+                  subtitle: Text(
+                    '$occasion · ${styles.isEmpty ? 'any style' : styles.join(' + ')}',
+                  ),
+                  children: [
+                    DropdownButtonFormField<String>(
+                      initialValue: occasion,
+                      decoration: const InputDecoration(labelText: 'Occasion'),
+                      items: [
+                        for (final s in [
+                          'casual',
+                          'college',
+                          'work',
+                          'date',
+                          'travel',
+                          'interview',
+                          'formal',
+                        ])
+                          DropdownMenuItem(value: s, child: Text(s)),
+                      ],
+                      onChanged: (s) => setState(() => occasion = s!),
+                    ),
+                    const SizedBox(height: 16),
+                    DropdownButtonFormField<String>(
+                      key: ValueKey(styles.join('|')),
+                      initialValue: styles.length == 1
+                          ? styles.first
+                          : 'Any direction',
+                      isExpanded: true,
+                      decoration: const InputDecoration(
+                        labelText: 'Style direction',
+                      ),
+                      items: [
+                        const DropdownMenuItem(
+                          value: 'Any direction',
+                          child: Text('Any direction'),
+                        ),
+                        for (final s in FashionCatalog.aesthetics)
+                          DropdownMenuItem(
+                            value: s['name'] as String,
+                            child: Text(s['name']),
+                          ),
+                      ],
+                      onChanged: (s) => setState(
+                        () => styles = s == 'Any direction' ? [] : [s!],
+                      ),
+                    ),
+                    if (styles.length > 1)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 12),
+                        child: Text('Fusion active: ${styles.join(' + ')}'),
+                      ),
+                    const SizedBox(height: 16),
+                    const Text('Color preferences · optional'),
+                    Wrap(
+                      spacing: 6,
+                      children: [
+                        for (final s in FashionCatalog.colors)
+                          FilterChip(
+                            label: Text(s),
+                            selected: colors.contains(s),
+                            onSelected: (v) => setState(
+                              () => v ? colors.add(s) : colors.remove(s),
+                            ),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      'Creativity · ${creativity < .34
+                          ? 'Focused'
+                          : creativity < .7
+                          ? 'Exploratory'
+                          : 'Unexpected'}',
+                    ),
+                    Slider(
+                      value: creativity,
+                      min: 0,
+                      max: 1,
+                      divisions: 10,
+                      semanticFormatterCallback: (v) =>
+                          '${(v * 100).round()} percent candidate variety',
+                      onChanged: (v) => setState(() => creativity = v),
+                    ),
+                  ],
                 ),
               ],
-            ),
-          ],
-          if (section == 1) ...[
-            const Text('Two perspectives. One personal direction.'),
-            const SizedBox(height: 12),
-            FilledButton.icon(
-              onPressed: busy ? null : fusion,
-              icon: const Icon(Icons.add),
-              label: const Text('Create fusion'),
-            ),
-            if (app.creative.fusions.isEmpty)
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 24),
-                child: Text(
-                  'Combine two or three curated aesthetics and save your own hybrid.',
+              if (section == 1) ...[
+                const Text('Two perspectives. One personal direction.'),
+                const SizedBox(height: 12),
+                FilledButton.icon(
+                  onPressed: busy ? null : fusion,
+                  icon: const Icon(Icons.add),
+                  label: const Text('Create fusion'),
                 ),
-              ),
-            for (final f in app.creative.fusions)
-              ListTile(
-                contentPadding: const EdgeInsets.symmetric(vertical: 8),
-                title: Text(f.name),
-                subtitle: Text(f.styles.join(' + ')),
-                onTap: () => setState(() {
-                  styles = List.of(f.styles);
-                  section = 0;
-                  generate();
-                }),
-                trailing: IconButton(
-                  tooltip: 'Remove ${f.name}',
-                  icon: const Icon(Icons.delete_outline),
-                  onPressed: busy
-                      ? null
-                      : () async {
-                          if (!await confirm(
-                            context,
-                            'Remove this fusion?',
-                            'The saved name and selected styles will be removed.',
-                          ))
-                            return;
-                          try {
-                            await app.saveCreative(
-                              app.creative.copy(
-                                fusions: app.creative.fusions
-                                    .where((s) => s.id != f.id)
-                                    .toList(),
-                              ),
-                            );
-                          } catch (_) {
-                            if (mounted)
-                              setState(
-                                () => error =
-                                    'Could not remove this fusion. Try again.',
-                              );
-                          }
-                        },
+                if (app.creative.fusions.isEmpty)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 24),
+                    child: Text(
+                      'Combine two or three curated aesthetics and save your own hybrid.',
+                    ),
+                  ),
+                for (final f in app.creative.fusions)
+                  ListTile(
+                    contentPadding: const EdgeInsets.symmetric(vertical: 8),
+                    title: Text(f.name),
+                    subtitle: Text(f.styles.join(' + ')),
+                    onTap: () => setState(() {
+                      styles = List.of(f.styles);
+                      section = 0;
+                      generate();
+                    }),
+                    trailing: IconButton(
+                      tooltip: 'Remove ${f.name}',
+                      icon: const Icon(Icons.delete_outline),
+                      onPressed: busy
+                          ? null
+                          : () async {
+                              if (!await confirm(
+                                context,
+                                'Remove this fusion?',
+                                'The saved name and selected styles will be removed.',
+                              ))
+                                return;
+                              try {
+                                await app.saveCreative(
+                                  app.creative.copy(
+                                    fusions: app.creative.fusions
+                                        .where((s) => s.id != f.id)
+                                        .toList(),
+                                  ),
+                                );
+                              } catch (_) {
+                                if (mounted)
+                                  setState(
+                                    () => error =
+                                        'Could not remove this fusion. Try again.',
+                                  );
+                              }
+                            },
+                    ),
+                  ),
+              ],
+              if (section == 2) ...[
+                const Text(
+                  'Collect a feeling using editorials, wardrobe pieces and your own notes.',
                 ),
-              ),
-          ],
-          if (section == 2) ...[
-            const Text(
-              'Collect a feeling using editorials, wardrobe pieces and your own notes.',
-            ),
-            const SizedBox(height: 12),
-            FilledButton.icon(
-              onPressed: () => editMoodboard(context, app),
-              icon: const Icon(Icons.add),
-              label: const Text('Create moodboard'),
-            ),
-            for (final b in app.creative.boards)
-              MoodboardTile(board: b, app: app),
-            if (app.creative.boards.isEmpty)
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 24),
-                child: Text(
-                  'Your first moodboard starts with one piece or one idea.',
+                const SizedBox(height: 12),
+                FilledButton.icon(
+                  onPressed: () => editMoodboard(context, app),
+                  icon: const Icon(Icons.add),
+                  label: const Text('Create moodboard'),
                 ),
-              ),
-          ],
-          if (busy) const LinearProgressIndicator(),
-          if (error != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 16),
-              child: Text(
-                error!,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
-              ),
-            ),
-        ],
+                for (final b in app.creative.boards)
+                  MoodboardTile(board: b, app: app),
+                if (app.creative.boards.isEmpty)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 24),
+                    child: Text(
+                      'Your first moodboard starts with one piece or one idea.',
+                    ),
+                  ),
+              ],
+              if (busy) const LinearProgressIndicator(),
+              if (error != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 16),
+                  child: Text(
+                    error!,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
       ),
-    ),
-    ),
     ),
   );
 }

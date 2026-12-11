@@ -22,6 +22,9 @@ An Android-first fashion application built with Flutter, FastAPI and Supabase. E
 | Fashion Roulette and Style Remix | Complete inventory-based combinations, garment locks, occasion/style/color controls and explanations |
 | Aesthetic Fusion | Name and save combinations of two or three curated styles, then try them in the lab |
 | Moodboards | Create, edit and remove boards containing wardrobe references, editorial inspiration, notes and palettes |
+| Planner and packing | Outfit dates, weekly/day filters, saved-look selection and combined packing lists |
+| Wardrobe insights | Explicit wear logs with undo, wardrobe utilization and per-garment cost per wear from entered prices |
+| Trend Radar | Dated 2027 research signals, inspectable sources and working wardrobe experiments |
 | Personalization | 34 theme presets, personal accent, live preview/apply/cancel, system theme and reduced motion |
 | Login interface | Visible Sign in entry, email/password login, account creation, password visibility and reset-email flow; guest access remains available |
 | Configured services | Authentication, private wardrobe/photo storage, cloud documents, vision recognition, Fit Check and data export; live verification remains pending |
@@ -83,12 +86,13 @@ Port 8001 avoids the default port 8000 socket-permission issue encountered durin
 
 ### 3. Configure Supabase and the connected frontend
 
-Create a development Supabase project and apply **all four migrations in timestamp order**:
+Create a development Supabase project and apply **all five migrations in timestamp order**:
 
 1. [Core wardrobe/auth policies](supabase/migrations/202612060001_core.sql)
 2. [Studio drafts](supabase/migrations/202612060002_studio.sql)
 3. [Style Finder](supabase/migrations/202612070003_style_finder.sql)
 4. [Creative collections and export](supabase/migrations/202612070004_creative.sql)
+5. [Planner, wear history and purchase records](supabase/migrations/202612110005_lifestyle.sql)
 
 Configure email authentication, confirmation/reset redirects and SMTP. Verify ownership policies, exports and deletion behavior with two accounts before using personal data. These migrations have not been verified against a live project during this milestone.
 
@@ -215,3 +219,7 @@ Provide backend secrets at runtime and deploy behind HTTPS. The container listen
 
 ### Resumed login and animation verification
 The combined login-first and cozy-animation update passes **68 Flutter tests** locally. First launch opens the account interface; Continue as guest is remembered without rewriting wardrobe data. Additional activity, notifications, emblems and mood controls are local workspace features. Layering temperatures are example presets, not live weather. Settings can disable ambient loops, and reduced motion also disables them. The offline indicator preview does not disconnect the network. Live Supabase authentication remains dependent on a connected build and separate verification.
+
+## Planning and trend update — 11 December 2026
+
+Planner, packing and wardrobe insights work locally for guests. Plans never count as wears until explicitly logged. Costs use entered purchase prices and distinct recorded wear days; missing inputs stay unknown and currencies are never combined. The dated Trend Radar links research to experiments with existing wardrobe pieces. See [research and feature decisions](docs/TRENDS_2026_2027.md). Connected storage requires migration 005 and live verification.

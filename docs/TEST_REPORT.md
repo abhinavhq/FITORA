@@ -58,3 +58,15 @@ Login release web build passed, and actual browser review confirmed account mode
 The current combined tree passed 68 Flutter tests, including expanded cozy motion, local mood/day-night controls, notifications/settings and achievements coverage. Analyzer exited 0 using --no-fatal-infos with 78 informational notices and no errors/warnings. These results supersede the earlier 60-test snapshot. Preset temperatures are now explicitly labeled as examples; the ritual badge requires a recorded action rather than a default mood. Live provider authentication, push notifications and physical-device animation performance are not claimed.
 
 The resumed release web build passed. Actual browser review on isolated origin 5180 verified automatic login entry, Continue as guest, wardrobe tab navigation and remembered guest entry after full reload. Screenshots: docs/screenshots/login-motion-resumed.jpg and motion-dashboard-resumed.jpg. No real credentials were submitted. Physical-device frame rate and live account services remain unverified.
+
+
+## Planning and trend update — 11 December 2026
+
+- Full backend suite: 34 passed. Includes authenticated lifestyle endpoints, owner-reference rejection, invalid packing/wear relationships, strict purchase amounts and deleted-item history.
+- Full Flutter suite: 75 passed. After adding one further narrow-screen weekly-filter regression, all 8 lifestyle tests passed (76 distinct cases across the suite).
+- Final Flutter analyzer: no errors or warnings; 94 informational notices, including framework deprecations.
+- New coverage includes exact money parsing, distinct wear days, cost per wear, local persistence, undo, deletion pruning, future/duplicate wear guards, combined packing isolation, actual plan creation, 390px large-text weekly filtering and Trend Radar to Creative Lab navigation.
+- Backend database calls are mocked. No live Supabase SQL/RLS, provider inference, camera, physical Android, 3D, AR or VR validation is implied.
+
+- Release web build passed (`flutter build web --release --no-pub --no-wasm-dry-run`).
+- Browser check at isolated origin `http://127.0.0.1:5183`: login-first entry, guest access, created a two-piece plan, logged wear, saw 25% utilization, entered INR 100 and observed INR 100.00 per wear-day, undid the log, reloaded and verified the plan/cost persisted while wear counts returned to zero and cost per wear became unavailable. Trend Radar opened Creative Lab with Vintage + Smart Casual preselected.
