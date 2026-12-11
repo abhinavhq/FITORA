@@ -1,3 +1,5 @@
+import 'fashion_dna.dart';
+import 'stylist.dart';
 import 'planner.dart';
 import 'trend_radar.dart';
 import 'package:flutter/material.dart';
@@ -62,6 +64,23 @@ class _TodayPageState extends State<TodayPage> {
       key: const PageStorageKey('today-scroll'),
       padding: const EdgeInsets.fromLTRB(24, 8, 24, 112),
       children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            TextButton.icon(
+              onPressed: () =>
+                  openStylist(context, app, () => widget.navigate(2)),
+              icon: const Icon(Icons.auto_awesome_outlined),
+              label: const Text('Talk to FITORA'),
+            ),
+            TextButton.icon(
+              onPressed: () => openFashionDna(context, app),
+              icon: const Icon(Icons.fingerprint),
+              label: const Text('Fashion DNA'),
+            ),
+          ],
+        ),
         CozyStaggerReveal(
           index: 0,
           child: Row(

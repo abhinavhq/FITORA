@@ -1,3 +1,11 @@
+# Ultimate expansion — Intelligence slice 1 (11 December 2026)
+
+Implemented Fashion DNA with explainable points, selected colors, source controls, separate wardrobe composition, manual snapshots and actual PNG-card export. Added a real configurable streaming AI Stylist boundary with explicit consent, optional server-owned wardrobe context, explicit user memory, tones/languages, conversation history, stop/partial-response handling and Studio handoff. Guest mode does not invent AI replies. Migration 006 and typed cloud documents extend private export; live RLS/auth/provider behavior requires separate verification.
+
+This is the first independently testable intelligence slice, not completion of Phase 1 or the full expansion. Voice, multimodal chat, richer analysis, realistic 3D/try-on/AR/VR, social and the remaining phases are preserved in the [complete brief](docs/EXPANSION_BRIEF.md) and [milestone/dependency tracker](docs/EXPANSION_TRACKER.md). See [setup, contracts and privacy boundaries](docs/INTELLIGENCE.md).
+
+## Earlier milestone records
+
 # Resumed login and animation verification — 2026-12-10
 
 The combined login-first, cozy motion and local settings/activity update passes 68 Flutter tests; analyzer reports no errors or warnings. New account entry remembers guest choice without replacing wardrobe data. Ambient loops are optional and disabled by reduced motion. Layering values are labeled examples, not live weather. Local tips/activity/emblems are not cloud analytics, push services or realistic avatars. Live account authentication still requires separate configured-service verification.

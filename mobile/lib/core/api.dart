@@ -1,3 +1,7 @@
+import 'dart:convert';
+import 'stream_transport.dart'
+    if (dart.library.js_interop) 'stream_transport_web.dart'
+    as transport;
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' hide MultipartFile;
@@ -65,6 +69,32 @@ class FitoraApi {
       (await dio.patch(path, data: data)).data;
   Future<void> delete(String path, [dynamic data]) async {
     await dio.delete(path, data: data);
+  }
+
+  Stream<Map<String, dynamic>> stylistEvents(
+    Map<String, dynamic> body,
+    CancelToken cancel,
+  ) async* {
+    if (!configured) throw StateError('Private services are not configured.');
+    final token = Supabase.instance.client.auth.currentSession?.accessToken;
+    if (token == null) throw StateError('Sign in to use AI Stylist.');
+    var ended = false;
+    final lines = transport
+        .postBytes(dio, '/stylist/stream', body, {
+          'Authorization': 'Bearer $token',
+        }, cancel)
+        .transform(utf8.decoder)
+        .transform(const LineSplitter());
+    await for (final line in lines) {
+      if (line.isEmpty) continue;
+      if (line.length > 100000)
+        throw StateError('Stylist event exceeded its limit.');
+      final event = Map<String, dynamic>.from(jsonDecode(line));
+      if (event['type'] == 'done') ended = true;
+      yield event;
+    }
+    if (!ended && !cancel.isCancelled)
+      throw StateError('The response ended before completion.');
   }
 
   static String error(Object e) {

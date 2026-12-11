@@ -1,3 +1,4 @@
+import 'stylist.dart';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -73,6 +74,15 @@ class _AtelierShellState extends ConsumerState<AtelierShell>
       },
       child: Scaffold(
         extendBody: true,
+        floatingActionButton: Padding(
+          padding: const EdgeInsets.only(bottom: 88),
+          child: FloatingActionButton.small(
+            tooltip: 'Talk to FITORA Stylist',
+            onPressed: () => openStylist(context, app, () => navigate(2)),
+            child: const Icon(Icons.auto_awesome_outlined),
+          ),
+        ),
+        floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
         appBar: PreferredSize(
           preferredSize: const Size.fromHeight(78),
           child: AnimatedContainer(
@@ -234,8 +244,7 @@ class _AtelierShellState extends ConsumerState<AtelierShell>
               },
               child: Column(
                 children: [
-                  if (app.busy)
-                    const LinearProgressIndicator(minHeight: 2),
+                  if (app.busy) const LinearProgressIndicator(minHeight: 2),
                   AnimatedSwitcher(
                     duration: reduced ? Duration.zero : MotionTokens.medium,
                     child: app.offlineMode
@@ -277,10 +286,7 @@ class _AtelierShellState extends ConsumerState<AtelierShell>
                             app: app,
                             openStudio: () => navigate(2),
                           ),
-                          ProfilePage(
-                            app: app,
-                            openStudio: () => navigate(2),
-                          ),
+                          ProfilePage(app: app, openStudio: () => navigate(2)),
                         ],
                       ),
                     ),

@@ -22,6 +22,8 @@ An Android-first fashion application built with Flutter, FastAPI and Supabase. E
 | Fashion Roulette and Style Remix | Complete inventory-based combinations, garment locks, occasion/style/color controls and explanations |
 | Aesthetic Fusion | Name and save combinations of two or three curated styles, then try them in the lab |
 | Moodboards | Create, edit and remove boards containing wardrobe references, editorial inspiration, notes and palettes |
+| Fashion DNA | Explainable style points, selected palette, wardrobe composition, source controls, manual style moments and PNG card export |
+| AI Stylist | Real provider streaming, explicit consent/memory, bounded history, tones/languages and inventory-to-Studio cards; live service verification pending |
 | Planner and packing | Outfit dates, weekly/day filters, saved-look selection and combined packing lists |
 | Wardrobe insights | Explicit wear logs with undo, wardrobe utilization and per-garment cost per wear from entered prices |
 | Trend Radar | Dated 2027 research signals, inspectable sources and working wardrobe experiments |
@@ -86,13 +88,14 @@ Port 8001 avoids the default port 8000 socket-permission issue encountered durin
 
 ### 3. Configure Supabase and the connected frontend
 
-Create a development Supabase project and apply **all five migrations in timestamp order**:
+Create a development Supabase project and apply **all six migrations in timestamp order**:
 
 1. [Core wardrobe/auth policies](supabase/migrations/202612060001_core.sql)
 2. [Studio drafts](supabase/migrations/202612060002_studio.sql)
 3. [Style Finder](supabase/migrations/202612070003_style_finder.sql)
 4. [Creative collections and export](supabase/migrations/202612070004_creative.sql)
 5. [Planner, wear history and purchase records](supabase/migrations/202612110005_lifestyle.sql)
+6. [Fashion DNA, conversations and explicit memory](supabase/migrations/202612110006_intelligence.sql)
 
 Configure email authentication, confirmation/reset redirects and SMTP. Verify ownership policies, exports and deletion behavior with two accounts before using personal data. These migrations have not been verified against a live project during this milestone.
 
@@ -145,7 +148,7 @@ The current [Gradle configuration](mobile/android/app/build.gradle.kts) uses the
 
 ## Verification
 
-The latest feature commit, [`21ac0e5`](https://github.com/abhinavhq/FITORA/commit/21ac0e50b879c8cb84b4d6f6d94d4913093c455b), passed [GitHub Actions](https://github.com/abhinavhq/FITORA/actions/runs/48818201371) on 11 December 2026:
+The planning milestone, [`21ac0e5`](https://github.com/abhinavhq/FITORA/commit/21ac0e50b879c8cb84b4d6f6d94d4913093c455b), passed [GitHub Actions](https://github.com/abhinavhq/FITORA/actions/runs/48818201371) on 11 December 2026:
 
 - **34 backend tests** and the full Flutter suite (**76 test cases**).
 - Flutter analysis with no errors or warnings; informational SDK/style notices remain.
@@ -201,7 +204,7 @@ Read [architecture](ARCHITECTURE.md), [design system](DESIGN_SYSTEM.md), [implem
 ## What remains unfinished
 
 - Genuine avatar customization/dressing, real-time 3D boutiques/worlds/runways, specialized virtual try-on, camera AR and headset VR. No compatible licensed 3D assets or renderer are bundled; asset intake validation is not a working 3D experience.
-- Streaming AI Stylist, richer personalization, Style Battle, expanded garment variants, automated usage inference and other advanced creative workflows. Explicit planning and wear analytics are available now.
+- Voice/multimodal Stylist, richer personalization, Style Battle, expanded garment variants, automated usage inference and other advanced creative workflows. Explicit planning and wear analytics are available now.
 - Background/texture/typography/navigation/lighting/environment customization beyond the current themes and personal accent.
 - Live Supabase/RLS/export/deletion verification, real AI quality evaluation, physical Android profiling and broader accessibility/end-to-end/golden testing.
 - Optimized delivery versions of the original PNG imagery, production signing, subscriptions, store readiness and commercial validation.
@@ -226,3 +229,14 @@ First launch opens the account interface; Continue as guest is remembered withou
 Planner, packing and wardrobe insights work locally for guests. Plans never count as wears until explicitly logged. Costs use entered purchase prices and distinct recorded wear days; missing inputs stay unknown and currencies are never combined. The dated Trend Radar links research to experiments with existing wardrobe pieces. See [research and feature decisions](docs/TRENDS_2026_2027.md). Connected storage requires migration 005 and live verification.
 
 Open **Profile → Planner & wear insights** to create plans, pack selected garments, log wear or enter purchase prices. Use **Discover → Trend Radar** for the dated research snapshot and wardrobe experiments. Weekly/day filters narrow the plans and combined packing list. You can undo wear records; missing prices or wear history remain unknown.
+
+## Ultimate expansion — Intelligence slice 1
+
+Open **Today → Talk to FITORA** or the global sparkle entry for Stylist conversations. A connected account and configured backend provider are required; guest mode never generates sample AI replies. Text/history transfer requires explicit consent, wardrobe metadata is optional, and user-written memory is off by default. Incomplete responses stay labelled incomplete. Inventory cards use server-owned garment references and are separate from model prose.
+
+Open **Profile → Fashion DNA** to inspect preference points, source switches, wardrobe composition, manually saved style moments and card export. These are explainable recorded signals, not psychological judgments. Existing 79 guides, 148 categories, 34 themes and creative/planning tools are preserved.
+
+Apply migration 006 for connected intelligence storage. See [setup and API contracts](docs/INTELLIGENCE.md), the [full expansion brief](docs/EXPANSION_BRIEF.md) and [implementation/dependency tracker](docs/EXPANSION_TRACKER.md). This is the first intelligence slice; realistic 3D/try-on/AR/VR, public social, voice and other expansion milestones remain unfinished.
+
+
+Intelligence verification: **40 backend tests passed**, a full **81-test Flutter run passed**, and all **8 intelligence tests** passed after adding further stream/privacy cases (84 distinct cases in the resulting suite). Analyzer: no errors/warnings; informational notices remain. Release web build and browser DNA/navigation/persistence checks passed. Final exported-file, live provider/Supabase and physical-device verification remain pending. See [test evidence and limits](docs/TEST_REPORT.md).

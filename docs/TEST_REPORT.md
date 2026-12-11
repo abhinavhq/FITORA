@@ -70,3 +70,15 @@ The resumed release web build passed. Actual browser review on isolated origin 5
 
 - Release web build passed (`flutter build web --release --no-pub --no-wasm-dry-run`).
 - Browser check at isolated origin `http://127.0.0.1:5183`: login-first entry, guest access, created a two-piece plan, logged wear, saw 25% utilization, entered INR 100 and observed INR 100.00 per wear-day, undid the log, reloaded and verified the plan/cost persisted while wear counts returned to zero and cost per wear became unavailable. Trend Radar opened Creative Lab with Vintage + Smart Casual preselected.
+
+
+## Ultimate expansion — Intelligence slice 1 (11 December 2026)
+
+- Backend: 40 tests passed, including configuration/auth/consent gates, optional inventory context, quota before inference, real SSE-adapter parsing with mock HTTP, safe interrupted streams and typed history/memory storage. Database calls and provider responses in these tests are fixtures, not live services.
+- Flutter: full 81-test suite passed; after adding configured-stream and account-switch privacy cases, all 8 intelligence tests passed. The combined codebase now has 84 distinct cases. The final analyzer reported no errors or warnings (116 informational notices).
+- Release web build passed with native/browser transport separation and direct browser PNG download code.
+- Browser on isolated origin `http://127.0.0.1:5184`: guest entry, global/Today intelligence navigation, original preference editor, Minimalism + Vintage at 3 points/50% each, selected navy palette, real sample wardrobe composition, manual style moment and reload restoration. Stylist showed no invented guest reply and kept Send disabled. Explicit memory could be edited with inclusion off by default.
+- The first export inspection exposed a browser share action that stayed busy. Replaced the web share route with Blob/download export, added bounded capture timeouts and scrolled the actual card into view before capture. Rebuilt-browser inspection confirmed controls recovered after export. Download-file capture could not be confirmed because browser automation stalled waiting for the download event; physical Android share-sheet/file validation remains pending.
+- Widget fixtures verify successful/incomplete streamed responses, disabled-memory exclusion from request payload, consent/wardrobe controls, foreign-card rejection, real Studio item handoff, private workspace history and hiding conversations/memory editors when account scope changes. The 390px/140% text DNA regression passes.
+- Catalog sync and immersive asset contract validation passed. The manifest still has zero compatible licensed assets and reports rendering unavailable; this is not a 3D/AR/VR test pass.
+- Pending: live model quality/latency/costs, actual incremental streaming behind deployment proxies, Supabase migration/RLS with two real accounts, retention/deletion procedures, final exported-file validation and physical device/performance checks. No complete-phase, production-readiness or realism claim is made.

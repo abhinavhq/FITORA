@@ -1,3 +1,4 @@
+import 'fashion_dna.dart';
 import 'planner.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -193,6 +194,16 @@ class ProfilePage extends StatelessWidget {
               _stat(context, app.streakDays, 'day ritual'),
             ],
           ),
+        ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.fingerprint),
+          title: const Text('Fashion DNA'),
+          subtitle: const Text(
+            'Explainable preferences, wardrobe evidence and style moments',
+          ),
+          trailing: const Icon(Icons.north_east),
+          onTap: () => openFashionDna(context, app),
         ),
         SectionTitle(
           'Your Style DNA',
@@ -521,6 +532,7 @@ class ProfilePage extends StatelessWidget {
                           'style_finder': app.styleChoices?.toJson(),
                           'creative': app.creative.toJson(),
                           'lifestyle': app.lifestyle.toJson(),
+                          'intelligence': app.intelligence.toJson(),
                         }
                       : await app.api.get('/privacy/export');
                   await SharePlus.instance.share(

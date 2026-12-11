@@ -1,3 +1,4 @@
+import 'intelligence.dart';
 import 'lifestyle.dart';
 import 'creative.dart';
 import 'cozy_state.dart';
@@ -32,6 +33,7 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
+  IntelligenceState intelligence = const IntelligenceState();
   LifestyleState lifestyle = const LifestyleState();
   CreativeWorkspace creative = const CreativeWorkspace();
   StyleChoices? styleChoices;
@@ -98,6 +100,7 @@ class AppController extends ChangeNotifier {
   }
 
   void restoreWorkspace() {
+    intelligence = const IntelligenceState();
     lifestyle = const LifestyleState();
     creative = const CreativeWorkspace();
     styleChoices = null;
@@ -129,6 +132,9 @@ class AppController extends ChangeNotifier {
       occasions = prefs.getStringList(key('occasions')) ?? [];
       fits = prefs.getStringList(key('fits')) ?? [];
       displayName = prefs.getString(key('name')) ?? '';
+      final intelligenceData = prefs.getString(key('intelligence'));
+      if (intelligenceData != null)
+        intelligence = IntelligenceState.fromJson(jsonDecode(intelligenceData));
       final lifestyleData = prefs.getString(key('lifestyle'));
       if (lifestyleData != null)
         lifestyle = LifestyleState.fromJson(jsonDecode(lifestyleData));
@@ -200,6 +206,10 @@ class AppController extends ChangeNotifier {
       fits = List<String>.from(p['fits'] ?? []);
       occasions = List<String>.from(p['occasions'] ?? []);
     }
+    final intelligenceRows = await api.get('/intelligence');
+    intelligence = IntelligenceState.fromJson(
+      Map<String, dynamic>.from(intelligenceRows['document']),
+    );
     final lifestyleRows = await api.get('/lifestyle');
     lifestyle = LifestyleState.fromJson(
       Map<String, dynamic>.from(lifestyleRows['document']),
@@ -663,6 +673,46 @@ class AppController extends ChangeNotifier {
       await prefs.setStringList(key(entry.key), entry.value);
     }
     notifyListeners();
+  }
+
+  FashionDna get fashionDna => FashionDna.calculate(
+    settings: intelligence,
+    aesthetics: aesthetics,
+    colors: colors,
+    finder: styleChoices,
+    wardrobe: wardrobe,
+    saved: saved,
+    lifestyle: lifestyle,
+  );
+  bool _savingIntelligence = false;
+  Future<void> saveIntelligence(IntelligenceState document) async {
+    if (_savingIntelligence)
+      throw StateError(
+        'An intelligence change is still saving. Try again shortly.',
+      );
+    if (document.conversations.length > 10 ||
+        document.moments.length > 12 ||
+        document.conversations.any((c) => c.messages.length > 40) ||
+        utf8.encode(jsonEncode(document.toJson())).length > 900000)
+      throw StateError(
+        'Export and remove older conversations or moments before adding more.',
+      );
+    final scope = workspace;
+    _savingIntelligence = true;
+    try {
+      if (!guest)
+        await api.put('/intelligence', {'document': document.toJson()});
+      if (scope != workspace)
+        throw StateError('Workspace changed. Reopen this feature.');
+      await prefs.setString(
+        'workspace.$scope.intelligence',
+        jsonEncode(document.toJson()),
+      );
+      intelligence = document;
+      notifyListeners();
+    } finally {
+      _savingIntelligence = false;
+    }
   }
 
   bool _savingLifestyle = false;
