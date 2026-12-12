@@ -9,6 +9,7 @@ mobile/android/key.properties
 *.jks
 *.keystore
 mobile/config.public.json
+integration.local.json
 .tooling/
 mobile/.flutter-plugins-dependencies
 mobile/.idea/

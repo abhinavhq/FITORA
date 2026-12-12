@@ -493,8 +493,7 @@ class _StylistPageState extends State<StylistPage> {
                       ),
                       TextButton(
                         onPressed: () {
-                          final active = app.wardrobe
-                              .where((g) => !g.archived)
+                          final active = app.readyWardrobe
                               .map((g) => g.id)
                               .toSet();
                           if (!ids.every(active.contains)) {

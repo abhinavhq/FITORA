@@ -10,6 +10,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from .engine import generate
+from .availability import ready_inventory
 
 
 class Message(BaseModel):
@@ -104,6 +105,7 @@ def stylist_router(identity, db, provider_factory=ChatProvider):
                 'select': 'id,name,category,color,formality'})
         # Bound expensive combination enumeration independently of the language model.
         role_counts = {}
+        inventory = await ready_inventory(db, user, inventory)
         bounded = []
         from .catalog import role
         for item in inventory:

@@ -69,7 +69,7 @@ class _CreativeLabState extends State<CreativeLab> {
     try {
       final previous = result?.ids ?? app.pieces.map((p) => p.itemId).toList();
       result = experiment(
-        app.wardrobe,
+        app.readyWardrobe,
         locked: locked,
         styles: styles,
         preferredColors: colors,
@@ -79,9 +79,10 @@ class _CreativeLabState extends State<CreativeLab> {
         previous: previous,
       );
       error = result == null
-          ? 'Add a top, bottom and footwear, or a one-piece and footwear. Your current locks may also need an unavailable companion.'
+          ? 'Use a ready-to-wear top, bottom and footwear, or a one-piece and footwear. Laundry, drying, repair and archived pieces are excluded; check your locks too.'
           : null;
     } on StateError catch (e) {
+      result = null;
       error = e.message;
     }
   }
@@ -89,6 +90,15 @@ class _CreativeLabState extends State<CreativeLab> {
   Future<void> openResult() async {
     final look = result;
     if (look == null) return;
+    final readyIds = app.readyWardrobe.map((g) => g.id).toSet();
+    if (look.ids.any((id) => !readyIds.contains(id))) {
+      setState(() {
+        result = null;
+        error =
+            'A garment is no longer ready to wear. Generate a fresh combination.';
+      });
+      return;
+    }
     if (app.pieces.isNotEmpty &&
         !await confirm(
           context,
@@ -245,6 +255,10 @@ class _CreativeLabState extends State<CreativeLab> {
                     : 'Working with your loaded wardrobe. Rule-based experiments, no AI calls or purchases.',
               ),
               const SizedBox(height: 20),
+              Text(
+                '${app.readyWardrobe.length} ready to style · Laundry, drying, repair and archived pieces stay out of suggestions.',
+              ),
+              const SizedBox(height: 12),
               Wrap(
                 spacing: 8,
                 children: [
@@ -288,7 +302,7 @@ class _CreativeLabState extends State<CreativeLab> {
                                 .map((p) => p.itemId)
                                 .toList();
                             result = CreativeLook(
-                              app.wardrobe
+                              app.readyWardrobe
                                   .where(
                                     (g) => ids.contains(g.id) && !g.archived,
                                   )

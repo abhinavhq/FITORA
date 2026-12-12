@@ -405,6 +405,9 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
+  List<Garment> get readyWardrobe =>
+      wardrobe.where((g) => !g.archived && atelier.available(g.id)).toList();
+
   Future<List<Map<String, dynamic>>> generate(String occasion) async {
     if (!guest)
       return List<Map<String, dynamic>>.from(
@@ -412,7 +415,7 @@ class AppController extends ChangeNotifier {
           'occasion': occasion,
         }))['outfits'],
       );
-    final items = wardrobe.where((g) => !g.archived).toList();
+    final items = readyWardrobe;
     final tops = items.where((g) => FashionCatalog.role(g.category) == 'top'),
         bottoms = items.where(
           (g) => FashionCatalog.role(g.category) == 'bottom',

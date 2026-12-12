@@ -7,11 +7,13 @@ from typing import Annotated
 import httpx
 from fastapi import FastAPI, Depends, HTTPException, UploadFile
 from .runtime import lifespan, service_client, log_request, public_key, https_endpoint
+from .request_guard import RequestGuard
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pydantic import BaseModel, Field
 from PIL import Image, UnidentifiedImageError
 from .engine import generate
+from .availability import ready_inventory
 from .ai import VisionProvider
 from .studio import studio_router
 from .style_finder import style_finder_router
@@ -23,8 +25,10 @@ production = os.getenv('FITORA_ENV', 'development') == 'production'
 app = FastAPI(title='FITORA', version='0.4.0', lifespan=lifespan,
               docs_url=None if production else '/docs', redoc_url=None if production else '/redoc',
               openapi_url=None if production else '/openapi.json')
+app.add_middleware(RequestGuard)
 app.add_middleware(CORSMiddleware, allow_origins=os.getenv('CORS_ORIGINS', 'http://127.0.0.1:5173,http://localhost:5173').split(','),
-                   allow_methods=['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], allow_headers=['Authorization', 'Content-Type'])
+                   allow_methods=['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], allow_headers=['Authorization', 'Content-Type'],
+                   expose_headers=['X-Request-ID', 'Retry-After'])
 bearer = HTTPBearer(auto_error=False)
 
 @app.middleware('http')
@@ -156,8 +160,9 @@ async def delete_clothing(item_id: str, user: User):
 @app.post('/api/v1/outfits/generate')
 async def generate_outfits(body: GenerateRequest, user: User):
     items = await db(user, 'clothing_items', query={'archived': 'eq.false', 'limit': '300'})
+    items = await ready_inventory(db, user, items)
     outfits = generate(items, body.occasion)
-    return {'outfits': outfits, 'message': '' if outfits else 'Add a top, bottom and shoes to create a complete outfit.'}
+    return {'outfits': outfits, 'message': '' if outfits else 'Add a top, bottom and shoes, or a one-piece and shoes, marked ready to wear. Laundry, drying, repair and archived pieces are excluded.'}
 
 @app.get('/api/v1/outfits')
 async def outfits(user: User):

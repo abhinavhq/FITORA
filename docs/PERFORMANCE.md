@@ -25,3 +25,7 @@ Run `flutter test test/creative_performance_test.dart` in mobile to reproduce. R
 ## Intelligence workload boundaries — 11 December 2026
 
 The Stylist reads at most 100 active wardrobe metadata records and caps each generator role at 12 candidates before constructing up to 3 cards. Server concurrency is bounded to four active model streams per process; deployments with multiple workers need shared rate/spending controls. Context/output/event bounds, connection/read timeouts, a 75-second stream deadline and transport cancellation limit work. These are implementation limits, not measured Android frame rates or latency guarantees. Model latency, proxy buffering, web download behavior and physical Android sharing need their stated integration checks. Existing host search/creative measurements above remain historical measurements of those workloads.
+
+## Social Universe foundation host baseline — 12 December 2026
+
+Windows/Python host, 100 synthetic garments cycling shirt/jeans/sneakers, one warm-up and ten generator samples: median **45.516 ms**, nearest-rank p95 **50.699 ms** (maximum of this small sample). `WindowBudget.admit` averaged **0.260 microseconds** across 10,000 calls on one synthetic peer. These are small host baselines, not improvement comparisons, statistical guarantees, HTTP throughput, target Android/iOS FPS, startup, memory or battery measurements. The runtime WebP asset optimization now totals 1,081,922 bytes; the original PNG section above is historical. Physical-device benchmarks remain required.

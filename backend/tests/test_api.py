@@ -39,7 +39,7 @@ class ApiTests(unittest.TestCase):
     def test_generate_uses_database_inventory(self):
         self.login()
         inventory = [dict(id='a',category='shirt',color='white'),dict(id='b',category='jeans',color='blue'),dict(id='c',category='boots',color='black')]
-        with patch('app.main.db', new=AsyncMock(return_value=inventory)):
+        with patch('app.main.db', new=AsyncMock(side_effect=[inventory, []])):
             result = self.client.post('/api/v1/outfits/generate', json={})
         self.assertEqual(result.status_code, 200)
         self.assertEqual(set(result.json()['outfits'][0]['item_ids']), {'a','b','c'})

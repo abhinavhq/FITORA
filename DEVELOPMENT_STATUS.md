@@ -1,3 +1,9 @@
+# Social Universe foundation — 12 December 2026
+
+Implemented request admission/body bounds, availability-aware generation and an opt-in private-service probe. Existing features and data remain intact. Local verification: 63 backend tests, 99 Flutter tests, analyzer without errors/warnings, and release web build. Browser navigation/availability text verified. The [current tracker](docs/SOCIAL_UNIVERSE_TRACKER.md) records acceptance criteria and blockers. Phase 1 remains open pending live Supabase and physical-device evidence; public social and immersive phases are not complete.
+
+## Historical milestone records
+
 # Creative and everyday update — 12 December 2026
 
 Implemented original 2D Garment Creator templates, visible shape/color/pattern/lettering controls, undo/redo, local-first draft cache, versioned collections, duplication and PNG export. Added capsules, laundry/care records, wishlist, journal, recorded monthly/yearly recaps, a Create hub and reversible Atmosphere Studio controls/presets. Cloud migration 007 is supplied; live execution and two-account validation remain pending. Existing Studio, catalog, themes and intelligence features are retained. See [implementation and setup](docs/CREATIVE_EVERYDAY.md).

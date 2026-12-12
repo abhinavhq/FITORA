@@ -42,6 +42,11 @@ def public_key(value):
 
 def production_errors(env):
     errors = []
+    try:
+        if not 1 <= int(env.get('FITORA_RATE_LIMIT', '120')) <= 10000:
+            raise ValueError()
+    except ValueError:
+        errors.append('FITORA_RATE_LIMIT must be an integer from 1 to 10000')
     if not https_endpoint(env.get('SUPABASE_URL', '')):
         errors.append('SUPABASE_URL must be a real HTTPS endpoint')
     if not public_key(env.get('SUPABASE_ANON_KEY', '')):

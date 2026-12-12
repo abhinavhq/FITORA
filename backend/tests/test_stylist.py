@@ -68,7 +68,7 @@ def test_inventory_cards_use_only_owner_data_and_quota_precedes_inference():
     items = [{'id': 'a', 'name': 'My shirt', 'category': 'shirt', 'color': 'blue'},
              {'id': 'b', 'name': 'My jeans', 'category': 'jeans', 'color': 'navy'},
              {'id': 'c', 'name': 'My shoes', 'category': 'sneakers', 'color': 'white'}]
-    db = AsyncMock(side_effect=[items, None])
+    db = AsyncMock(side_effect=[items, [], None])
     with TestClient(app_for(db, Provider)) as client, patch('app.stylist.configured', return_value=True):
         response = client.post('/api/v1/stylist/stream', json={'message': 'College?', 'consent': True, 'share_wardrobe': True})
     assert set(events(response)[0]['cards'][0]['item_ids']) == {'a', 'b', 'c'}
