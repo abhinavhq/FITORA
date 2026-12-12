@@ -2,11 +2,11 @@
 
 **Fashion Without Limits.**
 
-Discover. Create. Experiment. Express.
+Discover. Create. Connect. Express. Evolve.
 
 A fashion and lifestyle application built with Flutter, FastAPI and Supabase, with Android, iOS and web runners. Explore your style, organize a wardrobe and create outfits in an interactive 2D Studio. A clearly labeled guest workspace works without service credentials.
 
-**Version:** 0.4.0+4 · **Status:** prerelease. Login, creative tools, outfit planning, wear insights and a dated Trend Radar are implemented. Android debug, unsigned iOS release and release web builds have passed CI; live service validation and the immersive roadmap remain unfinished. See [development status](DEVELOPMENT_STATUS.md) and [quality acceptance criteria](QUALITY_ACCEPTANCE_CRITERIA.md).
+**Version:** 0.4.0+4 · **Status:** prerelease. Login, creative tools, outfit planning, wear insights and a dated Trend Radar are implemented. Android debug, unsigned iOS release and release web builds have passed CI; live service validation and the full social/immersive roadmap remain unfinished. See [development status](DEVELOPMENT_STATUS.md) and [quality acceptance criteria](QUALITY_ACCEPTANCE_CRITERIA.md).
 
 ![Actual FITORA application screenshot](docs/screenshots/infinity-after.jpg)
 
@@ -19,7 +19,7 @@ A fashion and lifestyle application built with Flutter, FastAPI and Supabase, wi
 | Wardrobe | Manual add/edit/delete, category suggestions, custom categories, search, favorites and archive; shared 148-category taxonomy |
 | Studio | Drag, resize, rotate, layering, automatic arrangement, undo/redo, draft autosave, saved outfits and canvas PNG export |
 | Universal search | Actual loaded clothing, saved outfits, guides, moodboards and fusions; filters, suggestions and recent searches |
-| Fashion Roulette and Style Remix | Complete inventory-based combinations, garment locks, occasion/style/color controls and explanations |
+| Fashion Roulette and Style Remix | Ready-to-wear inventory combinations, garment locks, occasion/style/color controls, explanations and guarded Studio handoff |
 | Aesthetic Fusion | Name and save combinations of two or three curated styles, then try them in the lab |
 | Moodboards | Create, edit and remove boards containing wardrobe references, editorial inspiration, notes and palettes |
 | Create hub and Garment Creator | Four original 2D templates, shape/color/print/lettering controls, undo/redo, local draft cache, saved versions, duplication and PNG export |
@@ -46,21 +46,22 @@ From your existing checkout:
 
 ```powershell
 cd D:\FITORA
-python tools/run_preview.py --port 5173
+python tools/run_preview.py --rebuild --port 5173
 ```
 
-Open [http://127.0.0.1:5173](http://127.0.0.1:5173/). Keep the terminal open; **Ctrl+C** stops the preview. The first launch builds the real Flutter interface and can take a few minutes. Choose **Continue as guest** on the login screen. Guest exploration needs no `.env`, Supabase project or AI key. The backend API documentation is separate from the application interface.
+Open [http://127.0.0.1:5173](http://127.0.0.1:5173/). Keep the terminal open; **Ctrl+C** stops the preview. This command rebuilds the real Flutter interface before serving it and can take a few minutes. For a faster restart of an unchanged build, omit `--rebuild`. Choose **Continue as guest** on the login screen. Guest exploration needs no `.env`, Supabase project or AI key. The backend API documentation is separate from the application interface.
 
 After changing Flutter code, rebuild:
 
 ```powershell
-python tools/run_preview.py --rebuild
+cd D:\FITORA
+python tools/run_preview.py --rebuild --port 5173
 ```
 
 If port 5173 is already occupied, use the existing preview or choose another port:
 
 ```powershell
-python tools/run_preview.py --port 5174
+python tools/run_preview.py --rebuild --port 5174
 ```
 
 Then open [http://127.0.0.1:5174](http://127.0.0.1:5174/). Different hostnames or ports have separate guest storage. Clearing browser/site data removes local guest edits.
@@ -170,16 +171,16 @@ Camera/photo purpose descriptions, original branded icons and an iPad share anch
 
 ## Verification
 
-The production foundation at [`5f5b6a7`](https://github.com/abhinavhq/FITORA/commit/5f5b6a7b225402364891d47b3a95c921b0acaf0d) passed [all GitHub Actions jobs](https://github.com/abhinavhq/FITORA/actions/runs/48985481664) on **12 December 2026**. An initial Android dependency download received Maven HTTP 429; the failed job was retried successfully.
+The latest application commit, [`357a906`](https://github.com/abhinavhq/FITORA/commit/357a906ff8bab7cb8668e1cf938f90d2423f585d), passed [all GitHub Actions jobs](https://github.com/abhinavhq/FITORA/actions/runs/48991736661) on **12 December 2026**.
 
-- **52 backend tests** and **97 Flutter tests** passed.
+- **63 backend tests** and **100 Flutter tests** passed. The latest Studio preview change also passed **10 focused availability/creative tests** locally.
 - Flutter analysis completed with no errors or warnings; informational SDK/style notices remain.
 - **Android debug APK**, **unsigned iOS release** on macOS, and **release web** builds passed.
 - CI verified that Android release tasks fail without private signing configuration.
 - Browser checks covered login-first entry, guest access, dashboard and optimized wardrobe imagery, including a 390px phone layout. No warning/error console entries were captured in that flow.
 - Asset delivery dropped from **27,979,732 bytes** of source PNGs to **1,081,922 bytes** of runtime WebP images (**96.13% smaller**). Originals remain in the repository. This is not a measured FPS, battery or startup-speed claim.
 
-Download available debug APK and web-preview artifacts from the [verified workflow run](https://github.com/abhinavhq/FITORA/actions/runs/48985481664). GitHub artifacts require appropriate access and expire. The iOS build is unsigned and is not an installable IPA. Successful builds do not establish physical-device performance, live integration correctness or store readiness. Earlier milestone counts below are historical snapshots; the current totals are 52 backend and 97 Flutter tests.
+Download available debug APK and web-preview artifacts from the [verified workflow run](https://github.com/abhinavhq/FITORA/actions/runs/48991736661). GitHub artifacts require appropriate access and expire. The iOS build is unsigned and is not an installable IPA. Successful builds do not establish physical-device performance, live integration correctness or store readiness. Earlier milestone counts below are historical snapshots; the current totals are 63 backend and 100 Flutter tests.
 
 Reproduce checks from the repository root:
 
@@ -270,7 +271,7 @@ Intelligence verification: **40 backend tests passed**, a full **81-test Flutter
 
 Open **Profile → Create hub & design collections** for Garment Creator, saved concept collections, the existing Studio and Experiment Lab. Garment Creator edits actual vector-rendered 2D templates; concepts are kept separate from owned clothing. The editor caches drafts locally before cloud sync, preserves undo/redo and the last 10 explicitly saved versions, and exports the rendered canvas.
 
-Open **Profile → Everyday wardrobe** for capsules, laundry/care records, optional entered-price wishlists, style memories and Fashion Wrapped. Capsules use up to 12 selected garments and exclude recorded laundry/drying/repair items; generated combinations are capped at 50. Existing generators retain their previous availability behavior. Diary entries never count as wears automatically. Recaps count distinct logged wear dates; prices are never fabricated or converted across currencies.
+Open **Profile → Everyday wardrobe** for capsules, laundry/care records, optional entered-price wishlists, style memories and Fashion Wrapped. Capsules use up to 12 selected garments and exclude recorded laundry/drying/repair items; generated combinations are capped at 50. The later Social Universe foundation extends ready-to-wear filtering to ordinary generation, Roulette/Remix and shared Stylist inventory. Diary entries never count as wears automatically. Recaps count distinct logged wear dates; prices are never fabricated or converted across currencies.
 
 Open **Profile → Atmosphere & Settings → Personalize Atmosphere Studio** for live preview/apply/cancel, themed typography, additional accessibility text scale, subtle scene overlays, low-power behavior, Today shortcut ordering and local JSON preset import/export. All 34 original themes remain available. These are visual controls, not 3D graphics-quality settings or live weather.
 
@@ -284,8 +285,14 @@ The incremental [production audit and release guide](docs/PRODUCTION_FOUNDATION.
 
 ## Social Universe directive — first foundation slice
 
-The [new master brief](docs/SOCIAL_UNIVERSE_BRIEF.md) and [phased acceptance tracker](docs/SOCIAL_UNIVERSE_TRACKER.md) preserve the full social/AI/immersive scope. The first implementation adds bounded API request admission and transport sizes, ready-to-wear filtering across generators and AI inventory context, and an opt-in [two-account private-service verification tool](docs/PRIVATE_SERVICE_VERIFICATION.md). Local checks: **63 backend and 100 Flutter tests passed**, analyzer has no errors/warnings, release web build passed, and browser inspection verified Experiment Lab navigation and availability text with no captured console warnings/errors. Native CI results remain separate.
+The [new master brief](docs/SOCIAL_UNIVERSE_BRIEF.md) and [phased acceptance tracker](docs/SOCIAL_UNIVERSE_TRACKER.md) preserve the full social/AI/immersive scope. The first implementation adds bounded API request admission and transport sizes, ready-to-wear filtering across generators and AI inventory context, and an opt-in [two-account private-service verification tool](docs/PRIVATE_SERVICE_VERIFICATION.md). Local checks: **63 backend and 100 Flutter tests passed**, analyzer has no errors/warnings, release web build passed, and browser inspection verified Experiment Lab navigation and availability text with no captured console warnings/errors. Android debug, unsigned iOS release, web release and the signing guard passed the [latest application CI run](https://github.com/abhinavhq/FITORA/actions/runs/48991736661).
 
 Configure `FITORA_RATE_LIMIT` (default 120 requests per peer per 60 seconds). This is a bounded per-process guard, not a shared multi-worker quota; production still needs edge/shared enforcement and constrained proxy trust. The 9 MiB transport cap supplements the 8 MiB photo cap. Laundry/drying/repair/archived pieces are excluded from ordinary generation, Roulette/Remix and shared Stylist inventory; manual Studio compositions remain editable.
 
 Live Supabase checks are **blocked** until an ignored `integration.local.json` supplies a disposable test project and two existing confirmed test accounts. `python tools/verify_private_services.py` validates configuration; add `--run` to execute remote probe checks. Public feeds, social posting, messages, moderation, specialized try-on and immersive worlds remain unimplemented.
+
+## Current delivery boundary
+
+The first Social Universe foundation slice is implemented and verified; the complete Social Universe is **not finished**. Public feeds/posts, following, comments, messaging, communities, moderation operations, specialized try-on and 3D/AR/VR are not shipped. The app currently provides a private fashion workspace and real local creative tools, with connected service adapters awaiting live verification. Store signing, physical-device profiling and store compliance remain open.
+
+For current acceptance gates use the [Social Universe tracker](docs/SOCIAL_UNIVERSE_TRACKER.md); earlier milestone sections above retain their original test counts as history. For local integration testing use the [private-service verification guide](docs/PRIVATE_SERVICE_VERIFICATION.md). Keep credentials in ignored local files; never commit the actual configuration or personal exports.
