@@ -1,6 +1,6 @@
 # Device and immersive compatibility
 
-Updated 2026-12-07. Current Flutter release preview is verified in a desktop browser; widget tests cover a 390px viewport at 140% text scale. Physical Android, camera, GPU/memory and headset tests are pending. Existing Android builds are CI compilation evidence only.
+Updated 2026-12-12. Flutter release preview is verified in a desktop browser; widget tests cover a 390px viewport at 140% text scale. The iOS 15+ Swift runner is now included, with an unsigned macOS CI build check. Physical Android/iPhone/iPad, camera, GPU/memory and headset tests are pending. Native builds are compilation evidence only. See the [production foundation](PRODUCTION_FOUNDATION.md) for signing and release gates.
 
 | Experience | Current state | Required before enabling |
 |---|---|---|

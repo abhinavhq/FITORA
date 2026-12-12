@@ -70,6 +70,9 @@ async def lifespan(app):
         if errors:
             # Names and instructions only: configuration values never enter this error.
             raise RuntimeError('Invalid production configuration: ' + '; '.join(errors))
+    if not logger.handlers:
+        logger.addHandler(logging.StreamHandler())
+    logger.setLevel(logging.INFO)
     async with httpx.AsyncClient(timeout=15, limits=httpx.Limits(
             max_connections=40, max_keepalive_connections=10, keepalive_expiry=20)) as client:
         app.state.upstream = client
