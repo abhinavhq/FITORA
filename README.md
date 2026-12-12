@@ -4,9 +4,9 @@
 
 Discover. Create. Experiment. Express.
 
-An Android-first fashion application built with Flutter, FastAPI and Supabase. Explore your style, organize a wardrobe and create outfits in an interactive 2D Studio. A clearly labeled guest workspace works without service credentials.
+A fashion and lifestyle application built with Flutter, FastAPI and Supabase, with Android, iOS and web runners. Explore your style, organize a wardrobe and create outfits in an interactive 2D Studio. A clearly labeled guest workspace works without service credentials.
 
-**Status:** prerelease. Login, creative tools, outfit planning, wear insights and a dated Trend Radar are implemented; the full immersive fashion roadmap is unfinished. See [development status](DEVELOPMENT_STATUS.md) and [quality acceptance criteria](QUALITY_ACCEPTANCE_CRITERIA.md).
+**Version:** 0.4.0+4 · **Status:** prerelease. Login, creative tools, outfit planning, wear insights and a dated Trend Radar are implemented. Android debug, unsigned iOS release and release web builds have passed CI; live service validation and the immersive roadmap remain unfinished. See [development status](DEVELOPMENT_STATUS.md) and [quality acceptance criteria](QUALITY_ACCEPTANCE_CRITERIA.md).
 
 ![Actual FITORA application screenshot](docs/screenshots/infinity-after.jpg)
 
@@ -46,10 +46,10 @@ From your existing checkout:
 
 ```powershell
 cd D:\FITORA
-python tools/run_preview.py
+python tools/run_preview.py --port 5173
 ```
 
-Open [http://127.0.0.1:5173](http://127.0.0.1:5173/). Keep the terminal open; **Ctrl+C** stops the preview. The first launch builds the real Flutter interface and can take a few minutes. Guest exploration needs no `.env`, Supabase project or AI key.
+Open [http://127.0.0.1:5173](http://127.0.0.1:5173/). Keep the terminal open; **Ctrl+C** stops the preview. The first launch builds the real Flutter interface and can take a few minutes. Choose **Continue as guest** on the login screen. Guest exploration needs no `.env`, Supabase project or AI key. The backend API documentation is separate from the application interface.
 
 After changing Flutter code, rebuild:
 
@@ -72,7 +72,7 @@ Use **Python 3.12** as in CI. Run from the repository root so `.env` and the bac
 ```powershell
 cd D:\FITORA
 python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+.venv\Scripts\python.exe -m pip install -r backend/requirements.lock.txt
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 notepad .env
 ```
@@ -84,6 +84,7 @@ Fill in your own service settings using [.env.example](.env.example). Keep `AI_E
 ```
 
 - Health: [http://127.0.0.1:8001/health](http://127.0.0.1:8001/health)
+- Readiness: [http://127.0.0.1:8001/ready](http://127.0.0.1:8001/ready) — configuration checks only; returns 503 when required settings are missing
 - Developer API documentation: [http://127.0.0.1:8001/docs](http://127.0.0.1:8001/docs)
 - User interface: the separate Flutter frontend on port **5173**
 
@@ -109,7 +110,7 @@ Create `mobile/config.public.json` locally; Git ignores it:
 {
   "API_URL": "http://127.0.0.1:8001",
   "SUPABASE_URL": "https://YOUR_PROJECT.supabase.co",
-  "SUPABASE_ANON_KEY": "YOUR_PUBLIC_ANON_KEY"
+  "SUPABASE_ANON_KEY": "YOUR_PUBLISHABLE_OR_LEGACY_ANON_KEY"
 }
 ```
 
@@ -150,26 +151,46 @@ flutter build appbundle --release --dart-define-from-file=config.public.json
 
 The [Gradle configuration](mobile/android/app/build.gradle.kts) refuses release tasks until private upload signing is configured in `mobile/android/key.properties`. Copy the blank `key.properties.example` and configure your own keystore locally. Debug signing is never used for release. Run `python tools/release_preflight.py --target android` from the repository root before building. Signing files and keystores stay outside Git. Store submission, billing and legal requirements remain open.
 
+## iOS builds
+
+The Swift runner targets **iOS 15 or later**. Use **macOS with Xcode** for native builds; Windows can run the web preview but cannot build an iOS archive. From `mobile/` on a Mac:
+
+```sh
+flutter pub get --enforce-lockfile
+flutter build ios --release --no-codesign
+```
+
+This matches the unsigned CI compilation check. For distribution, register the final bundle ID and Apple development team, configure signing in `ios/Runner.xcworkspace`, supply your public client configuration, and build:
+
+```sh
+flutter build ipa --release --dart-define-from-file=config.public.json
+```
+
+Camera/photo purpose descriptions, original branded icons and an iPad share anchor are included. Signing, physical iPhone/iPad tests, SDK privacy review and App Store submission remain required. See the [release guide](docs/PRODUCTION_FOUNDATION.md).
+
 ## Verification
 
-The planning milestone, [`21ac0e5`](https://github.com/abhinavhq/FITORA/commit/21ac0e50b879c8cb84b4d6f6d94d4913093c455b), passed [GitHub Actions](https://github.com/abhinavhq/FITORA/actions/runs/48818201371) on 11 December 2026:
+The production foundation at [`5f5b6a7`](https://github.com/abhinavhq/FITORA/commit/5f5b6a7b225402364891d47b3a95c921b0acaf0d) passed [all GitHub Actions jobs](https://github.com/abhinavhq/FITORA/actions/runs/48985481664) on **12 December 2026**. An initial Android dependency download received Maven HTTP 429; the failed job was retried successfully.
 
-- **34 backend tests** and the full Flutter suite (**76 test cases**).
-- Flutter analysis with no errors or warnings; informational SDK/style notices remain.
-- Android debug APK and release web builds.
-- Local browser checks covering login-first entry, guest access, plan creation, explicit wear logging, entered purchase cost, cost-per-wear calculation, undo, reload persistence and Trend Radar handoff to Creative Lab.
-- A 390px-wide, enlarged-text widget regression for weekly planning. Earlier [screenshots](docs/screenshots/) document previous browser inspections; they do not represent every new screen.
+- **52 backend tests** and **97 Flutter tests** passed.
+- Flutter analysis completed with no errors or warnings; informational SDK/style notices remain.
+- **Android debug APK**, **unsigned iOS release** on macOS, and **release web** builds passed.
+- CI verified that Android release tasks fail without private signing configuration.
+- Browser checks covered login-first entry, guest access, dashboard and optimized wardrobe imagery, including a 390px phone layout. No warning/error console entries were captured in that flow.
+- Asset delivery dropped from **27,979,732 bytes** of source PNGs to **1,081,922 bytes** of runtime WebP images (**96.13% smaller**). Originals remain in the repository. This is not a measured FPS, battery or startup-speed claim.
 
-Download the [debug APK](https://github.com/abhinavhq/FITORA/actions/runs/48818201371/artifacts/16540661552) or [web preview](https://github.com/abhinavhq/FITORA/actions/runs/48818201371/artifacts/16539088232). GitHub artifacts require appropriate access and expire. A successful APK build does not establish physical-device performance or production readiness.
+Download available debug APK and web-preview artifacts from the [verified workflow run](https://github.com/abhinavhq/FITORA/actions/runs/48985481664). GitHub artifacts require appropriate access and expire. The iOS build is unsigned and is not an installable IPA. Successful builds do not establish physical-device performance, live integration correctness or store readiness. Earlier milestone counts below are historical snapshots; the current totals are 52 backend and 97 Flutter tests.
 
 Reproduce checks from the repository root:
 
 ```powershell
 $env:PYTHONPATH = 'backend'
 python -m pytest backend/tests -q
+python tools/optimize_assets.py --check
 python tools/sync_catalog.py --check
 python tools/validate_immersive_assets.py
 cd mobile
+flutter pub get --enforce-lockfile
 flutter analyze --no-fatal-infos
 flutter test
 flutter build web --release --no-wasm-dry-run
@@ -221,7 +242,7 @@ No feature is assigned an unsupported “100/100” score. External services, as
 docker build -t fitora-api backend
 ```
 
-Provide backend secrets at runtime and deploy behind HTTPS. The container listens on port 8000. Apply migrations before traffic, configure allowed origins, and establish backups, monitoring and spending limits. Complete privacy, retention/deletion and live service verification before accepting real users' personal photographs. No provider secrets belong in the mobile build.
+Provide backend secrets at runtime and deploy behind HTTPS. The container listens on port 8000, runs as a non-root user and defaults to `FITORA_ENV=production`. Production startup requires a real HTTPS Supabase endpoint, a publishable/anon key, explicit HTTPS `CORS_ORIGINS` (empty for native-only deployments), and valid enabled-AI settings. Developer API documentation is disabled in production. Structured request logs omit raw queries and bodies; container access logging is disabled. `/ready` checks configuration only, not live provider/database availability. Apply migrations before traffic, configure allowed origins, and establish backups, monitoring and spending limits. Complete privacy, retention/deletion and live service verification before accepting real users' personal photographs. No provider secrets belong in the mobile build.
 
 
 ## Login and motion behavior
@@ -259,4 +280,4 @@ Creative/everyday verification: **44 backend tests and 95 Flutter tests passed**
 
 ## Production foundation (0.4.0)
 
-The incremental [production audit and release guide](docs/PRODUCTION_FOUNDATION.md) covers the custom paper shader with canvas fallback, optimized images, configuration guards, pooled backend connections, iOS runner and release requirements. Local verification: **52 backend tests, 97 Flutter tests, analyzer with no errors/warnings, and release web build**. Native CI results are recorded separately; these checks do not establish store readiness.
+The incremental [production audit and release guide](docs/PRODUCTION_FOUNDATION.md) covers the custom paper shader with canvas fallback, optimized images, configuration guards, pooled backend connections, iOS runner and release requirements. Local verification: **52 backend tests, 97 Flutter tests, analyzer with no errors/warnings, and release web build**. Android debug, unsigned iOS release, release web and the unsigned-release rejection check also passed [CI](https://github.com/abhinavhq/FITORA/actions/runs/48985481664). These checks do not establish store readiness. Rive/Lottie assets, Unity/AR integrations, specialized PyTorch/OpenCV models and optional Rust modules are not bundled; adoption depends on compatible assets, evaluation and measured need.
