@@ -10,6 +10,44 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() => SharedPreferences.setMockInitialValues({'ambientMotion': false}));
 
+  testWidgets(
+    'availability changed during confirmation preserves the Studio draft',
+    (tester) async {
+      final app = AppController(await SharedPreferences.getInstance());
+      app.arrange(['sample-shirt']);
+      var opened = false;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: CreativeLab(app: app, openStudio: () => opened = true),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Open in Studio'),
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.text('Open in Studio'));
+      await tester.pumpAndSettle();
+      expect(find.text('Confirm'), findsOneWidget);
+      await app.saveAtelier(
+        app.atelier.copy(
+          laundry: [const LaundryRecord('sample-shoes', status: 'drying')],
+        ),
+      );
+      await tester.tap(find.text('Confirm'));
+      await tester.pumpAndSettle();
+      expect(opened, isFalse);
+      expect(app.pieces.map((p) => p.itemId), ['sample-shirt']);
+      expect(
+        find.textContaining('workspace or garment availability changed'),
+        findsOneWidget,
+      );
+      await tester.pumpWidget(const SizedBox());
+      app.dispose();
+    },
+  );
+
   test(
     'guest generation respects persistent laundry and restoring ready',
     () async {

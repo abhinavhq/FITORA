@@ -63,7 +63,8 @@ def verify(config, transport=None):
 
         try:
             for account in config['accounts']:
-                response = call('POST', '/auth/v1/token?grant_type=password', json=account)
+                response = call('POST', '/auth/v1/token?grant_type=password',
+                                json={key: account[key] for key in ('email', 'password')})
                 require(response.status_code == 200, 'test_account_login')
                 session = response.json()
                 require(bool(session.get('access_token') and session.get('refresh_token') and session.get('user', {}).get('id')), 'session_fields')

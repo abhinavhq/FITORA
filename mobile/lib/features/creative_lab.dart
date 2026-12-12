@@ -90,6 +90,7 @@ class _CreativeLabState extends State<CreativeLab> {
   Future<void> openResult() async {
     final look = result;
     if (look == null) return;
+    final scope = app.workspace;
     final readyIds = app.readyWardrobe.map((g) => g.id).toSet();
     if (look.ids.any((id) => !readyIds.contains(id))) {
       setState(() {
@@ -107,6 +108,16 @@ class _CreativeLabState extends State<CreativeLab> {
         ))
       return;
     if (!mounted) return;
+    final currentIds = app.readyWardrobe.map((g) => g.id).toSet();
+    if (scope != app.workspace ||
+        look.ids.any((id) => !currentIds.contains(id))) {
+      setState(() {
+        result = null;
+        error =
+            'The workspace or garment availability changed. Generate a fresh combination.';
+      });
+      return;
+    }
     app.arrange(look.ids);
     app.draftName = styles.isEmpty
         ? 'My fashion experiment'
@@ -307,8 +318,12 @@ class _CreativeLabState extends State<CreativeLab> {
                                     (g) => ids.contains(g.id) && !g.archived,
                                   )
                                   .toList(),
-                              'Your current Studio pieces. Choose a direction and remix.',
+                              'Ready-to-wear pieces from your Studio. Unavailable pieces are excluded. Choose a direction and remix.',
                             );
+                            error = result!.garments.isEmpty
+                                ? 'No current Studio pieces are ready to wear. Update care status or generate another combination.'
+                                : null;
+                            if (error != null) result = null;
                           }),
                     icon: const Icon(Icons.layers_outlined),
                     label: const Text('Use current Studio look'),

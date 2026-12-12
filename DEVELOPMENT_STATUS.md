@@ -1,6 +1,6 @@
 # Social Universe foundation — 12 December 2026
 
-Implemented request admission/body bounds, availability-aware generation and an opt-in private-service probe. Existing features and data remain intact. Local verification: 63 backend tests, 99 Flutter tests, analyzer without errors/warnings, and release web build. Browser navigation/availability text verified. The [current tracker](docs/SOCIAL_UNIVERSE_TRACKER.md) records acceptance criteria and blockers. Phase 1 remains open pending live Supabase and physical-device evidence; public social and immersive phases are not complete.
+Implemented request admission/body bounds, availability-aware generation and an opt-in private-service probe. Existing features and data remain intact. Local verification: 63 backend tests, 100 Flutter tests, analyzer without errors/warnings, and release web build. Browser navigation/availability text verified. The [current tracker](docs/SOCIAL_UNIVERSE_TRACKER.md) records acceptance criteria and blockers. Phase 1 remains open pending live Supabase and physical-device evidence; public social and immersive phases are not complete.
 
 ## Historical milestone records
 
