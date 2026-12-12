@@ -1,5 +1,3 @@
-# Launch Screen Assets
+# FITORA launch assets
 
-You can customize the launch screen with your own desired assets by replacing the image files in this directory.
-
-You can also do it by opening your Flutter project's Xcode project with `open ios/Runner.xcworkspace`, selecting `Runner/Assets.xcassets` in the Project Navigator and dropping in the desired images.
+Original FITORA ribbon mark on warm cream, generated from the vector geometry in `tools/build_brand_icons.py`. No external logo or template image is bundled. The script regenerates app icon sizes and launch images at 168, 336 and 504 pixels.

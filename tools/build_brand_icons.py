@@ -33,6 +33,10 @@ def main():
         if 'filename' in entry:
             size = round(float(entry['size'].split('x')[0]) * float(entry['scale'].rstrip('x')))
             icon(size).save(folder / entry['filename'])
+    launch = folder.parent / 'LaunchImage.imageset'
+    for scale in (1, 2, 3):
+        suffix = '' if scale == 1 else f'@{scale}x'
+        icon(168 * scale).save(launch / f'LaunchImage{suffix}.png')
 
 
 if __name__ == '__main__':

@@ -60,3 +60,5 @@ Before either store submission: verify camera/photo selection and denial, secure
 The shader follows [Flutter fragment shader packaging](https://docs.flutter.dev/ui/design/graphics/fragment-shaders). Unsupported renderers keep the existing canvas effect. Actual 3D assets, avatar fitting, AR, realistic cloth/try-on and commercial model evaluation remain explicitly unavailable rather than simulated.
 
 Browser verification of the release web build covered login-first entry, guest transition, dashboard and wardrobe image rendering; no warning/error console entries were captured in that flow. Live account services remained explicitly unavailable in the unconfigured build.
+
+Native evidence: the [0.4.0 iOS CI job](https://github.com/abhinavhq/FITORA/actions/runs/48985036205/job/150666424943) successfully built an unsigned iOS release on macOS. A 390px browser inspection also confirmed the dashboard reflows into a phone layout; this is not physical-device evidence.
