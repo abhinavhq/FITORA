@@ -42,7 +42,8 @@ class _AtelierShellState extends ConsumerState<AtelierShell>
 
   void navigate(int index) {
     if (index == tab) return;
-    HapticFeedback.selectionClick();
+    if (ref.read(appProvider).effectiveAtmosphere.haptics)
+      HapticFeedback.selectionClick();
     if (ref.read(appProvider).motionReduced) {
       tabAnimation.value = 1;
     } else {

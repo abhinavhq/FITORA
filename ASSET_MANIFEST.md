@@ -24,3 +24,8 @@ No new raster/merchant/3D content is introduced. The existing original AI-genera
 
 ## Cozy interface illustrations and motion
 `mobile/lib/design/cozy_illustrations.dart` adds original code-drawn decorative illustrations, backdrops and ambient effects. They are 2D interface decoration, not realistic garment replicas, avatar models or 3D scenes. Existing AI-generated sample/editorial photos retain their source labels. No additional third-party model or image download is bundled by this update.
+
+
+## Garment Creator concept templates — 12 December 2026
+
+The tee, hoodie, dress and trouser illustrations are original procedural Flutter canvas paths implemented in `mobile/lib/features/garment_creator.dart`. Patterns and lettering are rendered from user controls using existing bundled fonts. They are 2D concepts, with no downloaded textures, proprietary silhouettes, sewing-pattern claim or compatible 3D garment assets.

@@ -22,6 +22,9 @@ An Android-first fashion application built with Flutter, FastAPI and Supabase. E
 | Fashion Roulette and Style Remix | Complete inventory-based combinations, garment locks, occasion/style/color controls and explanations |
 | Aesthetic Fusion | Name and save combinations of two or three curated styles, then try them in the lab |
 | Moodboards | Create, edit and remove boards containing wardrobe references, editorial inspiration, notes and palettes |
+| Create hub and Garment Creator | Four original 2D templates, shape/color/print/lettering controls, undo/redo, local draft cache, saved versions, duplication and PNG export |
+| Everyday wardrobe | Capsules from owned garments, recorded laundry/care status, entered-price wishlist, style journal and recorded-data monthly/yearly recaps |
+| Atmosphere Studio | Reversible typography/text-size/ambient-scene preview, low-power mode, navigation haptics, ordered Today shortcuts and validated JSON presets |
 | Fashion DNA | Explainable style points, selected palette, wardrobe composition, source controls, manual style moments and PNG card export |
 | AI Stylist | Real provider streaming, explicit consent/memory, bounded history, tones/languages and inventory-to-Studio cards; live service verification pending |
 | Planner and packing | Outfit dates, weekly/day filters, saved-look selection and combined packing lists |
@@ -88,7 +91,7 @@ Port 8001 avoids the default port 8000 socket-permission issue encountered durin
 
 ### 3. Configure Supabase and the connected frontend
 
-Create a development Supabase project and apply **all six migrations in timestamp order**:
+Create a development Supabase project and apply **all seven migrations in timestamp order**:
 
 1. [Core wardrobe/auth policies](supabase/migrations/202612060001_core.sql)
 2. [Studio drafts](supabase/migrations/202612060002_studio.sql)
@@ -96,6 +99,7 @@ Create a development Supabase project and apply **all six migrations in timestam
 4. [Creative collections and export](supabase/migrations/202612070004_creative.sql)
 5. [Planner, wear history and purchase records](supabase/migrations/202612110005_lifestyle.sql)
 6. [Fashion DNA, conversations and explicit memory](supabase/migrations/202612110006_intelligence.sql)
+7. [Design concepts and everyday wardrobe tools](supabase/migrations/202612120007_atelier.sql)
 
 Configure email authentication, confirmation/reset redirects and SMTP. Verify ownership policies, exports and deletion behavior with two accounts before using personal data. These migrations have not been verified against a live project during this milestone.
 
@@ -240,3 +244,15 @@ Apply migration 006 for connected intelligence storage. See [setup and API contr
 
 
 Intelligence verification: **40 backend tests passed**, a full **81-test Flutter run passed**, and all **8 intelligence tests** passed after adding further stream/privacy cases (84 distinct cases in the resulting suite). Analyzer: no errors/warnings; informational notices remain. Release web build and browser DNA/navigation/persistence checks passed. Final exported-file, live provider/Supabase and physical-device verification remain pending. See [test evidence and limits](docs/TEST_REPORT.md).
+
+## Creative and everyday update — 12 December 2026
+
+Open **Profile → Create hub & design collections** for Garment Creator, saved concept collections, the existing Studio and Experiment Lab. Garment Creator edits actual vector-rendered 2D templates; concepts are kept separate from owned clothing. The editor caches drafts locally before cloud sync, preserves undo/redo and the last 10 explicitly saved versions, and exports the rendered canvas.
+
+Open **Profile → Everyday wardrobe** for capsules, laundry/care records, optional entered-price wishlists, style memories and Fashion Wrapped. Capsules use up to 12 selected garments and exclude recorded laundry/drying/repair items; generated combinations are capped at 50. Existing generators retain their previous availability behavior. Diary entries never count as wears automatically. Recaps count distinct logged wear dates; prices are never fabricated or converted across currencies.
+
+Open **Profile → Atmosphere & Settings → Personalize Atmosphere Studio** for live preview/apply/cancel, themed typography, additional accessibility text scale, subtle scene overlays, low-power behavior, Today shortcut ordering and local JSON preset import/export. All 34 original themes remain available. These are visual controls, not 3D graphics-quality settings or live weather.
+
+Apply migration 007 for connected creative/everyday documents. [Setup and limits](docs/CREATIVE_EVERYDAY.md) describe cloud validation, deletion pruning, exports and remaining dependencies. Live credentials are not present in this checkout; configured service locations are still required for live integration tests.
+
+Creative/everyday verification: **44 backend tests and 95 Flutter tests passed**; final analyzer has no errors/warnings, and the final release web build passed. Browser inspection confirmed actual shape/print/color changes and saved design versions. See the [test report](docs/TEST_REPORT.md) for verification limits.

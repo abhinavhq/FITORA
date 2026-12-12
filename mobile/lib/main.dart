@@ -1,3 +1,5 @@
+import 'core/atmosphere.dart';
+import 'design/atmosphere_layer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -68,20 +70,36 @@ class _FitoraAppState extends ConsumerState<FitoraApp> {
       animation: app,
       builder: (context, child) => MaterialApp.router(
         title: 'FITORA — Fashion Without Limits.',
-        builder: (context, child) => MotionPreferences(
-          reduced: app.motionReduced,
-          ambient: app.ambientEnabled,
-          child: child ?? const SizedBox.shrink(),
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            textScaler: AtmosphereTextScaler(
+              MediaQuery.textScalerOf(context),
+              app.effectiveAtmosphere.textScale,
+            ),
+          ),
+          child: MotionPreferences(
+            reduced: app.motionReduced,
+            ambient: app.ambientEnabled,
+            child: AtmosphereLayer(
+              scene: app.effectiveAtmosphere.scene,
+              animate: app.ambientEnabled,
+              child: child ?? const SizedBox.shrink(),
+            ),
+          ),
         ),
         debugShowCheckedModeBanner: false,
         routerConfig: router,
         themeAnimationDuration: app.motionReduced
             ? Duration.zero
             : const Duration(milliseconds: 240),
-        theme: app.palette(Brightness.light).data,
-        darkTheme: app.systemTheme && app.previewTheme == null
-            ? palettes[1].data
-            : app.palette(Brightness.dark).data,
+        theme: app.effectiveAtmosphere.apply(
+          app.palette(Brightness.light).data,
+        ),
+        darkTheme: app.effectiveAtmosphere.apply(
+          app.systemTheme && app.previewTheme == null
+              ? palettes[1].data
+              : app.palette(Brightness.dark).data,
+        ),
         themeMode: app.systemTheme && app.previewTheme == null
             ? ThemeMode.system
             : ThemeMode.light,

@@ -82,3 +82,13 @@ The resumed release web build passed. Actual browser review on isolated origin 5
 - Widget fixtures verify successful/incomplete streamed responses, disabled-memory exclusion from request payload, consent/wardrobe controls, foreign-card rejection, real Studio item handoff, private workspace history and hiding conversations/memory editors when account scope changes. The 390px/140% text DNA regression passes.
 - Catalog sync and immersive asset contract validation passed. The manifest still has zero compatible licensed assets and reports rendering unavailable; this is not a 3D/AR/VR test pass.
 - Pending: live model quality/latency/costs, actual incremental streaming behind deployment proxies, Supabase migration/RLS with two real accounts, retention/deletion procedures, final exported-file validation and physical device/performance checks. No complete-phase, production-readiness or realism claim is made.
+
+
+## Creative/everyday update — 12 December 2026
+
+- Full backend suite: **44 passed**. New cases cover authenticated empty/default documents, atomic concept/version and owned-reference saves, foreign garment rejection, invalid geometry/history/status/prices, duplicate references and deletion-safe historical entries.
+- Full Flutter suite: **95 passed**. Added actual pixel comparisons for garment shapes, dimensions, patterns, colors and lettering; editor autosave/undo/redo/version saving; scoped persistence/deletion pruning; pending local draft restart; owned/available capsule bounds; month/year distinct wear days; optional-price wishlist UI; atmosphere import validation, preview/apply, static-overlay interactivity, preserved OS scaling and low-power behavior.
+- Final release web build passed in 74.0 seconds after the layout and draft-recovery refinements. Final analyzer: no errors or warnings; 156 informational framework/style notices.
+- Browser at isolated origin `http://127.0.0.1:5185`: guest entry, Profile to Create hub, opening actual 2D editor, tee-to-hoodie change, stripes and blue selection, title editing, autosave and two saved versions visible in the collection. Browser review prompted a smaller desktop canvas to make controls easier to reach.
+- Catalog sync passed. Immersive asset validator still reports zero bundled compatible licensed 3D assets and rendering unavailable; this is not 3D validation.
+- Cloud SQL/RLS, live providers, real merchant/weather feeds, physical Android behavior and final file/share-sheet validation remain unverified. User reports services ready, but checked local values remain missing/placeholders and the working configuration location has not been supplied.

@@ -1,3 +1,6 @@
+import '../core/atmosphere.dart';
+import 'create_hub.dart';
+import 'everyday.dart';
 import 'fashion_dna.dart';
 import 'stylist.dart';
 import 'planner.dart';
@@ -31,6 +34,26 @@ class _TodayPageState extends State<TodayPage> {
   void dispose() {
     scroll.dispose();
     super.dispose();
+  }
+
+  void shortcut(String feature) {
+    final app = widget.app;
+    switch (feature) {
+      case 'stylist':
+        openStylist(context, app, () => widget.navigate(2));
+      case 'dna':
+        openFashionDna(context, app);
+      case 'create':
+        openCreateHub(context, app, () => widget.navigate(2));
+      case 'everyday':
+        openEveryday(context, app, () => widget.navigate(2));
+      case 'planner':
+        openPlanner(context, app);
+      case 'trends':
+        openTrendRadar(context, app, () => widget.navigate(2));
+      case 'search':
+        openFashionSearch(context, app, () => widget.navigate(2));
+    }
   }
 
   String _greeting() {
@@ -68,17 +91,11 @@ class _TodayPageState extends State<TodayPage> {
           spacing: 8,
           runSpacing: 8,
           children: [
-            TextButton.icon(
-              onPressed: () =>
-                  openStylist(context, app, () => widget.navigate(2)),
-              icon: const Icon(Icons.auto_awesome_outlined),
-              label: const Text('Talk to FITORA'),
-            ),
-            TextButton.icon(
-              onPressed: () => openFashionDna(context, app),
-              icon: const Icon(Icons.fingerprint),
-              label: const Text('Fashion DNA'),
-            ),
+            for (final feature in app.effectiveAtmosphere.shortcuts)
+              TextButton(
+                onPressed: () => shortcut(feature),
+                child: Text(featureNames[feature]!),
+              ),
           ],
         ),
         CozyStaggerReveal(
@@ -478,6 +495,23 @@ class _TodayPageState extends State<TodayPage> {
                   openTrendRadar(context, app, () => widget.navigate(2)),
               icon: const Icon(Icons.explore_outlined),
               label: const Text('Trend Radar · 2027'),
+            ),
+          ],
+        ),
+        Wrap(
+          spacing: 8,
+          children: [
+            TextButton.icon(
+              onPressed: () =>
+                  openCreateHub(context, app, () => widget.navigate(2)),
+              icon: const Icon(Icons.draw_outlined),
+              label: const Text('Create hub'),
+            ),
+            TextButton.icon(
+              onPressed: () =>
+                  openEveryday(context, app, () => widget.navigate(2)),
+              icon: const Icon(Icons.inventory_2_outlined),
+              label: const Text('Everyday wardrobe'),
             ),
           ],
         ),

@@ -1,6 +1,6 @@
 # FITORA INFINITY expansion tracker
 
-Updated 11 December 2026. The [complete user brief](EXPANSION_BRIEF.md) is retained as the product roadmap. This tracker records implementation, not a quality score. Existing features must remain working as each slice is added.
+Updated 12 December 2026. The [complete user brief](EXPANSION_BRIEF.md) is retained as the product roadmap. This tracker records implementation, not a quality score. Existing features must remain working as each slice is added.
 
 ## Current delivery: Intelligence slice 1
 
@@ -48,3 +48,19 @@ No phase is permanently omitted. Rain/Tokyo/Seoul/Paris/cozy/vintage/cyberpunk s
 - [OpenAI Chat API reference](https://developers.openai.com/api/reference/resources/chat): configurable compatible chat streaming; deploy only with a model that supports the chosen parameters.
 - [HTTPX async streaming](https://www.python-httpx.org/async/): async response consumption and connection lifecycle.
 - [FastAPI custom responses](https://fastapi.tiangolo.com/advanced/custom-response/): streaming response transport. The app protocol is documented in [Intelligence setup](INTELLIGENCE.md).
+
+
+## Creative/everyday delivery — 12 December 2026
+
+| Capability | Implementation state | Verification boundary |
+|---|---|---|
+| Garment Creator | Working 2D concept editor: tee/hoodie/dress/trousers, dimensions, preset colors, prints, graphic lettering/position/size, undo/redo, draft cache, 10 saved versions, duplication and export | Rendered pixel changes tested. Not sewing patterns, garment manufacture, 3D assets, fabric simulation or fit validation |
+| Create hub | Working navigation to real tools and saved concept collections | No decorative destinations for unimplemented immersive experiences |
+| Capsule wardrobes | Actual owned references, up to 12 selections, 50 structural combinations, ready-status filtering and Studio handoff | Not an AI assessment or proof of aesthetic/physical compatibility |
+| Laundry/care | User-recorded ready/laundry/drying/repair states and copied care labels/notes | No automatic fabric inference, washing prescription, background notifications or universal generator filtering |
+| Wishlist | Add/edit/remove ideas, priorities, optional entered prices and separate currency totals | No merchant feed, authenticity claims, invented availability or price-drop monitoring |
+| Journal / Wrapped | Dated notes with selected garments; monthly/yearly distinct wear-day recap and PNG export | Photo journaling, inferred history, spending dates and cinematography remain unimplemented |
+| Atmosphere Studio | Preview/apply/cancel typography, added text scale, scenes, low power, navigation haptics, selected/reordered shortcuts, local presets and validated JSON import/export | Existing palettes preserved; individual-screen layouts, icon packs, audio, theme scheduling and 3D graphics presets remain planned |
+| Private atelier documents | Typed API, ownership checks, deletion pruning and export inclusion through migration 007 | Live SQL/RLS requires actual service configuration and real test accounts |
+
+On 12 December the user said services were ready. A non-secret configuration check still found missing/placeholder Supabase URL/key, AI key/model and absent mobile public configuration. A request for the working file path or deployment location remains pending; no live service success is claimed.

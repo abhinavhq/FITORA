@@ -1,3 +1,5 @@
+import 'atmosphere.dart';
+import 'atelier.dart';
 import 'intelligence.dart';
 import 'lifestyle.dart';
 import 'creative.dart';
@@ -16,6 +18,14 @@ class AppController extends ChangeNotifier {
   final SharedPreferences prefs;
   final FitoraApi api;
   AppController(this.prefs, {FitoraApi? api}) : api = api ?? FitoraApi() {
+    try {
+      final settings = prefs.getString('atmosphere');
+      if (settings != null)
+        atmosphere = AtmosphereSettings.fromJson(jsonDecode(settings));
+    } catch (_) {
+      error =
+          'Saved atmosphere settings could not be restored; defaults are active.';
+    }
     welcomeDismissed = prefs.getBool('accountWelcomeDismissed') ?? false;
     themeName = prefs.getString('theme') ?? 'Editorial Dream';
     systemTheme = prefs.getBool('systemTheme') ?? false;
@@ -26,6 +36,21 @@ class AppController extends ChangeNotifier {
     guest = !configured || Supabase.instance.client.auth.currentSession == null;
     restoreWorkspace();
   }
+  AtmosphereSettings atmosphere = const AtmosphereSettings();
+  AtmosphereSettings? atmospherePreview;
+  AtmosphereSettings get effectiveAtmosphere => atmospherePreview ?? atmosphere;
+  void previewAtmosphere(AtmosphereSettings? value) {
+    atmospherePreview = value;
+    notifyListeners();
+  }
+
+  Future<void> setAtmosphere(AtmosphereSettings value) async {
+    await prefs.setString('atmosphere', jsonEncode(value.toJson()));
+    atmosphere = value;
+    atmospherePreview = null;
+    notifyListeners();
+  }
+
   bool welcomeDismissed = false;
   Future<void> dismissWelcome() async {
     await prefs.setBool('accountWelcomeDismissed', true);
@@ -33,6 +58,7 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
+  AtelierState atelier = const AtelierState();
   IntelligenceState intelligence = const IntelligenceState();
   LifestyleState lifestyle = const LifestyleState();
   CreativeWorkspace creative = const CreativeWorkspace();
@@ -66,7 +92,8 @@ class AppController extends ChangeNotifier {
           .platformDispatcher
           .accessibilityFeatures
           .disableAnimations;
-  bool get ambientEnabled => ambientMotion && !motionReduced;
+  bool get ambientEnabled =>
+      ambientMotion && !motionReduced && !effectiveAtmosphere.lowPower;
   int get unreadNotifications => notifications.where((n) => !n.read).length;
   Set<String> get unlockedAchievements => {
     if (prefs.getString(key('lastActiveDay')) != null) 'cozy_ritual',
@@ -100,6 +127,7 @@ class AppController extends ChangeNotifier {
   }
 
   void restoreWorkspace() {
+    atelier = const AtelierState();
     intelligence = const IntelligenceState();
     lifestyle = const LifestyleState();
     creative = const CreativeWorkspace();
@@ -132,6 +160,14 @@ class AppController extends ChangeNotifier {
       occasions = prefs.getStringList(key('occasions')) ?? [];
       fits = prefs.getStringList(key('fits')) ?? [];
       displayName = prefs.getString(key('name')) ?? '';
+      final atelierData = prefs.getString(key('atelier'));
+      if (atelierData != null)
+        atelier = AtelierState.fromJson(jsonDecode(atelierData));
+      final pendingDesign = prefs.getString(key('atelierDraftLocal'));
+      if (pendingDesign != null)
+        atelier = atelier.copy(
+          draft: GarmentDesign.fromJson(jsonDecode(pendingDesign)),
+        );
       final intelligenceData = prefs.getString(key('intelligence'));
       if (intelligenceData != null)
         intelligence = IntelligenceState.fromJson(jsonDecode(intelligenceData));
@@ -205,6 +241,19 @@ class AppController extends ChangeNotifier {
       colors = List<String>.from(p['colors'] ?? []);
       fits = List<String>.from(p['fits'] ?? []);
       occasions = List<String>.from(p['occasions'] ?? []);
+    }
+    try {
+      final atelierRows = await api.get('/atelier');
+      atelier = AtelierState.fromJson(
+        Map<String, dynamic>.from(atelierRows['document']),
+      );
+      final pending = prefs.getString(key('atelierDraftLocal'));
+      if (pending != null)
+        atelier = atelier.copy(
+          draft: GarmentDesign.fromJson(jsonDecode(pending)),
+        );
+    } catch (e) {
+      error = 'Everyday workspace could not sync. ${FitoraApi.error(e)}';
     }
     final intelligenceRows = await api.get('/intelligence');
     intelligence = IntelligenceState.fromJson(
@@ -286,6 +335,8 @@ class AppController extends ChangeNotifier {
   Future<void> deleteGarment(Garment item) async {
     if (!guest) await api.delete('/wardrobe/${item.id}');
     wardrobe.removeWhere((g) => g.id == item.id);
+    atelier = atelier.withoutItem(item.id);
+    await prefs.setString(key('atelier'), jsonEncode(atelier.toJson()));
     lifestyle = lifestyle.withoutItem(item.id);
     await prefs.setString(key('lifestyle'), jsonEncode(lifestyle.toJson()));
     creative = creative.copy(
@@ -673,6 +724,77 @@ class AppController extends ChangeNotifier {
       await prefs.setStringList(key(entry.key), entry.value);
     }
     notifyListeners();
+  }
+
+  bool get hasPendingDesignDraft =>
+      prefs.getString(key('atelierDraftLocal')) != null;
+  Future<void> cacheDesignDraft(GarmentDesign design) async {
+    final scope = workspace;
+    await prefs.setString(
+      'workspace.$scope.atelierDraftLocal',
+      jsonEncode(design.toJson()),
+    );
+    if (scope != workspace)
+      throw StateError('Workspace changed. Reopen the editor.');
+    atelier = atelier.copy(draft: design);
+    notifyListeners();
+  }
+
+  bool _savingAtelier = false;
+  Future<void> saveAtelier(AtelierState document) async {
+    if (_savingAtelier)
+      throw StateError('An atelier change is still saving. Please retry.');
+    if (document.designs.length > 20 ||
+        document.capsules.length > 20 ||
+        document.laundry.length > 300 ||
+        document.wishlist.length > 100 ||
+        document.journal.length > 200 ||
+        utf8.encode(jsonEncode(document.toJson())).length > 1500000)
+      throw StateError(
+        'Workspace limit reached. Export and remove older entries.',
+      );
+    final allowed = <String>{
+      ...wardrobe.map((g) => g.id),
+      for (final c in atelier.capsules) ...c.itemIds,
+      for (final e in atelier.journal) ...e.itemIds,
+      ...atelier.laundry.map((l) => l.itemId),
+    };
+    final referenced = <String>{
+      for (final c in document.capsules) ...c.itemIds,
+      for (final e in document.journal) ...e.itemIds,
+      ...document.laundry.map((l) => l.itemId),
+    };
+    if (!allowed.containsAll(referenced))
+      throw StateError(
+        'Some wardrobe references are no longer available. Reopen this form.',
+      );
+    if (document.versions.entries.any(
+      (e) =>
+          !document.designs.any((d) => d.id == e.key) ||
+          e.value.length > 10 ||
+          e.value.any((v) => v.design.id != e.key),
+    ))
+      throw StateError('Invalid design version history.');
+    final scope = workspace;
+    _savingAtelier = true;
+    try {
+      if (!guest) await api.put('/atelier', {'document': document.toJson()});
+      if (scope != workspace)
+        throw StateError('Workspace changed. Reopen the atelier.');
+      await prefs.setString(
+        'workspace.$scope.atelier',
+        jsonEncode(document.toJson()),
+      );
+      atelier = document;
+      final pending = prefs.getString('workspace.$scope.atelierDraftLocal');
+      if (pending != null &&
+          jsonEncode(document.draft?.toJson()) ==
+              jsonEncode(jsonDecode(pending)))
+        await prefs.remove('workspace.$scope.atelierDraftLocal');
+      notifyListeners();
+    } finally {
+      _savingAtelier = false;
+    }
   }
 
   FashionDna get fashionDna => FashionDna.calculate(

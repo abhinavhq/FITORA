@@ -1,3 +1,4 @@
+import 'atmosphere_studio.dart';
 import 'package:flutter/material.dart';
 import '../core/controller.dart';
 import '../design/components.dart';
@@ -31,6 +32,15 @@ class CozySettingsPage extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(24, 12, 24, 32),
               children: [
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.auto_awesome_outlined),
+                  title: const Text('Personalize Atmosphere Studio'),
+                  subtitle: const Text(
+                    'Typography, ambient scenes, presets and Today shortcuts',
+                  ),
+                  onTap: () => openAtmosphereStudio(context, app),
+                ),
                 const Eyebrow('MAKE YOURSELF AT HOME'),
                 const SizedBox(height: 10),
                 Text(

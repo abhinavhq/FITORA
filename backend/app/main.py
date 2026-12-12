@@ -260,3 +260,6 @@ from .stylist import stylist_router
 from .intelligence import intelligence_router
 app.include_router(stylist_router(identity, db))
 app.include_router(intelligence_router(identity, db))
+
+from .atelier import atelier_router
+app.include_router(atelier_router(identity, db))

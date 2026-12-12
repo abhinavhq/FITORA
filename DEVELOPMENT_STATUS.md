@@ -1,3 +1,11 @@
+# Creative and everyday update — 12 December 2026
+
+Implemented original 2D Garment Creator templates, visible shape/color/pattern/lettering controls, undo/redo, local-first draft cache, versioned collections, duplication and PNG export. Added capsules, laundry/care records, wishlist, journal, recorded monthly/yearly recaps, a Create hub and reversible Atmosphere Studio controls/presets. Cloud migration 007 is supplied; live execution and two-account validation remain pending. Existing Studio, catalog, themes and intelligence features are retained. See [implementation and setup](docs/CREATIVE_EVERYDAY.md).
+
+The full expansion remains unfinished. No 3D/avatar/try-on/AR/VR, public social, live merchant/weather data, licensed audio or physical-device performance is represented by these local features. The user reports services are ready, but `.env` still has missing/placeholder Supabase/AI settings and no `mobile/config.public.json`; the actual configuration location is required for live verification.
+
+## Previous milestone records
+
 # Ultimate expansion — Intelligence slice 1 (11 December 2026)
 
 Implemented Fashion DNA with explainable points, selected colors, source controls, separate wardrobe composition, manual snapshots and actual PNG-card export. Added a real configurable streaming AI Stylist boundary with explicit consent, optional server-owned wardrobe context, explicit user memory, tones/languages, conversation history, stop/partial-response handling and Studio handoff. Guest mode does not invent AI replies. Migration 006 and typed cloud documents extend private export; live RLS/auth/provider behavior requires separate verification.

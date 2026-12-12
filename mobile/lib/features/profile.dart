@@ -1,3 +1,5 @@
+import 'create_hub.dart';
+import 'everyday.dart';
 import 'fashion_dna.dart';
 import 'planner.dart';
 import 'dart:convert';
@@ -336,6 +338,21 @@ class ProfilePage extends StatelessWidget {
           trailing: const Icon(Icons.north_east),
           onTap: () => openPlanner(context, app),
         ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.draw_outlined),
+          title: const Text('Create hub & design collections'),
+          onTap: () => openCreateHub(context, app, openStudio),
+        ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.inventory_2_outlined),
+          title: const Text('Everyday wardrobe'),
+          subtitle: const Text(
+            'Capsules, laundry, wishlist, journal and recaps',
+          ),
+          onTap: () => openEveryday(context, app, openStudio),
+        ),
         const SectionTitle('Saved for another day'),
         if (app.saved.isEmpty)
           EmptyState(
@@ -533,6 +550,7 @@ class ProfilePage extends StatelessWidget {
                           'creative': app.creative.toJson(),
                           'lifestyle': app.lifestyle.toJson(),
                           'intelligence': app.intelligence.toJson(),
+                          'atelier': app.atelier.toJson(),
                         }
                       : await app.api.get('/privacy/export');
                   await SharePlus.instance.share(
