@@ -207,7 +207,7 @@ class _DiscoveryPageState extends State<DiscoveryPage> {
                             child: AspectRatio(
                               aspectRatio: 1.15,
                               child: Image.asset(
-                                'assets/living/${FashionCatalog.looks[i]['image']}',
+                                'assets/runtime/${(FashionCatalog.looks[i]['image'] as String).replaceAll('.png', '.webp')}',
                                 fit: BoxFit.cover,
                               ),
                             ),

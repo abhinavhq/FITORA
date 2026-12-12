@@ -74,7 +74,7 @@ Future<void> editMoodboard(
                             AspectRatio(
                               aspectRatio: 1,
                               child: Image.asset(
-                                'assets/living/${look['image']}',
+                                'assets/runtime/${(look['image'] as String).replaceAll('.png', '.webp')}',
                                 fit: BoxFit.cover,
                                 cacheWidth: 300,
                               ),
@@ -296,7 +296,7 @@ class MoodboardTile extends StatelessWidget {
                   width: 150,
                   height: 190,
                   child: Image.asset(
-                    'assets/living/${look['image']}',
+                    'assets/runtime/${(look['image'] as String).replaceAll('.png', '.webp')}',
                     fit: BoxFit.cover,
                     cacheWidth: 400,
                     semanticLabel:

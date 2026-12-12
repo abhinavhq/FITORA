@@ -1,3 +1,4 @@
+import 'paper_shader.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'motion.dart';
@@ -10,15 +11,18 @@ class CozyGrainOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final color = (isDark ? Colors.white : const Color(0xFF4B382C)).withValues(
+      alpha: opacity,
+    );
+    final fallback = CustomPaint(
+      painter: _GrainPainter(color: color),
+      child: const SizedBox.expand(),
+    );
     return IgnorePointer(
       child: RepaintBoundary(
-        child: CustomPaint(
-          painter: _GrainPainter(
-            color: (isDark ? Colors.white : const Color(0xFF4B382C))
-                .withValues(alpha: opacity),
-          ),
-          child: const SizedBox.expand(),
-        ),
+        child: ShaderPreferences.of(context)
+            ? PaperShader(color: color, fallback: fallback)
+            : fallback,
       ),
     );
   }
@@ -170,7 +174,13 @@ class _CozyMeshPainter extends CustomPainter {
     final px = (pointer.dx - 0.5) * 28;
     final py = (pointer.dy - 0.5) * 22;
 
-    void drawBlob(Offset center, double rx, double ry, Color color, double rot) {
+    void drawBlob(
+      Offset center,
+      double rx,
+      double ry,
+      Color color,
+      double rot,
+    ) {
       final path = Path();
       const steps = 28;
       for (var i = 0; i <= steps; i++) {

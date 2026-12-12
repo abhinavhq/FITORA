@@ -37,6 +37,7 @@ class _StudioPageState extends State<StudioPage> {
           throw StateError('Could not export this canvas. Please retry.');
         await SharePlus.instance.share(
           ShareParams(
+            sharePositionOrigin: const Rect.fromLTWH(1, 1, 1, 1),
             files: [
               XFile.fromData(bytes.buffer.asUint8List(), mimeType: 'image/png'),
             ],
@@ -485,9 +486,7 @@ class _StudioPageState extends State<StudioPage> {
             child: Transform.rotate(
               angle: piece.angle,
               child: AnimatedContainer(
-                duration: app.motionReduced
-                    ? Duration.zero
-                    : MotionTokens.fast,
+                duration: app.motionReduced ? Duration.zero : MotionTokens.fast,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(14),
                   boxShadow: selected == i && !exporting

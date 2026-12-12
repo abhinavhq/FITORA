@@ -1,7 +1,7 @@
 name: fitora
 description: Fashion Without Limits.
 publish_to: none
-version: 0.3.0+3
+version: 0.4.0+4
 environment:
   sdk: '>=3.8.0 <4.0.0'
 dependencies:
@@ -21,8 +21,10 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 flutter:
   uses-material-design: true
+  shaders:
+    - shaders/paper_grain.frag
   assets:
-    - assets/living/
+    - assets/runtime/
     - assets/fonts/Playfair-OFL.txt
     - assets/fonts/Manrope-OFL.txt
   fonts:

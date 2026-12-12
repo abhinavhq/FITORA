@@ -555,6 +555,7 @@ class ProfilePage extends StatelessWidget {
                       : await app.api.get('/privacy/export');
                   await SharePlus.instance.share(
                     ShareParams(
+                      sharePositionOrigin: const Rect.fromLTWH(1, 1, 1, 1),
                       files: [
                         XFile.fromData(
                           utf8.encode(

@@ -148,7 +148,7 @@ flutter build apk --release --dart-define-from-file=config.public.json
 flutter build appbundle --release --dart-define-from-file=config.public.json
 ```
 
-The current [Gradle configuration](mobile/android/app/build.gradle.kts) uses the **debug signing key even for release builds**. Replace that configuration with your private release keystore before distribution. Signing files and keystores must remain outside Git. Store submission, billing and legal requirements are not completed.
+The [Gradle configuration](mobile/android/app/build.gradle.kts) refuses release tasks until private upload signing is configured in `mobile/android/key.properties`. Copy the blank `key.properties.example` and configure your own keystore locally. Debug signing is never used for release. Run `python tools/release_preflight.py --target android` from the repository root before building. Signing files and keystores stay outside Git. Store submission, billing and legal requirements remain open.
 
 ## Verification
 
@@ -193,7 +193,7 @@ FITORA uses a warm, golden-hour design language (`Golden Hour` warm cream/terrac
 
 | Location | Purpose |
 |---|---|
-| `mobile/` | Flutter client, native Android runner, web runner and tests |
+| `mobile/` | Flutter client, Android and iOS runners, web runner, custom shader and tests |
 | `backend/app/` | FastAPI endpoints, validation, inventory ranking and AI adapter |
 | `backend/app/data/fashion_catalog.json` | Canonical clothing and style catalog |
 | `supabase/migrations/` | Private data schema, ownership policies and document functions |
@@ -209,9 +209,9 @@ Read [architecture](ARCHITECTURE.md), [design system](DESIGN_SYSTEM.md), [implem
 
 - Genuine avatar customization/dressing, real-time 3D boutiques/worlds/runways, specialized virtual try-on, camera AR and headset VR. No compatible licensed 3D assets or renderer are bundled; asset intake validation is not a working 3D experience.
 - Voice/multimodal Stylist, richer personalization, Style Battle, expanded garment variants, automated usage inference and other advanced creative workflows. Explicit planning and wear analytics are available now.
-- Background/texture/typography/navigation/lighting/environment customization beyond the current themes and personal accent.
+- Full icon packs, environment audio, scheduled themes, and 3D environments. Atmosphere Studio already supports typography, scenes, low power, shortcuts and local presets.
 - Live Supabase/RLS/export/deletion verification, real AI quality evaluation, physical Android profiling and broader accessibility/end-to-end/golden testing.
-- Optimized delivery versions of the original PNG imagery, production signing, subscriptions, store readiness and commercial validation.
+- Owner-managed release signing, subscriptions, store readiness and commercial validation. Optimized WebP delivery images are now bundled; original PNGs remain as sources.
 
 No feature is assigned an unsupported “100/100” score. External services, assets and hardware are documented dependencies, not simulated successful integrations.
 
@@ -256,3 +256,7 @@ Open **Profile → Atmosphere & Settings → Personalize Atmosphere Studio** for
 Apply migration 007 for connected creative/everyday documents. [Setup and limits](docs/CREATIVE_EVERYDAY.md) describe cloud validation, deletion pruning, exports and remaining dependencies. Live credentials are not present in this checkout; configured service locations are still required for live integration tests.
 
 Creative/everyday verification: **44 backend tests and 95 Flutter tests passed**; final analyzer has no errors/warnings, and the final release web build passed. Browser inspection confirmed actual shape/print/color changes and saved design versions. See the [test report](docs/TEST_REPORT.md) for verification limits.
+
+## Production foundation (0.4.0)
+
+The incremental [production audit and release guide](docs/PRODUCTION_FOUNDATION.md) covers the custom paper shader with canvas fallback, optimized images, configuration guards, pooled backend connections, iOS runner and release requirements. Local verification: **52 backend tests, 97 Flutter tests, analyzer with no errors/warnings, and release web build**. Native CI results are recorded separately; these checks do not establish store readiness.

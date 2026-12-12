@@ -1,10 +1,13 @@
 import base64
 import io
 import os
+import time
 from uuid import uuid4
 from typing import Annotated
 import httpx
 from fastapi import FastAPI, Depends, HTTPException, UploadFile
+from .runtime import lifespan, service_client, log_request, public_key, https_endpoint
+from fastapi.responses import JSONResponse
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pydantic import BaseModel, Field
 from PIL import Image, UnidentifiedImageError
@@ -16,17 +19,41 @@ from .creative import creative_router
 from .lifestyle import lifestyle_router
 from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(title='FITORA', version='0.1.0')
+production = os.getenv('FITORA_ENV', 'development') == 'production'
+app = FastAPI(title='FITORA', version='0.4.0', lifespan=lifespan,
+              docs_url=None if production else '/docs', redoc_url=None if production else '/redoc',
+              openapi_url=None if production else '/openapi.json')
 app.add_middleware(CORSMiddleware, allow_origins=os.getenv('CORS_ORIGINS', 'http://127.0.0.1:5173,http://localhost:5173').split(','),
                    allow_methods=['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], allow_headers=['Authorization', 'Content-Type'])
 bearer = HTTPBearer(auto_error=False)
 
 @app.middleware('http')
 async def request_id(request, call_next):
-    response = await call_next(request)
-    response.headers['X-Request-ID'] = str(uuid4())
+    request.state.request_id = str(uuid4())
+    started = time.perf_counter()
+    try:
+        response = await call_next(request)
+    except Exception:
+        log_request(request, 500, started)
+        return JSONResponse(status_code=500, content={'detail': 'Unexpected server error. Please retry.', 'request_id': request.state.request_id}, headers={'X-Request-ID':request.state.request_id,'X-Content-Type-Options':'nosniff','Cache-Control':'no-store'})
+    response.headers['X-Request-ID'] = request.state.request_id
     response.headers['X-Content-Type-Options'] = 'nosniff'
+    if request.url.path.startswith('/api/'):
+        response.headers['Cache-Control'] = 'no-store'
+    log_request(request, response.status_code, started)
     return response
+
+@app.get('/ready')
+async def ready():
+    supabase = https_endpoint(os.getenv('SUPABASE_URL', '')) and public_key(os.getenv('SUPABASE_ANON_KEY', ''))
+    ai_enabled = os.getenv('AI_ENABLED', 'false').lower() == 'true'
+    ai = not ai_enabled or bool(os.getenv('AI_API_KEY') and os.getenv('AI_MODEL'))
+    return JSONResponse(status_code=200 if supabase and ai else 503, content={
+        'status': 'ready' if supabase and ai else 'degraded',
+        'checks': {'supabase_configuration': supabase, 'enabled_ai_configuration': ai},
+        'verification': 'configuration_only',
+    })
+
 
 def config():
     url, key = os.getenv('SUPABASE_URL'), os.getenv('SUPABASE_ANON_KEY')
@@ -38,7 +65,7 @@ async def identity(credentials: Annotated[HTTPAuthorizationCredentials | None, D
     if credentials is None:
         raise HTTPException(401, 'Sign in to continue')
     url, key = config()
-    async with httpx.AsyncClient(timeout=10) as client:
+    async with service_client(app, timeout=10) as client:
         try:
             response = await client.get(url + '/auth/v1/user', headers={'apikey': key, 'Authorization': 'Bearer ' + credentials.credentials})
             if response.status_code != 200:
@@ -51,7 +78,7 @@ User = Annotated[dict, Depends(identity)]
 
 async def db(user, table, method='GET', data=None, query=None):
     url, key = config()
-    async with httpx.AsyncClient(timeout=15) as client:
+    async with service_client(app, timeout=15) as client:
         try:
             response = await client.request(method, url + '/rest/v1/' + table, params=query,
                 headers={'apikey': key, 'Authorization': 'Bearer ' + user['token'], 'Prefer': 'return=representation'}, json=data)
@@ -93,7 +120,7 @@ class AnalyzeRequest(BaseModel):
 
 @app.get('/health')
 async def health():
-    return {'status': 'ok', 'version': '0.1.0'}
+    return {'status': 'ok', 'version': '0.4.0'}
 
 @app.get('/api/v1/profile')
 async def profile(user: User):
@@ -158,7 +185,7 @@ async def upload_image(file: UploadFile, user: User):
     path = user['id'] + '/' + str(uuid4()) + '.jpg'
     url, key = config()
     try:
-        async with httpx.AsyncClient(timeout=30) as client:
+        async with service_client(app, timeout=30) as client:
             response = await client.post(url + '/storage/v1/object/wardrobe/' + path,
                 headers={'apikey': key, 'Authorization': 'Bearer ' + user['token'], 'Content-Type': 'image/jpeg'}, content=output.getvalue())
             if response.status_code >= 400:
@@ -178,7 +205,7 @@ async def analyze(body, user, fit=False):
     await db(user, 'rpc/reserve_ai_usage', 'POST', {'daily_limit': int(os.getenv('AI_DAILY_LIMIT', '5'))})
     url, key = config()
     try:
-        async with httpx.AsyncClient(timeout=15) as client:
+        async with service_client(app, timeout=15) as client:
             response = await client.get(url + '/storage/v1/object/authenticated/wardrobe/' + body.image_path,
                 headers={'apikey': key, 'Authorization': 'Bearer ' + user['token']})
             response.raise_for_status()
@@ -203,7 +230,7 @@ async def remove_images(user, paths):
         raise HTTPException(403, 'Image does not belong to this account')
     url, key = config()
     try:
-        async with httpx.AsyncClient(timeout=20) as client:
+        async with service_client(app, timeout=20) as client:
             response = await client.request('DELETE', url + '/storage/v1/object/wardrobe',
                 headers={'apikey': key, 'Authorization': 'Bearer ' + user['token']}, json={'prefixes': paths})
             response.raise_for_status()
@@ -238,7 +265,7 @@ async def signed_image(body: AnalyzeRequest, user: User):
         raise HTTPException(403, 'Image does not belong to this account')
     url, key = config()
     try:
-        async with httpx.AsyncClient(timeout=15) as client:
+        async with service_client(app, timeout=15) as client:
             response = await client.post(url + '/storage/v1/object/sign/wardrobe/' + body.image_path,
                 headers={'apikey': key, 'Authorization': 'Bearer ' + user['token']}, json={'expiresIn': 300})
             response.raise_for_status()

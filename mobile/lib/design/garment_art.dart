@@ -10,7 +10,7 @@ String? samplePhoto(Garment garment) {
         sample.color == garment.color) {
       final name = garment.id.replaceFirst('sample-', '');
       final file = {'shirt': 'oxford', 'shoes': 'sneakers'}[name] ?? name;
-      return 'assets/living/garment-$file.png';
+      return 'assets/runtime/garment-$file.webp';
     }
   }
   return null;

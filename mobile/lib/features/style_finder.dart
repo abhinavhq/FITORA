@@ -160,7 +160,7 @@ class _StyleFinderPageState extends State<StyleFinderPage> {
                           ? Duration.zero
                           : MotionTokens.medium,
                       child: Image.asset(
-                        'assets/living/${look['image']}',
+                        'assets/runtime/${(look['image'] as String).replaceAll('.png', '.webp')}',
                         key: ValueKey(look['id']),
                         semanticLabel:
                             'AI-generated ${look['aesthetic']} styling editorial',

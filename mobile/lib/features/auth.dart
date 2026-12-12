@@ -40,8 +40,9 @@ class SupabaseAccountGateway implements AccountGateway {
       Supabase.instance.client.auth.resetPasswordForEmail(email);
 }
 
-Future<void> showAuth(BuildContext context, AppController app) =>
-    Navigator.of(context).push(CozyPageRoute<void>(builder: (_) => LoginPage(app: app)));
+Future<void> showAuth(BuildContext context, AppController app) => Navigator.of(
+  context,
+).push(CozyPageRoute<void>(builder: (_) => LoginPage(app: app)));
 
 enum AccountMode { signIn, register, recovery }
 
@@ -214,10 +215,7 @@ class _LoginPageState extends State<LoginPage> {
     });
   }
 
-  Widget _glowField({
-    required bool focused,
-    required Widget child,
-  }) {
+  Widget _glowField({required bool focused, required Widget child}) {
     final scheme = Theme.of(context).colorScheme;
     final reduced = widget.app.motionReduced;
     return AnimatedContainer(
@@ -426,7 +424,9 @@ class _LoginPageState extends State<LoginPage> {
                                   children: [
                                     if (passwordValid)
                                       Padding(
-                                        padding: const EdgeInsets.only(right: 2),
+                                        padding: const EdgeInsets.only(
+                                          right: 2,
+                                        ),
                                         child: CozyCheckmark(
                                           color: scheme.primary,
                                           size: 16,
@@ -516,10 +516,7 @@ class _LoginPageState extends State<LoginPage> {
                       color: scheme.errorContainer.withValues(alpha: .45),
                       borderRadius: BorderRadius.circular(14),
                     ),
-                    child: Text(
-                      error!,
-                      style: TextStyle(color: scheme.error),
-                    ),
+                    child: Text(error!, style: TextStyle(color: scheme.error)),
                   ),
                 ),
               ),
@@ -673,7 +670,7 @@ class _LoginPageState extends State<LoginPage> {
                                                 height: 690,
                                                 width: double.infinity,
                                                 child: Image.asset(
-                                                  'assets/living/editorial-vintage.png',
+                                                  'assets/runtime/editorial-vintage.webp',
                                                   fit: BoxFit.cover,
                                                   cacheWidth: 900,
                                                   semanticLabel:

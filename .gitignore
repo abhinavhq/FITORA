@@ -13,3 +13,10 @@ mobile/config.public.json
 mobile/.flutter-plugins-dependencies
 mobile/.idea/
 mobile/*.iml
+
+mobile/ios/Flutter/Generated.xcconfig
+mobile/ios/Flutter/flutter_export_environment.sh
+mobile/ios/Flutter/ephemeral/
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/ios/**/xcuserdata/

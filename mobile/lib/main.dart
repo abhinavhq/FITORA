@@ -1,3 +1,4 @@
+import 'design/paper_shader.dart';
 import 'core/atmosphere.dart';
 import 'design/atmosphere_layer.dart';
 import 'package:flutter/material.dart';
@@ -77,13 +78,16 @@ class _FitoraAppState extends ConsumerState<FitoraApp> {
               app.effectiveAtmosphere.textScale,
             ),
           ),
-          child: MotionPreferences(
-            reduced: app.motionReduced,
-            ambient: app.ambientEnabled,
-            child: AtmosphereLayer(
-              scene: app.effectiveAtmosphere.scene,
-              animate: app.ambientEnabled,
-              child: child ?? const SizedBox.shrink(),
+          child: ShaderPreferences(
+            enabled: !app.effectiveAtmosphere.lowPower,
+            child: MotionPreferences(
+              reduced: app.motionReduced,
+              ambient: app.ambientEnabled,
+              child: AtmosphereLayer(
+                scene: app.effectiveAtmosphere.scene,
+                animate: app.ambientEnabled,
+                child: child ?? const SizedBox.shrink(),
+              ),
             ),
           ),
         ),

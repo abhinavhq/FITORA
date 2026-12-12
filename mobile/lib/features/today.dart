@@ -329,7 +329,7 @@ class _TodayPageState extends State<TodayPage> {
                         color: const Color(0xFF191311),
                         alignment: Alignment.centerRight,
                         child: Image.asset(
-                          'assets/living/editorial-quiet.png',
+                          'assets/runtime/editorial-quiet.webp',
                           fit: BoxFit.contain,
                           width: box.maxWidth > 800
                               ? box.maxWidth * .6
