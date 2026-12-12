@@ -318,12 +318,8 @@ class _CreativeLabState extends State<CreativeLab> {
                                     (g) => ids.contains(g.id) && !g.archived,
                                   )
                                   .toList(),
-                              'Ready-to-wear pieces from your Studio. Unavailable pieces are excluded. Choose a direction and remix.',
+                              'Your current Studio pieces. Choose a direction and remix.',
                             );
-                            error = result!.garments.isEmpty
-                                ? 'No current Studio pieces are ready to wear. Update care status or generate another combination.'
-                                : null;
-                            if (error != null) result = null;
                           }),
                     icon: const Icon(Icons.layers_outlined),
                     label: const Text('Use current Studio look'),
