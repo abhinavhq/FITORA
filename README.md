@@ -2,7 +2,7 @@
 
 **Fashion Without Limits.**
 
-Discover. Create. Connect. Express. Evolve.
+Discover. Create. Connect. Play. Express. Evolve.
 
 A fashion and lifestyle application built with Flutter, FastAPI and Supabase, with Android, iOS and web runners. Explore your style, organize a wardrobe and create outfits in an interactive 2D Studio. A clearly labeled guest workspace works without service credentials.
 
@@ -25,6 +25,7 @@ A fashion and lifestyle application built with Flutter, FastAPI and Supabase, wi
 | Create hub and Garment Creator | Four original 2D templates, shape/color/print/lettering controls, undo/redo, local draft cache, saved versions, duplication and PNG export |
 | Everyday wardrobe | Capsules from owned garments, recorded laundry/care status, entered-price wishlist, style journal and recorded-data monthly/yearly recaps |
 | Atmosphere Studio | Reversible typography/text-size/ambient-scene preview, low-power mode, navigation haptics, ordered Today shortcuts and validated JSON presets |
+| FITORA Magazine | Local editorial editions, three page compositions/palettes, wardrobe references, journal notes, autosave, undo/redo, six saved revisions, PNG/PDF export and editable JSON backup/import |
 | Fashion DNA | Explainable style points, selected palette, wardrobe composition, source controls, manual style moments and PNG card export |
 | AI Stylist | Real provider streaming, explicit consent/memory, bounded history, tones/languages and inventory-to-Studio cards; live service verification pending |
 | Planner and packing | Outfit dates, weekly/day filters, saved-look selection and combined packing lists |
@@ -296,3 +297,17 @@ Live Supabase checks are **blocked** until an ignored `integration.local.json` s
 The first Social Universe foundation slice is implemented and verified; the complete Social Universe is **not finished**. Public feeds/posts, following, comments, messaging, communities, moderation operations, specialized try-on and 3D/AR/VR are not shipped. The app currently provides a private fashion workspace and real local creative tools, with connected service adapters awaiting live verification. Store signing, physical-device profiling and store compliance remain open.
 
 For current acceptance gates use the [Social Universe tracker](docs/SOCIAL_UNIVERSE_TRACKER.md); earlier milestone sections above retain their original test counts as history. For local integration testing use the [private-service verification guide](docs/PRIVATE_SERVICE_VERIFICATION.md). Keep credentials in ignored local files; never commit the actual configuration or personal exports.
+
+## NEXT GEN — FITORA Magazine (13 December 2026)
+
+Open **Profile → Create hub & design collections → FITORA Magazine**, or find Magazine through universal search. Create up to **10 local editions**, with **1–6 pages** each. Choose Cover, Editorial or Contact sheet composition and Terra, Ink or Sage paper palettes; edit headlines and notes, select up to four wardrobe pieces per page, reuse a real journal entry, reorder pages, undo/redo changes and save/restore up to six revisions.
+
+Drafts autosave on this device under the active guest/account workspace. **They do not sync to Supabase and are not included in server-side privacy exports.** Clearing app/site storage removes them. Use **Export editable JSON** to back up a draft and **Import editable JSON** to restore a new copy. Import does not create owned garments; references from a different workspace may be unavailable. Draft JSON contains your written content and garment identifiers, so share it intentionally.
+
+**Export page PNG** captures the selected rendered page; **Export edition PDF** creates a real multi-page PDF. Web uses downloads and Android/iOS use the platform share action. PDF pages are raster images, so text is not selectable or tagged for accessibility. Long text can be truncated to fit the printed composition: check the preview. Guest sample photographs stay labeled as AI-generated. Exports fail visibly when a referenced garment was removed or a required photograph cannot load.
+
+The PDF engine uses the pure-Dart [pdf package](https://pub.dev/packages/pdf), version 3.13.1 under Apache-2.0, with the resolved dependency lock committed. No new native plugin or online PDF service is required. Native PDF encoding uses Flutter's compute boundary; web processing remains bounded to six pages and runs on the web UI thread.
+
+See the [full NEXT GEN brief](docs/NEXT_GEN_BRIEF.md) and [implementation tracker](docs/NEXT_GEN_TRACKER.md). Magazine cloud collaboration, public publishing, arbitrary image import/cropping, freeform drag editing, cinema/video rendering, Fabric Lab and the rest of the NEXT GEN roadmap are not completed by this slice. Existing social/AI/immersive release gates remain open.
+
+Magazine verification on 13 December 2026: **107 Flutter tests and 63 backend tests passed**. Seven Magazine regressions cover persistence/isolation, bounds and corrupt data, capacity recovery, layouts, editing/revisions, editable JSON import, and actual PNG/PDF generation. Current native build verification is recorded in GitHub Actions; earlier build links above refer to their named commits.

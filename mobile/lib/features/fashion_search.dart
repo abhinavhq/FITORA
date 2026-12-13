@@ -9,6 +9,7 @@ import '../design/motion.dart';
 import '../design/tokens.dart';
 import 'creative_lab.dart';
 import 'moodboards.dart';
+import 'magazine.dart';
 import 'workflows.dart';
 
 Future<void> openFashionSearch(
@@ -279,6 +280,13 @@ class _FashionSearchPageState extends State<FashionSearchPage> {
                 onChanged: (_) => setState(() => error = null),
                 onSubmitted: remember,
               ),
+              if (query.text.isEmpty || 'magazine editorial edition'.contains(query.text.toLowerCase()))
+                ListTile(
+                  leading: const Icon(Icons.auto_stories_outlined),
+                  title: const Text('FITORA Magazine'),
+                  subtitle: const Text('Create private editorial editions and export PNG/PDF'),
+                  onTap: () => openMagazine(context, app),
+                ),
               Wrap(
                 spacing: 6,
                 children: [

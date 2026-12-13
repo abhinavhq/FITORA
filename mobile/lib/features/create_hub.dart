@@ -6,6 +6,7 @@ import '../design/components.dart';
 import 'garment_creator.dart';
 import 'creative_lab.dart';
 import 'everyday.dart';
+import 'magazine.dart';
 
 Future<void> openCreateHub(
   BuildContext context,
@@ -71,6 +72,16 @@ class _CreateHubPageState extends State<CreateHubPage> {
                       style: Theme.of(context).textTheme.headlineLarge,
                     ),
                     const SizedBox(height: 16),
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.auto_stories_outlined),
+                      title: const Text('FITORA Magazine'),
+                      subtitle: const Text(
+                        'Private editorial editions · page layouts, revisions, PNG and PDF',
+                      ),
+                      trailing: const Icon(Icons.north_east),
+                      onTap: () => openMagazine(context, app),
+                    ),
                     ListTile(
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.checkroom),

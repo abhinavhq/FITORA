@@ -19,9 +19,18 @@ extension type _Anchor(JSObject _) implements JSObject {
 }
 
 Future<void> exportPng(Uint8List bytes, String filename) async {
+  await exportBytes(bytes, filename, 'image/png');
+}
+
+Future<void> exportBytes(
+  Uint8List bytes,
+  String filename,
+  String mime, {
+  String title = 'FITORA Magazine',
+}) async {
   final blob = _Blob(
     <JSAny>[bytes.toJS].toJS,
-    {'type': 'image/png'}.jsify() as JSObject,
+    {'type': mime}.jsify() as JSObject,
   );
   final url = _createUrl(blob);
   final anchor = _createElement('a'.toJS)
