@@ -18,7 +18,7 @@ Style Signature is the next independent Identity slice: editable monogram, four 
 
 ## Verification
 
-Five dedicated tests cover invalid data, SVG escaping/geometry, workspace-prefixed persistence and legacy emblem fallback, real rendered pixel changes/transparency, and a 390px editor exporting draft SVG without implicitly saving it. Full regression: 121 Flutter tests passed; 63 existing backend tests and one new registry test passed (64 total). Analyzer passed without errors/warnings; informational notices remain. Release web compilation and Wasm dry run succeeded. Registry drift check and Git whitespace check passed. No physical-device, live-service or store readiness is inferred from compilation.
+Five dedicated tests cover invalid data, SVG escaping/geometry, workspace-prefixed persistence and legacy emblem fallback, real rendered pixel changes/transparency, and a 390px editor exporting draft SVG without implicitly saving it. Full regression: 121 Flutter tests passed; 63 existing backend tests and one new registry test passed (64 total). Analyzer passed without errors/warnings; informational notices remain. Release web compilation and Wasm dry run succeeded. Registry drift check and Git whitespace check passed. All three [GitHub Actions jobs](https://github.com/abhinavhq/FITORA/actions/runs/49136209926) passed for feature commit `d6189d7`: 121 Flutter tests, 64 backend tests, Android debug APK, unsigned iOS release, release web and rejection of unsigned Android release. No physical-device, live-service or store readiness is inferred from compilation.
 
 ## Next acceptance gates
 

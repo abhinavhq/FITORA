@@ -4,7 +4,7 @@
 
 Profile now includes **Style Signature**: an original 2D monogram editor with frame/motif, font, ink/accent, rotation, transparency, explicit Apply, optional profile emblem, and real PNG/SVG export. Existing emblems and features remain available. Settings stay local to the active workspace; no public identity or cloud sync is implied. SVG fonts may fall back outside FITORA.
 
-Validation: **121 Flutter tests and 64 backend tests passed**; analyzer passed with informational notices, and release web compiled successfully. Detailed verification is recorded in the [Ascension tracker](docs/ASCENSION_TRACKER.md). Android and unsigned iOS builds run in GitHub Actions after push; physical-device, signing and live-service gates remain open.
+Validation: **121 Flutter tests and 64 backend tests passed**; analyzer passed with informational notices, and release web compiled successfully. Detailed verification is recorded in the [Ascension tracker](docs/ASCENSION_TRACKER.md). Android debug, unsigned iOS release and release web builds passed in [GitHub Actions](https://github.com/abhinavhq/FITORA/actions/runs/49136209926) for feature commit `d6189d7`; physical-device, signing and live-service gates remain open.
 
 Read the [Ascension brief](docs/ASCENSION_BRIEF.md), [tracker](docs/ASCENSION_TRACKER.md), [acceptance criteria](docs/ASCENSION_ACCEPTANCE_CRITERIA.md) and [master feature registry](docs/MASTER_FEATURE_REGISTRY.md). The registry preserves headings/bullets across five briefs with source provenance; individual status reconciliation and semantic overlap review remain unfinished. This update is one verified local slice of the wider roadmap.
 
