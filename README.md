@@ -173,16 +173,16 @@ Camera/photo purpose descriptions, original branded icons and an iPad share anch
 
 ## Verification
 
-The latest application commit, [`357a906`](https://github.com/abhinavhq/FITORA/commit/357a906ff8bab7cb8668e1cf938f90d2423f585d), passed [all GitHub Actions jobs](https://github.com/abhinavhq/FITORA/actions/runs/48991736661) on **12 December 2026**.
+The latest application commit, [`b40b324`](https://github.com/abhinavhq/FITORA/commit/b40b324302f2d75226888920d5507a84b1c68d63), passed [all GitHub Actions jobs](https://github.com/abhinavhq/FITORA/actions/runs/49132625429) on **13 December 2026**.
 
-- **63 backend tests** and **100 Flutter tests** passed. The latest Studio preview change also passed **10 focused availability/creative tests** locally.
+- **63 backend tests** and **116 Flutter tests** passed, including nine closet and seven Magazine regressions.
 - Flutter analysis completed with no errors or warnings; informational SDK/style notices remain.
 - **Android debug APK**, **unsigned iOS release** on macOS, and **release web** builds passed.
 - CI verified that Android release tasks fail without private signing configuration.
 - Browser checks covered login-first entry, guest access, dashboard and optimized wardrobe imagery, including a 390px phone layout. No warning/error console entries were captured in that flow.
 - Asset delivery dropped from **27,979,732 bytes** of source PNGs to **1,081,922 bytes** of runtime WebP images (**96.13% smaller**). Originals remain in the repository. This is not a measured FPS, battery or startup-speed claim.
 
-Download available debug APK and web-preview artifacts from the [verified workflow run](https://github.com/abhinavhq/FITORA/actions/runs/48991736661). GitHub artifacts require appropriate access and expire. The iOS build is unsigned and is not an installable IPA. Successful builds do not establish physical-device performance, live integration correctness or store readiness. Earlier milestone counts below are historical snapshots; the current totals are 63 backend and 100 Flutter tests.
+Download available debug APK and web-preview artifacts from the [verified workflow run](https://github.com/abhinavhq/FITORA/actions/runs/49132625429). GitHub artifacts require appropriate access and expire. The iOS build is unsigned and is not an installable IPA. Successful builds do not establish physical-device performance, live integration correctness or store readiness. Earlier milestone counts below are historical snapshots; the current totals are 63 backend and 116 Flutter tests.
 
 Reproduce checks from the repository root:
 
@@ -287,7 +287,7 @@ The incremental [production audit and release guide](docs/PRODUCTION_FOUNDATION.
 
 ## Social Universe directive — first foundation slice
 
-The [new master brief](docs/SOCIAL_UNIVERSE_BRIEF.md) and [phased acceptance tracker](docs/SOCIAL_UNIVERSE_TRACKER.md) preserve the full social/AI/immersive scope. The first implementation adds bounded API request admission and transport sizes, ready-to-wear filtering across generators and AI inventory context, and an opt-in [two-account private-service verification tool](docs/PRIVATE_SERVICE_VERIFICATION.md). Local checks: **63 backend and 100 Flutter tests passed**, analyzer has no errors/warnings, release web build passed, and browser inspection verified Experiment Lab navigation and availability text with no captured console warnings/errors. Android debug, unsigned iOS release, web release and the signing guard passed the [latest application CI run](https://github.com/abhinavhq/FITORA/actions/runs/48991736661).
+The [new master brief](docs/SOCIAL_UNIVERSE_BRIEF.md) and [phased acceptance tracker](docs/SOCIAL_UNIVERSE_TRACKER.md) preserve the full social/AI/immersive scope. The first implementation adds bounded API request admission and transport sizes, ready-to-wear filtering across generators and AI inventory context, and an opt-in [two-account private-service verification tool](docs/PRIVATE_SERVICE_VERIFICATION.md). Local checks: **63 backend and 100 Flutter tests passed**, analyzer has no errors/warnings, release web build passed, and browser inspection verified Experiment Lab navigation and availability text with no captured console warnings/errors. Android debug, unsigned iOS release, web release and the signing guard passed the [CI run for that milestone](https://github.com/abhinavhq/FITORA/actions/runs/48991736661).
 
 Configure `FITORA_RATE_LIMIT` (default 120 requests per peer per 60 seconds). This is a bounded per-process guard, not a shared multi-worker quota; production still needs edge/shared enforcement and constrained proxy trust. The 9 MiB transport cap supplements the 8 MiB photo cap. Laundry/drying/repair/archived pieces are excluded from ordinary generation, Roulette/Remix and shared Stylist inventory; manual Studio compositions remain editable.
 
@@ -297,7 +297,7 @@ Live Supabase checks are **blocked** until an ignored `integration.local.json` s
 
 The first Social Universe foundation slice is implemented and verified; the complete Social Universe is **not finished**. Public feeds/posts, following, comments, messaging, communities, moderation operations, specialized try-on and 3D/AR/VR are not shipped. The app currently provides a private fashion workspace and real local creative tools, with connected service adapters awaiting live verification. Store signing, physical-device profiling and store compliance remain open.
 
-For current acceptance gates use the [Social Universe tracker](docs/SOCIAL_UNIVERSE_TRACKER.md); earlier milestone sections above retain their original test counts as history. For local integration testing use the [private-service verification guide](docs/PRIVATE_SERVICE_VERIFICATION.md). Keep credentials in ignored local files; never commit the actual configuration or personal exports.
+For current acceptance gates use the [Evolution tracker](docs/EVOLUTION_TRACKER.md) and [acceptance criteria](docs/EVOLUTION_ACCEPTANCE_CRITERIA.md), alongside the earlier [Social Universe tracker](docs/SOCIAL_UNIVERSE_TRACKER.md); earlier milestone sections above retain their original test counts as history. For local integration testing use the [private-service verification guide](docs/PRIVATE_SERVICE_VERIFICATION.md). Keep credentials in ignored local files; never commit the actual configuration or personal exports.
 
 ## NEXT GEN — FITORA Magazine (13 December 2026)
 
@@ -319,10 +319,10 @@ Open **Wardrobe → Open Digital Closet Twin**, or use the **Digital Closet Twin
 
 Search by name/color/category and filter favorites, ready-to-wear, care/repair or recorded wear history. Counts come from recorded data: “Unworn in records” does not mean a garment has never been worn. Archived, removed and unloaded records are hidden; placements are retained so partial loads or later unarchiving do not silently erase organization. Concepts are not displayed as owned clothing.
 
-Linen, Sage and Midnight palettes and the visual-lighting slider change the illustrated room. This is **2D organization**, not 3D rendering, accurate lighting, fabric simulation or virtual try-on. Layouts save under the active local guest/account workspace and are **not synced to Supabase or included in server exports**. Clearing device/site data removes them. Conflicting editors must reload instead of silently overwriting a newer arrangement. Corrupt stored layouts are preserved for recovery rather than replaced.
+Linen, Sage and Midnight palettes and the visual-lighting slider change the illustrated room. This is **2D organization**, not 3D rendering, accurate lighting, fabric simulation or virtual try-on. Layouts save under the active local guest/account workspace and are **not synced to Supabase or included in server exports**. Clearing device/site data removes them. Conflicting editors within the same running app must reload instead of silently overwriting a newer arrangement. Cross-tab/process transactional synchronization is not implemented; avoid simultaneous layout editing in multiple tabs. Corrupt stored layouts are preserved for recovery rather than replaced.
 
 See the [Evolution brief](docs/EVOLUTION_BRIEF.md), [implementation tracker](docs/EVOLUTION_TRACKER.md) and [acceptance criteria](docs/EVOLUTION_ACCEPTANCE_CRITERIA.md). All previous Social Universe/NEXT GEN roadmaps remain open. Lens, advanced Camera, AI companions/voices, Blueprint, Time Capsule, genuine social/try-on/3D/AR/VR and production/device gates are not completed by this slice.
 
-Evolution local regression: **116 Flutter tests and 63 backend tests passed**. Nine closet tests include actual drag/drop, accessible organization, custom sections/furniture, room controls, narrow/large-text rendering, state validation, workspace isolation and stale-write protection. Magazine tests also passed after extracting its existing local-write serialization into a shared queue. Native and release web build evidence remains separate.
+Evolution local regression: **116 Flutter tests and 63 backend tests passed**. Nine closet tests include actual drag/drop, accessible organization, custom sections/furniture, room controls, narrow/large-text rendering, state validation, workspace isolation and stale-write protection. Magazine tests also passed after extracting its existing local-write serialization into a shared queue. Android debug APK, unsigned iOS release, release web and the Android signing guard all passed the [Evolution CI run](https://github.com/abhinavhq/FITORA/actions/runs/49132625429). Browser checks verified desktop/390px layouts, real garment placement, persistence after reload, progressively disclosed room controls and palette selection with no captured console warnings/errors. Physical-device performance, native installation/sharing and live Supabase remain separate gates.
 
 Closet sections reveal garments in batches of 12. This bounds initial card construction; it is not a measured FPS/battery improvement. Room settings are progressively disclosed so the wardrobe stays the main focus.
