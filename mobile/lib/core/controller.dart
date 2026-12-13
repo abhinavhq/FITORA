@@ -1,4 +1,6 @@
 import 'atmosphere.dart';
+import 'style_signature.dart';
+import 'local_write_queue.dart';
 import 'atelier.dart';
 import 'intelligence.dart';
 import 'lifestyle.dart';
@@ -59,6 +61,7 @@ class AppController extends ChangeNotifier {
   }
 
   AtelierState atelier = const AtelierState();
+  StyleSignature styleSignature = const StyleSignature();
   IntelligenceState intelligence = const IntelligenceState();
   LifestyleState lifestyle = const LifestyleState();
   CreativeWorkspace creative = const CreativeWorkspace();
@@ -127,6 +130,7 @@ class AppController extends ChangeNotifier {
   }
 
   void restoreWorkspace() {
+    styleSignature = const StyleSignature();
     atelier = const AtelierState();
     intelligence = const IntelligenceState();
     lifestyle = const LifestyleState();
@@ -183,6 +187,12 @@ class AppController extends ChangeNotifier {
       dailyMood = prefs.getString(key('dailyMood')) ?? 'Golden Hour';
       weatherLabel = prefs.getString(key('weatherLabel')) ?? 'Golden Breeze';
       avatarId = prefs.getString(key('avatarId')) ?? 'mark';
+      final signatureData = prefs.getString(key('styleSignature'));
+      try {
+        if (signatureData != null) styleSignature = StyleSignature.fromJson(jsonDecode(signatureData));
+      } catch (_) {
+        error = 'Saved Style Signature could not be read. Its local data has not been replaced.';
+      }
       streakDays = prefs.getInt(key('streakDays')) ?? 1;
       final savedNotes = prefs.getString(key('notifications'));
       notifications = savedNotes != null
@@ -612,10 +622,27 @@ class AppController extends ChangeNotifier {
   }
 
   Future<void> setAvatar(String id) async {
+    final scope = workspace;
+    if (styleSignature.useAsEmblem) await saveStyleSignature(styleSignature.copy(useAsEmblem: false));
+    await prefs.setString('workspace.$scope.avatarId', id);
+    if (scope != workspace) throw StateError('Workspace changed. Reopen Profile.');
     avatarId = id;
-    await prefs.setString(key('avatarId'), id);
     await recordActivity('Updated atelier emblem', id, 'profile');
     notifyListeners();
+  }
+
+  Future<void> saveStyleSignature(StyleSignature value) {
+    final scope = workspace;
+    StyleSignature.fromJson(value.toJson());
+    return localWrites.run(() async {
+      if (scope != workspace) throw StateError('Workspace changed. Reopen Style Signature.');
+      if (!await prefs.setString('workspace.$scope.styleSignature', jsonEncode(value.toJson()))) {
+        throw StateError('Signature could not be saved. Check device storage.');
+      }
+      if (scope != workspace) throw StateError('Workspace changed. Reopen Style Signature.');
+      styleSignature = value;
+      notifyListeners();
+    });
   }
 
   Future<void> _bumpStreak() async {

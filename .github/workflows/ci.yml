@@ -11,6 +11,7 @@ jobs:
       - run: pip install -r backend/requirements.lock.txt
       - run: python tools/optimize_assets.py --check
       - run: python tools/sync_catalog.py --check
+      - run: python tools/build_feature_registry.py --check
       - run: python tools/validate_immersive_assets.py
       - run: python -m pytest backend/tests -q
         env:

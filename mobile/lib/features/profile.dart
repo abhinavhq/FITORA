@@ -1,5 +1,7 @@
 import 'create_hub.dart';
 import 'everyday.dart';
+import 'style_signature.dart';
+import '../design/style_signature.dart';
 import 'fashion_dna.dart';
 import 'planner.dart';
 import 'dart:convert';
@@ -42,6 +44,11 @@ class ProfilePage extends StatelessWidget {
                 style: Theme.of(c).textTheme.headlineMedium,
               ),
               const SizedBox(height: 16),
+              OutlinedButton.icon(
+                onPressed: () { Navigator.pop(c); openStyleSignature(context, app); },
+                icon: const Icon(Icons.draw_outlined),
+                label: const Text('Design a Style Signature'),
+              ),
               Wrap(
                 spacing: 12,
                 runSpacing: 12,
@@ -51,7 +58,7 @@ class ProfilePage extends StatelessWidget {
                       child: ChoiceChip(
                         avatar: Icon(option.icon, size: 18),
                         label: Text(option.label),
-                        selected: app.avatarId == option.id,
+                        selected: !app.styleSignature.useAsEmblem && app.avatarId == option.id,
                         onSelected: (_) async {
                           await app.setAvatar(option.id);
                           if (c.mounted) {
@@ -74,6 +81,7 @@ class ProfilePage extends StatelessWidget {
   }
 
   Widget _avatarBadge(BuildContext context, AtelierTheme palette) {
+    if (app.styleSignature.useAsEmblem) return ClipOval(child: SignatureArt(app.styleSignature, size: 64));
     final option = cozyAvatars.firstWhere(
       (a) => a.id == app.avatarId,
       orElse: () => cozyAvatars.first,
@@ -97,6 +105,9 @@ class ProfilePage extends StatelessWidget {
       children: [
         const Eyebrow('YOUR VERY OWN ATELIER'),
         const SizedBox(height: 20),
+        ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.draw_outlined),
+          title: const Text('Style Signature'), subtitle: const Text('Your local emblem · original geometry, PNG and SVG'),
+          onTap: () => openStyleSignature(context, app)),
         CozyStaggerReveal(
           index: 0,
           child: Row(
