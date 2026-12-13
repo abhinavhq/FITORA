@@ -2,7 +2,7 @@
 
 **Fashion Without Limits.**
 
-Discover. Create. Connect. Play. Express. Evolve.
+Discover. Create. Connect. Play. Learn. Express. Evolve.
 
 A fashion and lifestyle application built with Flutter, FastAPI and Supabase, with Android, iOS and web runners. Explore your style, organize a wardrobe and create outfits in an interactive 2D Studio. A clearly labeled guest workspace works without service credentials.
 
@@ -17,6 +17,7 @@ A fashion and lifestyle application built with Flutter, FastAPI and Supabase, wi
 | Today and Discover | Photographic editorials, 79 curated aesthetic guides, wardrobe highlights and working feature navigation |
 | Find My Style | Five-stage discovery, like/pass/skip choices, colors, silhouettes, occasions and transparent preference shares |
 | Wardrobe | Manual add/edit/delete, category suggestions, custom categories, search, favorites and archive; shared 148-category taxonomy |
+| Digital Closet Twin | Lightweight 2D rails/shelves/cabinets, custom sections, drag/drop and accessible move controls, recorded care/wear filters, room palettes and local layout persistence |
 | Studio | Drag, resize, rotate, layering, automatic arrangement, undo/redo, draft autosave, saved outfits and canvas PNG export |
 | Universal search | Actual loaded clothing, saved outfits, guides, moodboards and fusions; filters, suggestions and recent searches |
 | Fashion Roulette and Style Remix | Ready-to-wear inventory combinations, garment locks, occasion/style/color controls, explanations and guarded Studio handoff |
@@ -311,3 +312,17 @@ The PDF engine uses the pure-Dart [pdf package](https://pub.dev/packages/pdf), v
 See the [full NEXT GEN brief](docs/NEXT_GEN_BRIEF.md) and [implementation tracker](docs/NEXT_GEN_TRACKER.md). Magazine cloud collaboration, public publishing, arbitrary image import/cropping, freeform drag editing, cinema/video rendering, Fabric Lab and the rest of the NEXT GEN roadmap are not completed by this slice. Existing social/AI/immersive release gates remain open.
 
 Magazine verification on 13 December 2026: **107 Flutter tests and 63 backend tests passed**. Seven Magazine regressions cover persistence/isolation, bounds and corrupt data, capacity recovery, layouts, editing/revisions, editable JSON import, and actual PNG/PDF generation. Current native build verification is recorded in GitHub Actions; earlier build links above refer to their named commits.
+
+## Evolution — Digital Closet Twin
+
+Open **Wardrobe → Open Digital Closet Twin**, or use the **Digital Closet Twin** entry in universal search. Organize actual active loaded wardrobe records into up to **12 named sections**, choose rail/shelf/cabinet furniture, long-press and drag pieces between targets, or use each garment's **Organize** menu for accessible placement, unplacing and earlier/later ordering. Removing a section never deletes wardrobe records.
+
+Search by name/color/category and filter favorites, ready-to-wear, care/repair or recorded wear history. Counts come from recorded data: “Unworn in records” does not mean a garment has never been worn. Archived, removed and unloaded records are hidden; placements are retained so partial loads or later unarchiving do not silently erase organization. Concepts are not displayed as owned clothing.
+
+Linen, Sage and Midnight palettes and the visual-lighting slider change the illustrated room. This is **2D organization**, not 3D rendering, accurate lighting, fabric simulation or virtual try-on. Layouts save under the active local guest/account workspace and are **not synced to Supabase or included in server exports**. Clearing device/site data removes them. Conflicting editors must reload instead of silently overwriting a newer arrangement. Corrupt stored layouts are preserved for recovery rather than replaced.
+
+See the [Evolution brief](docs/EVOLUTION_BRIEF.md), [implementation tracker](docs/EVOLUTION_TRACKER.md) and [acceptance criteria](docs/EVOLUTION_ACCEPTANCE_CRITERIA.md). All previous Social Universe/NEXT GEN roadmaps remain open. Lens, advanced Camera, AI companions/voices, Blueprint, Time Capsule, genuine social/try-on/3D/AR/VR and production/device gates are not completed by this slice.
+
+Evolution local regression: **116 Flutter tests and 63 backend tests passed**. Nine closet tests include actual drag/drop, accessible organization, custom sections/furniture, room controls, narrow/large-text rendering, state validation, workspace isolation and stale-write protection. Magazine tests also passed after extracting its existing local-write serialization into a shared queue. Native and release web build evidence remains separate.
+
+Closet sections reveal garments in batches of 12. This bounds initial card construction; it is not a measured FPS/battery improvement. Room settings are progressively disclosed so the wardrobe stays the main focus.

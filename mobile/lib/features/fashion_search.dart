@@ -10,6 +10,7 @@ import '../design/tokens.dart';
 import 'creative_lab.dart';
 import 'moodboards.dart';
 import 'magazine.dart';
+import 'digital_closet.dart';
 import 'workflows.dart';
 
 Future<void> openFashionSearch(
@@ -106,6 +107,13 @@ class _FashionSearchPageState extends State<FashionSearchPage> {
                   style: Theme.of(c).textTheme.headlineMedium,
                 ),
                 const SectionTitle('Explore the essentials'),
+                if (query.text.isEmpty || 'closet wardrobe room organize'.contains(query.text.toLowerCase()))
+                  ListTile(
+                    leading: const Icon(Icons.door_sliding_outlined),
+                    title: const Text('Digital Closet Twin'),
+                    subtitle: const Text('Organize your loaded wardrobe in a private 2D room'),
+                    onTap: () => openDigitalCloset(context, app),
+                  ),
                 Wrap(
                   spacing: 8,
                   children: [for (final s in essentials) Chip(label: Text(s))],

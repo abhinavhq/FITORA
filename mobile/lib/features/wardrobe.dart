@@ -3,6 +3,7 @@ import '../core/controller.dart';
 import '../design/components.dart';
 import '../design/motion.dart';
 import 'workflows.dart';
+import 'digital_closet.dart';
 
 class WardrobePage extends StatefulWidget {
   final AppController app;
@@ -71,6 +72,11 @@ class _WardrobePageState extends State<WardrobePage> {
             style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(height: 24),
+          OutlinedButton.icon(
+            onPressed: () => openDigitalCloset(context, app),
+            icon: const Icon(Icons.door_sliding_outlined),
+            label: const Text('Open Digital Closet Twin'),
+          ),
           TextField(
             decoration: const InputDecoration(
               prefixIcon: Icon(Icons.search),

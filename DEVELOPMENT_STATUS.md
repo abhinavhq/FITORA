@@ -1,3 +1,11 @@
+# Evolution — Digital Closet Twin (13 December 2026)
+
+Implemented the first lightweight 2D closet slice with real wardrobe references, custom furniture sections, drag/drop and accessible ordering, recorded care/wear filters, local scoped layout persistence and conflict detection. Local regression: 116 Flutter tests, 63 backend tests; focused polish/compatibility run: 16 tests passed. No new dependencies or SQL migrations. Browser placement and reload persistence were reviewed at desktop/phone sizes. See the [Evolution tracker](docs/EVOLUTION_TRACKER.md) and [acceptance criteria](docs/EVOLUTION_ACCEPTANCE_CRITERIA.md) for current evidence and open gates.
+
+This is not completion of the full Evolution/Social Universe/NEXT GEN roadmap. Camera/Lens, companions, social, specialized try-on, 3D/AR/VR and production/device gates remain unfinished.
+
+## Historical milestone records
+
 # Social Universe foundation — 12 December 2026
 
 Implemented request admission/body bounds, availability-aware generation and an opt-in private-service probe. Existing features and data remain intact. Local verification: 63 backend tests, 100 Flutter tests, analyzer without errors/warnings, and release web build. Browser navigation/availability text verified. The [current tracker](docs/SOCIAL_UNIVERSE_TRACKER.md) records acceptance criteria and blockers. Phase 1 remains open pending live Supabase and physical-device evidence; public social and immersive phases are not complete.

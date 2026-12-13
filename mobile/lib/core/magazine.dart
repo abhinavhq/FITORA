@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'local_write_queue.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const magazineLayouts = ['Cover', 'Editorial', 'Contact sheet'];
@@ -151,8 +152,6 @@ class MagazineStore {
   final SharedPreferences prefs;
   final String scope;
   final String Function() currentScope;
-  static Future<void>? _tail;
-  static Object? _ticket;
   MagazineStore(this.prefs, this.scope, this.currentScope);
   String get key => 'workspace.$scope.magazines.v1';
   void checkScope() {
@@ -175,33 +174,25 @@ class MagazineStore {
   Future<void> save(MagazineEdition edition) => _update(edition, null);
   Future<void> remove(String id) => _update(null, id);
   Future<void> _update(MagazineEdition? edition, String? removeId) {
-    final ticket = Object();
-    _ticket = ticket;
-    final next = (_tail ?? Future<void>.value()).then((_) async {
-      try {
-        checkScope();
-        final library = load();
-        if (edition != null) {
-          MagazineEdition.fromJson(edition.toJson());
-          library.removeWhere((e) => e.id == edition.id);
-          library.insert(0, edition);
-        } else {
-          library.removeWhere((e) => e.id == removeId);
-        }
-        if (library.length > 10)
-          throw StateError(
-            'Keep up to 10 editions. Remove an older draft first.',
-          );
-        final encoded = jsonEncode(library.map((e) => e.toJson()).toList());
-        if (utf8.encode(encoded).length > 1500000)
-          throw StateError('Magazine library storage limit reached.');
-        if (!await prefs.setString(key, encoded))
-          throw StateError('Draft could not be saved on this device.');
-      } finally {
-        if (identical(_ticket, ticket)) _tail = null;
+    return localWrites.run(() async {
+      checkScope();
+      final library = load();
+      if (edition != null) {
+        MagazineEdition.fromJson(edition.toJson());
+        library.removeWhere((e) => e.id == edition.id);
+        library.insert(0, edition);
+      } else {
+        library.removeWhere((e) => e.id == removeId);
       }
+      if (library.length > 10)
+        throw StateError(
+          'Keep up to 10 editions. Remove an older draft first.',
+        );
+      final encoded = jsonEncode(library.map((e) => e.toJson()).toList());
+      if (utf8.encode(encoded).length > 1500000)
+        throw StateError('Magazine library storage limit reached.');
+      if (!await prefs.setString(key, encoded))
+        throw StateError('Draft could not be saved on this device.');
     });
-    _tail = next.catchError((_) {});
-    return next;
   }
 }
