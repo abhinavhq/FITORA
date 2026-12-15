@@ -70,7 +70,7 @@ void main() {
               )
               as Map<String, dynamic>;
       for (final change in <Map<String, dynamic>>[
-        {'version': 2},
+        {'version': 3},
         {'format': 'other'},
         {'created_at': 'bad'},
         {'token': 'secret'},
@@ -291,6 +291,7 @@ void main() {
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
       expect(app.styleSignature.monogram, 'F');
+      await reveal(tester, find.text('Restore selected document'));
       await tester.tap(find.text('Restore selected document'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Replace local project'));

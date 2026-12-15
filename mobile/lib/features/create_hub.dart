@@ -1,3 +1,4 @@
+import 'project_library.dart';
 import 'package:flutter/material.dart';
 import '../core/atelier.dart';
 import '../core/controller.dart';
@@ -65,6 +66,7 @@ class _CreateHubPageState extends State<CreateHubPage> {
                 child: ListView(
                   padding: const EdgeInsets.all(24),
                   children: [
+                    ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.folder_open_outlined), title: const Text('Project Library'), subtitle: const Text('Search and resume your actual editions, designs and drafts'), onTap: () => openProjectLibrary(context, app)),
                     const Eyebrow('AN IDEA IS ONLY THE BEGINNING'),
                     const SizedBox(height: 12),
                     Text(

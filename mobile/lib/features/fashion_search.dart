@@ -1,3 +1,4 @@
+import 'project_library.dart';
 import 'package:flutter/material.dart';
 import '../core/controller.dart';
 import '../core/creative.dart';
@@ -288,6 +289,8 @@ class _FashionSearchPageState extends State<FashionSearchPage> {
                 onChanged: (_) => setState(() => error = null),
                 onSubmitted: remember,
               ),
+              if (query.text.isEmpty || 'project library resume draft design'.contains(query.text.toLowerCase()))
+                ListTile(leading: const Icon(Icons.folder_open_outlined), title: const Text('Project Library'), subtitle: const Text('Search and resume existing creative projects'), onTap: () => openProjectLibrary(context, app)),
               if (query.text.isEmpty || 'magazine editorial edition'.contains(query.text.toLowerCase()))
                 ListTile(
                   leading: const Icon(Icons.auto_stories_outlined),

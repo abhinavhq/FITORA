@@ -67,199 +67,210 @@ class MagazineCanvas extends StatelessWidget {
           : GarmentArt(g),
     );
     return DefaultTextStyle(
-      style: TextStyle(fontFamily: 'Manrope', fontSize: 14, color: ink, decoration: TextDecoration.none),
+      style: TextStyle(
+        fontFamily: 'Manrope',
+        fontSize: 14,
+        color: ink,
+        decoration: TextDecoration.none,
+      ),
       child: MediaQuery.withNoTextScaling(
-      child: SizedBox(
-        width: 540,
-        height: 756,
-        child: ColoredBox(
-          color: paper,
-          child: Padding(
-            padding: const EdgeInsets.all(32),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'FITORA / MAGAZINE',
-                      style: TextStyle(
-                        fontFamily: 'Manrope',
-                        color: ink,
-                        fontSize: 12,
-                        letterSpacing: 3,
+        child: SizedBox(
+          width: 540,
+          height: 756,
+          child: ColoredBox(
+            color: paper,
+            child: Padding(
+              padding: const EdgeInsets.all(32),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'FITORA / MAGAZINE',
+                        style: TextStyle(
+                          fontFamily: 'Manrope',
+                          color: ink,
+                          fontSize: 12,
+                          letterSpacing: 3,
+                        ),
                       ),
-                    ),
-                    Text(
-                      'PRIVATE EDITION',
-                      style: TextStyle(
-                        color: ink,
-                        fontSize: 9,
-                        letterSpacing: 1.5,
+                      Text(
+                        'PRIVATE EDITION',
+                        style: TextStyle(
+                          color: ink,
+                          fontSize: 9,
+                          letterSpacing: 1.5,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  child: Divider(color: ink, height: 1),
-                ),
-                Text(
-                  page.heading.isEmpty
-                      ? 'An unfinished thought.'
-                      : page.heading,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: 'Playfair',
-                    color: ink,
-                    fontSize: page.layout == 'Cover' ? 48 : 34,
-                    height: 1.05,
+                    ],
                   ),
-                ),
-                const SizedBox(height: 16),
-                if (page.layout == 'Editorial' && page.body.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    child: Divider(color: ink, height: 1),
+                  ),
                   Text(
-                    page.body,
-                    maxLines: 9,
+                    page.heading.isEmpty
+                        ? 'An unfinished thought.'
+                        : page.heading,
+                    maxLines: 3,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(color: ink, fontSize: 13, height: 1.5),
+                    style: TextStyle(
+                      fontFamily: 'Playfair',
+                      color: ink,
+                      fontSize: page.layout == 'Cover' ? 48 : 34,
+                      height: 1.05,
+                    ),
                   ),
-                const SizedBox(height: 16),
-                Expanded(
-                  child: garments.isEmpty
-                      ? Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.all(28),
-                          decoration: BoxDecoration(
-                            border: Border.all(color: accent),
-                          ),
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            alignment: Alignment.centerLeft,
-                            child: SizedBox(
-                              width: 360,
-                              height: 220,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Icon(
-                                    Icons.auto_stories_outlined,
-                                    size: 48,
-                                    color: accent,
-                                  ),
-                                  Text(
-                                    'YOUR STYLE.\nYOUR STORY.',
-                                    style: TextStyle(
-                                      color: accent,
-                                      fontFamily: 'Playfair',
-                                      fontSize: 32,
-                                    ),
-                                  ),
-                                  Text(
-                                    'Choose wardrobe pieces or keep this as a text-led page.',
-                                    style: TextStyle(color: ink, fontSize: 13),
-                                  ),
-                                ],
-                              ),
+                  const SizedBox(height: 16),
+                  if (page.layout == 'Editorial' && page.body.isNotEmpty)
+                    Text(
+                      page.body,
+                      maxLines: 9,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(color: ink, fontSize: 13, height: 1.5),
+                    ),
+                  const SizedBox(height: 16),
+                  Expanded(
+                    child: garments.isEmpty
+                        ? Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.all(28),
+                            decoration: BoxDecoration(
+                              border: Border.all(color: accent),
                             ),
-                          ),
-                        )
-                      : page.layout == 'Contact sheet'
-                      ? LayoutBuilder(
-                          builder: (context, bounds) {
-                            final rows = (garments.length / 2).ceil();
-                            return GridView.count(
-                              physics: const NeverScrollableScrollPhysics(),
-                              padding: EdgeInsets.zero,
-                              crossAxisCount: 2,
-                              mainAxisSpacing: 10,
-                              crossAxisSpacing: 10,
-                              childAspectRatio:
-                                  ((bounds.maxWidth - 10) / 2) /
-                                  ((bounds.maxHeight - (rows - 1) * 10) / rows),
-                              children: garments.map(art).toList(),
-                            );
-                          },
-                        )
-                      : Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Expanded(flex: 3, child: art(garments.first)),
-                            if (garments.length > 1) ...[
-                              const SizedBox(width: 12),
-                              Expanded(
-                                flex: 2,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerLeft,
+                              child: SizedBox(
+                                width: 360,
+                                height: 220,
                                 child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
-                                    for (
-                                      var i = 1;
-                                      i < garments.length;
-                                      i++
-                                    ) ...[
-                                      Expanded(child: art(garments[i])),
-                                      if (i < garments.length - 1)
-                                        const SizedBox(height: 10),
-                                    ],
+                                    Icon(
+                                      Icons.auto_stories_outlined,
+                                      size: 48,
+                                      color: accent,
+                                    ),
+                                    Text(
+                                      'YOUR STYLE.\nYOUR STORY.',
+                                      style: TextStyle(
+                                        color: accent,
+                                        fontFamily: 'Playfair',
+                                        fontSize: 32,
+                                      ),
+                                    ),
+                                    Text(
+                                      'Choose wardrobe pieces or keep this as a text-led page.',
+                                      style: TextStyle(
+                                        color: ink,
+                                        fontSize: 13,
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),
+                            ),
+                          )
+                        : page.layout == 'Contact sheet'
+                        ? LayoutBuilder(
+                            builder: (context, bounds) {
+                              final rows = (garments.length / 2).ceil();
+                              return GridView.count(
+                                physics: const NeverScrollableScrollPhysics(),
+                                padding: EdgeInsets.zero,
+                                crossAxisCount: 2,
+                                mainAxisSpacing: 10,
+                                crossAxisSpacing: 10,
+                                childAspectRatio:
+                                    ((bounds.maxWidth - 10) / 2) /
+                                    ((bounds.maxHeight - (rows - 1) * 10) /
+                                        rows),
+                                children: garments.map(art).toList(),
+                              );
+                            },
+                          )
+                        : Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Expanded(flex: 3, child: art(garments.first)),
+                              if (garments.length > 1) ...[
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  flex: 2,
+                                  child: Column(
+                                    children: [
+                                      for (
+                                        var i = 1;
+                                        i < garments.length;
+                                        i++
+                                      ) ...[
+                                        Expanded(child: art(garments[i])),
+                                        if (i < garments.length - 1)
+                                          const SizedBox(height: 10),
+                                      ],
+                                    ],
+                                  ),
+                                ),
+                              ],
                             ],
-                          ],
-                        ),
-                ),
-                const SizedBox(height: 18),
-                if (page.layout != 'Editorial' && page.body.isNotEmpty)
-                  Text(
-                    page.body,
-                    maxLines: 5,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(color: ink, fontSize: 13, height: 1.4),
+                          ),
                   ),
-                const SizedBox(height: 14),
-                Text(
-                  edition.title.isEmpty ? 'Untitled edition' : edition.title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: accent,
-                    fontFamily: 'Playfair',
-                    fontSize: 17,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        garments.any((g) => g != null && samplePhoto(g) != null)
-                            ? 'AI-generated samples · editorial inspiration'
-                            : 'Loaded photos / illustrations · private edition',
-                        style: TextStyle(color: ink, fontSize: 9),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
+                  const SizedBox(height: 18),
+                  if (page.layout != 'Editorial' && page.body.isNotEmpty)
                     Text(
-                      '${index + 1} / ${edition.pages.length}',
-                      style: TextStyle(color: ink, fontSize: 11),
+                      page.body,
+                      maxLines: 5,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(color: ink, fontSize: 13, height: 1.4),
                     ),
-                    if (page.signature != null)
-                      Padding(
-                        padding: const EdgeInsets.only(left: 12),
-                        child: SignatureArt(page.signature!, size: 48),
+                  const SizedBox(height: 14),
+                  Text(
+                    edition.title.isEmpty ? 'Untitled edition' : edition.title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: accent,
+                      fontFamily: 'Playfair',
+                      fontSize: 17,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          garments.any(
+                                (g) => g != null && samplePhoto(g) != null,
+                              )
+                              ? 'AI-generated samples · editorial inspiration'
+                              : 'Loaded photos / illustrations · private edition',
+                          style: TextStyle(color: ink, fontSize: 9),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
-                  ],
-                ),
-              ],
+                      Text(
+                        '${index + 1} / ${edition.pages.length}',
+                        style: TextStyle(color: ink, fontSize: 11),
+                      ),
+                      if (page.signature != null)
+                        Padding(
+                          padding: const EdgeInsets.only(left: 12),
+                          child: SignatureArt(page.signature!, size: 48),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),
-      ),
       ),
     );
   }
@@ -462,7 +473,7 @@ class _MagazineLibraryState extends State<MagazineLibrary> {
                             e.title.isEmpty ? 'Untitled edition' : e.title,
                           ),
                           subtitle: Text(
-                            '${e.pages.length} pages · ${e.revisions.length} saved revisions · on this device',
+                            '${e.pages.length} ${e.pages.length == 1 ? 'page' : 'pages'} · ${e.revisions.length} saved revisions · on this device',
                           ),
                           onTap: () => edit(e),
                           trailing: IconButton(

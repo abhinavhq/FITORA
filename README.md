@@ -1,14 +1,14 @@
 # FITORA INFINITY
 
-## Eternity update — 15 December 2026
+## Nexus update — 15 December 2026
 
-**Project Backup** now exports selected local Magazine, Closet and Style Signature projects. Restore validates the file, shows a review, then replaces one explicitly confirmed document with workspace and stale-edit checks. Open **Profile → Atmosphere & settings → Project Backup**. The archive contains private writing/monograms/references and is not encrypted; wardrobe records/photos and cloud data are excluded.
+**Project Library** connects existing creative work: search/filter actual Magazine editions, garment designs and drafts, moodboards, the current outfit canvas, saved Closet layout and Style Signature. Resume their existing editors from **Create hub → Project Library** or universal search. Records are alphabetical, scoped to the active workspace and shown in batches; this does not add cloud sync or fake recency data.
 
-**Magazine Signature stamps** save an optional copy of your applied mark on each page. Updating Profile does not change existing pages or revisions. Stamp, update and remove are explicit; actual PNG/PDF exports and editable JSON retain the mark.
+**Project Backup version 2** adds per-document SHA-256 checksums and byte counts over canonical validated content. Corrupted content or invalid manifests are rejected before restore. Legacy version 1 remains readable with a clear no-checksum notice; re-export upgrades it. Checksums are not encryption, creator authentication or a complete account backup. Existing Magazine Signature snapshots, guest functionality and all earlier tools remain available.
 
-The [Eternity tracker](docs/ETERNITY_TRACKER.md), [acceptance criteria](docs/ETERNITY_ACCEPTANCE_CRITERIA.md), [design rules](docs/ETERNITY_DESIGN_SYSTEM.md) and [six-brief registry](docs/MASTER_FEATURE_REGISTRY.md) separate tested local behavior from unfinished requirements. Semantic umbrella families now consolidate shared systems while preserving original requirement wording and locations. The full Eternity roadmap remains unfinished.
+Read the [Nexus tracker](docs/NEXUS_TRACKER.md), [acceptance criteria](docs/NEXUS_ACCEPTANCE_CRITERIA.md), [design rules](docs/NEXUS_DESIGN_SYSTEM.md), [architecture](docs/NEXUS_ARCHITECTURE.md) and [seven-brief registry](docs/MASTER_FEATURE_REGISTRY.md). The full roadmap remains unfinished. Live Supabase/model services, cross-device synchronization, physical devices, signing and store release remain separate gates.
 
-Verified on 15 December: **135 Flutter tests and 69 backend tests passed**; static analysis passed with informational notices, release web compilation passed, and desktop/390px browser restore review was checked. The restore widget flow also passed at 140% text scale. Details and boundaries are in the tracker. Current [CI evidence](https://github.com/abhinavhq/FITORA/actions/runs/49570693014) for `daf9992`: mobile/backend jobs passed, including Android debug, release web and unsigned-release rejection; **iOS is running; a successful result has not yet been verified for this milestone**. Historical unsigned iOS evidence: [Ascension CI](https://github.com/abhinavhq/FITORA/actions/runs/49136209926). Live services, cross-device sync, physical devices, signing and store gates remain open.
+Verification: **149 Flutter tests and 69 backend tests passed**; analyzer passed with informational notices, and release web compiled successfully. Browser review confirmed desktop/390px project discovery and resuming a real saved edition; the new scope guard passed a 140% text-scale widget flow. The previously pending [Eternity iOS job](https://github.com/abhinavhq/FITORA/actions/runs/49570693014) has succeeded; all three historical jobs passed. Nexus native CI evidence and remaining gates are recorded in the tracker.
 
 **Fashion Without Limits.**
 
@@ -37,7 +37,8 @@ A fashion and lifestyle application built with Flutter, FastAPI and Supabase, wi
 | Everyday wardrobe | Capsules from owned garments, recorded laundry/care status, entered-price wishlist, style journal and recorded-data monthly/yearly recaps |
 | Atmosphere Studio | Reversible typography/text-size/ambient-scene preview, low-power mode, navigation haptics, ordered Today shortcuts and validated JSON presets |
 | FITORA Magazine | Optional snapshot Style Signature stamps, local editorial editions, three page compositions/palettes, wardrobe references, journal notes, autosave, undo/redo, six saved revisions, PNG/PDF export and editable JSON backup/import |
-| Project Backup | Selected local Magazine/Closet/Signature JSON archives; validated review, confirmed single-document restore, workspace and stale-writer checks |
+| Project Library | Search/filter actual creative projects and resume existing editors; workspace guards, alphabetic ordering and batches of 20 |
+| Project Backup | Version 2 SHA-256 manifests, legacy version 1 compatibility, selected local Magazine/Closet/Signature JSON archives; validated review, confirmed single-document restore, workspace and stale-writer checks |
 | Style Signature | Profile → Style Signature: monogram, frame/motif, bundled fonts, ink/accent, line weight, rotation, transparency, 40-step draft undo, optional profile emblem and PNG/SVG export |
 | Fashion DNA | Explainable style points, selected palette, wardrobe composition, source controls, manual style moments and PNG card export |
 | AI Stylist | Real provider streaming, explicit consent/memory, bounded history, tones/languages and inventory-to-Studio cards; live service verification pending |
@@ -54,13 +55,19 @@ Roulette, Remix, search and Style Finder use explicit choices and deterministic 
 
 1. Open **Profile → Atmosphere & settings → Project Backup**.
 2. Select saved Magazine editions, Closet layout and/or Style Signature, then choose **Export selected projects**. Keep the downloaded/shared JSON file in a private location and confirm it was saved before relying on it.
-3. To restore, open your backup file as text, paste its JSON into **Backup JSON**, then choose **Review backup**. Supported archives are limited to 2 MB.
+3. To restore, open your backup file as text, paste its JSON into **Backup JSON**, then choose **Review backup**. Supported archives are limited to 2 MB. New version 2 files must pass their content checksum/byte-count checks; version 1 files are explicitly labeled as lacking checksums. These checks do not authenticate the creator or encrypt the file.
 4. Review the date, document counts and replacement notice. Select one document, choose **Restore selected document**, and confirm. Export the current version first if you need an undo copy.
 5. Reopen the relevant editor. If the project changed after review, review again before restoring.
 
 Restore replaces one local document at a time, including its saved revisions; it does not merge projects or change server records. Close other tabs/editors first. Garment references require matching wardrobe records in the destination workspace. These archives exclude wardrobe records, photographs, outfit drafts, journals, AI conversations, account details and theme settings; they are not a complete account backup or automatic cloud sync.
 
 To add a Signature to a Magazine page, open its editor and enable **Stamp my Style Signature**. **Update stamp from current Signature** explicitly refreshes the copy; turning the switch off removes it. Existing page stamps and revisions retain their original mark when Profile changes.
+
+## Continue an existing project
+
+Open **Create hub → Project Library**, or open universal search and choose **Project Library**. Search by title, project details or type; combine words and use the type filters. Select a result to resume its real editor. Magazine edits update the same edition; design editors retain their existing working-draft rules. Refresh rereads local sources, and returning from an editor updates the list.
+
+Only loaded records and saved local documents in the active workspace appear. Empty or corrupt modules are identified without replacing saved data. The library does not claim a remote-complete index, recency ranking, cross-device sync or expanded backup coverage. Changing workspace hides the old library and open moodboard contents.
 
 ## Create your Style Signature
 

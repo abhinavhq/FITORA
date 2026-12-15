@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:crypto/crypto.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'closet.dart';
 import 'local_write_queue.dart';
@@ -51,15 +52,16 @@ dynamic validateProject(String module, dynamic value) {
 class ProjectBackup {
   final Map<String, dynamic> modules;
   final String createdAt;
-  ProjectBackup._(this.modules, this.createdAt);
+  final int sourceVersion;
+  bool get integrityChecked => sourceVersion == 2;
+  ProjectBackup._(this.modules, this.createdAt, this.sourceVersion);
   factory ProjectBackup.create(Map<String, dynamic> modules) =>
       ProjectBackup.decode(
-        jsonEncode({
-          'format': 'fitora-local-projects',
-          'version': 1,
-          'created_at': DateTime.now().toUtc().toIso8601String(),
-          'modules': modules,
-        }),
+        ProjectBackup._(
+          modules,
+          DateTime.now().toUtc().toIso8601String(),
+          2,
+        ).encode(),
       );
   factory ProjectBackup.decode(String text) {
     if (text.length > backupLimit || utf8.encode(text).length > backupLimit) {
@@ -68,10 +70,18 @@ class ProjectBackup {
     final json = jsonDecode(text);
     if (json is! Map ||
         json.keys.any(
-          (k) => !{'format', 'version', 'created_at', 'modules'}.contains(k),
+          (k) => !{
+            'format',
+            'version',
+            'created_at',
+            'modules',
+            'manifest',
+            'hash_algorithm',
+          }.contains(k),
         ) ||
         json['format'] != 'fitora-local-projects' ||
-        json['version'] != 1 ||
+        json['version'] is! int ||
+        ![1, 2].contains(json['version']) ||
         json['created_at'] is! String ||
         DateTime.tryParse(json['created_at']) == null ||
         json['modules'] is! Map ||
@@ -85,14 +95,42 @@ class ProjectBackup {
     for (final entry in (json['modules'] as Map).entries) {
       modules[entry.key] = validateProject(entry.key, entry.value);
     }
-    return ProjectBackup._(Map.unmodifiable(modules), json['created_at']);
+    if (json['version'] == 2) {
+      final expected = projectManifest(modules);
+      if (json['hash_algorithm'] != 'sha256' ||
+          json['manifest'] is! Map ||
+          canonicalJson(json['manifest']) != canonicalJson(expected)) {
+        throw const FormatException(
+          'Backup checksum or manifest mismatch. Nothing has been restored.',
+        );
+      }
+    } else if (json.containsKey('manifest') ||
+        json.containsKey('hash_algorithm')) {
+      throw const FormatException(
+        'Legacy backups cannot claim checksum verification.',
+      );
+    }
+    return ProjectBackup._(
+      Map.unmodifiable(modules),
+      json['created_at'],
+      json['version'],
+    );
   }
-  String encode() => jsonEncode({
-    'format': 'fitora-local-projects',
-    'version': 1,
-    'created_at': createdAt,
-    'modules': modules,
-  });
+  String encode() {
+    final clean = {
+      for (final entry in modules.entries)
+        entry.key: validateProject(entry.key, entry.value),
+    };
+    return canonicalJson({
+      'format': 'fitora-local-projects',
+      'version': 2,
+      'created_at': createdAt,
+      'modules': clean,
+      'hash_algorithm': 'sha256',
+      'manifest': projectManifest(clean),
+    });
+  }
+
   String summary(String module) => switch (module) {
     'magazines' =>
       '${(modules[module] as List).length} editions (including saved revisions)',
@@ -102,6 +140,32 @@ class ProjectBackup {
     _ => throw const FormatException('Unsupported project type.'),
   };
 }
+
+/// Stable key ordering; checksums cover canonical validated project content,
+/// independent of whitespace/key order. They are not signatures or encryption.
+String canonicalJson(dynamic value) {
+  dynamic sorted(dynamic v) {
+    if (v is Map) {
+      final keys = v.keys.cast<String>().toList()..sort();
+      return {for (final k in keys) k: sorted(v[k])};
+    }
+    if (v is List) return v.map(sorted).toList();
+    return v;
+  }
+
+  return jsonEncode(sorted(value));
+}
+
+Map<String, dynamic> projectManifest(Map<String, dynamic> modules) => {
+  for (final entry in modules.entries)
+    entry.key: () {
+      final bytes = utf8.encode(canonicalJson(entry.value));
+      return {
+        'canonical_bytes': bytes.length,
+        'sha256': sha256.convert(bytes).toString(),
+      };
+    }(),
+};
 
 class ProjectBackupStore {
   final SharedPreferences prefs;

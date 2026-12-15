@@ -1,3 +1,11 @@
+# Nexus — connected project continuation and archive integrity
+
+Updated 15 December 2026. Added a shared Project Library to resume actual existing editors, searchable by type/title/detail with bounded result rows and initiating-workspace protection. Added checksummed version 2 local project archives with manifest validation and explicit legacy version 1 compatibility. Moodboard editing now hides old content and rejects saves after workspace changes.
+
+The existing pinned `crypto` 3.0.8 package is now direct; no new package version, backend endpoint, native permission or migration. Baseline: 135 Flutter / 69 backend tests passed. The historical Eternity unsigned iOS job has now passed. Final Nexus checks, current limitations, exact owner actions and continuation are in the [Nexus tracker](docs/NEXUS_TRACKER.md). No full Nexus/production completion is claimed.
+
+## Previous milestone records
+
 # Eternity — recovery and existing creative integration
 
 Updated 15 December 2026. Added manual local Project Backup for Magazine/Closet/Signature with reviewed single-document restore, canonical validation, workspace and stale-writer checks. Completed optional snapshot Signature stamps in Magazine, including revisions/JSON/PNG/PDF. No dependencies or database migrations were added. Baseline 121 Flutter / 64 backend tests and final 135 Flutter / 69 backend tests passed; release web and static analysis passed. Detailed verification is in the [Eternity tracker](docs/ETERNITY_TRACKER.md).

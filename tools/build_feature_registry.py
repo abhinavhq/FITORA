@@ -8,7 +8,7 @@ from pathlib import Path
 from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = ['EXPANSION', 'SOCIAL_UNIVERSE', 'NEXT_GEN', 'EVOLUTION', 'ASCENSION', 'ETERNITY']
+SOURCES = ['EXPANSION', 'SOCIAL_UNIVERSE', 'NEXT_GEN', 'EVOLUTION', 'ASCENSION', 'ETERNITY', 'NEXUS']
 
 
 STATUSES = {'planned', 'in development', 'partially implemented', 'implemented',
@@ -90,11 +90,11 @@ def main():
                           'deduplication': 'Exact normalized text plus explicitly reviewed umbrella aliases; original wording/context retained.',
                           'families': reviewed, 'requirements': entries}, ensure_ascii=False, indent=2) + '\n'
     rows = ['# Master feature registry', '',
-            'Updated for Eternity. All six briefs are indexed, including headings, bullets, numbered rules and prose. Counts describe source coverage, never product quality or completion.', '',
+            'Updated for Nexus. All seven briefs are indexed, including headings, bullets, numbered rules and prose. Counts describe source coverage, never product quality or completion.', '',
             '**Statuses:** planned; in development; partially implemented; implemented; locally verified; live verified; blocked; production ready. Verification applies only to the bounded scope and cited evidence. No live-verified or production-ready status is claimed.', '',
             'Semantic reconciliation uses the reviewed [family manifest](../tools/feature_families.json). Companion/Muse, Camera/Lens/Vision, World/Dreamscape/Multiverse/Sanctuary, Play/Gameverse, Atmosphere/Aura, AI/Intelligence, Cinema/Motion and Creator OS/FITORA OS share umbrella boundaries. Original wording and locations are retained. Narrower subfeatures remain separate and are not delivered merely because their umbrella is partially implemented.', '',
-            'Unmapped entries remain planned pending individual review. Policies and ambitions are indexed alongside features. Full automated semantic reconciliation is not claimed. The original six briefs remain authoritative.', '',
-            'Evidence and dependencies: [Eternity tracker](ETERNITY_TRACKER.md), [acceptance](ETERNITY_ACCEPTANCE_CRITERIA.md), [Ascension](ASCENSION_TRACKER.md), [Evolution](EVOLUTION_TRACKER.md), [NEXT GEN](NEXT_GEN_TRACKER.md), [Social Universe](SOCIAL_UNIVERSE_TRACKER.md) and [Expansion](EXPANSION_TRACKER.md).', '',
+            'Unmapped entries remain planned pending individual review. Policies and ambitions are indexed alongside features. Full automated semantic reconciliation is not claimed. The original seven briefs remain authoritative.', '',
+            'Evidence and dependencies: [Nexus tracker](NEXUS_TRACKER.md), [Nexus architecture](NEXUS_ARCHITECTURE.md), [Eternity tracker](ETERNITY_TRACKER.md), [acceptance](ETERNITY_ACCEPTANCE_CRITERIA.md), [Ascension](ASCENSION_TRACKER.md), [Evolution](EVOLUTION_TRACKER.md), [NEXT GEN](NEXT_GEN_TRACKER.md), [Social Universe](SOCIAL_UNIVERSE_TRACKER.md) and [Expansion](EXPANSION_TRACKER.md).', '',
             '## Reviewed capability families', '', '| Family | Status | Bounded scope / evidence |', '|---|---|---|']
     for family in reviewed:
         evidence = ', '.join(f'[{p}](../{p})' for p in family['evidence'])

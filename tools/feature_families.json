@@ -45,7 +45,8 @@
         "FITORA Dreamscape",
         "FITORA Multiverse",
         "FITORA Sanctuary",
-        "Personal digital home"
+        "Personal digital home",
+        "FITORA Spatial"
       ],
       "status": "planned",
       "scope": "Share one future environment architecture. Existing 2D Closet organization and atmosphere overlays are not an apartment or 3D engine.",
@@ -75,7 +76,8 @@
         "FITORA Atmosphere",
         "FITORA Aura",
         "Atmosphere Studio",
-        "Theme Creator Engine"
+        "Theme Creator Engine",
+        "FITORA Experience Engine"
       ],
       "status": "partially implemented",
       "scope": "Existing 34 palettes, reversible atmosphere controls and validated presets. Advanced Theme Creator, sound, scheduled themes and community library remain open.",
@@ -92,10 +94,11 @@
         "FITORA Intelligence",
         "AI Stylist",
         "Intelligent styling",
-        "Advanced AI fashion tools"
+        "Advanced AI fashion tools",
+        "FITORA Cortex"
       ],
       "status": "partially implemented",
-      "scope": "Real configurable streaming provider, optional explicit memory and deterministic inventory cards. Live service, multimodal/voice and coordinated agent execution remain unverified/unimplemented.",
+      "scope": "Real configurable streaming provider, optional explicit memory and deterministic inventory cards. Live service, multimodal/voice and coordinated agent execution remain unverified/unimplemented. Cortex agent orchestration, model routing and multimodal evaluation remain planned.",
       "evidence": [
         "backend/app/stylist.py",
         "backend/tests/test_stylist.py",
@@ -125,7 +128,8 @@
         "FITORA Creator OS",
         "FITORA OS",
         "Creator OS",
-        "Everyday device integration"
+        "Everyday device integration",
+        "FITORA Portal"
       ],
       "status": "planned",
       "scope": "One future platform-integration boundary. Widgets, calendar permissions, browser extension and sandboxed plugins remain unimplemented.",
@@ -209,10 +213,11 @@
         "Data recovery"
       ],
       "status": "partially implemented",
-      "scope": "Manual validated backups and reviewed single-document restores for Magazine/Closet/Signature. Full account recovery and automatic cross-device sync remain open.",
+      "scope": "Manual validated backups and reviewed single-document restores for Magazine/Closet/Signature. Full account recovery and automatic cross-device sync remain open. Version 2 adds canonical SHA-256 manifests; checksums are not creator authentication or encryption.",
       "evidence": [
         "mobile/test/project_backup_test.dart",
-        "docs/ETERNITY_ACCEPTANCE_CRITERIA.md"
+        "docs/ETERNITY_ACCEPTANCE_CRITERIA.md",
+        "mobile/test/archive_integrity_test.dart"
       ]
     },
     {
@@ -435,6 +440,130 @@
       "scope": "Existing five-stage explicit-choice exploration and transparent ranking; no AI inference or automatic personality assessment.",
       "evidence": [
         "mobile/test/style_finder_test.dart"
+      ]
+    },
+    {
+      "id": "project_library",
+      "name": "Project Library / continuation",
+      "aliases": [
+        "Project continuation shortcuts",
+        "Project Library"
+      ],
+      "status": "locally verified",
+      "scope": "Search and resume actual existing projects in current workspace, with type filters and bounded visible rows. No remote completeness, timestamp ranking or new sync.",
+      "evidence": [
+        "mobile/test/project_library_test.dart",
+        "docs/NEXUS_TRACKER.md"
+      ]
+    },
+    {
+      "id": "legacy_archive",
+      "name": "Legacy Archive / Rewind",
+      "aliases": [
+        "Legacy Archive",
+        "FITORA Rewind",
+        "FITORA Archive"
+      ],
+      "status": "partially implemented",
+      "scope": "Existing Magazine/Journal/Wrapped plus selected local backups and SHA-256 manifests. Complete history, encryption, automatic annual books and expanded category coverage remain planned.",
+      "evidence": [
+        "mobile/test/archive_integrity_test.dart",
+        "docs/NEXUS_TRACKER.md"
+      ]
+    },
+    {
+      "id": "genesis",
+      "name": "Genesis / generative design",
+      "aliases": [
+        "FITORA Genesis",
+        "Generative fashion creation"
+      ],
+      "status": "blocked",
+      "scope": "Needs licensed evaluated image/sketch generation model, compute/provider configuration, consent, cost controls and actual output evaluation. Existing manual 2D designs are not generated concepts.",
+      "evidence": [
+        "docs/NEXUS_TRACKER.md"
+      ]
+    },
+    {
+      "id": "persona",
+      "name": "Persona / advanced identity",
+      "aliases": [
+        "FITORA Persona",
+        "FITORA Identity"
+      ],
+      "status": "partially implemented",
+      "scope": "Existing local Profile/Style Signature and Magazine snapshots. Websites, Passport, animated cards and identity gallery remain unimplemented.",
+      "evidence": [
+        "mobile/test/style_signature_test.dart",
+        "mobile/test/signature_stamp_test.dart"
+      ]
+    },
+    {
+      "id": "fabricverse",
+      "name": "Fabricverse / Fabric Lab",
+      "aliases": [
+        "FITORA Fabricverse",
+        "Fabric Lab",
+        "Digital material laboratory"
+      ],
+      "status": "planned",
+      "scope": "One future material system. No physically validated scanner, material properties, knitting instructions or textile marketplace is claimed.",
+      "evidence": [
+        "docs/NEXUS_ARCHITECTURE.md"
+      ]
+    },
+    {
+      "id": "collective",
+      "name": "Collective / Pulse",
+      "aliases": [
+        "FITORA Collective",
+        "FITORA Pulse",
+        "Real-time creative collaboration"
+      ],
+      "status": "planned",
+      "scope": "Shared future social authorization/moderation infrastructure. No real-time collaborators, feeds or shared publishing exist.",
+      "evidence": [
+        "docs/NEXUS_ARCHITECTURE.md"
+      ]
+    },
+    {
+      "id": "dreams",
+      "name": "Dreams / narrative",
+      "aliases": [
+        "FITORA Dreams",
+        "Interactive fashion stories"
+      ],
+      "status": "planned",
+      "scope": "Future game/narrative boundary; no visual novel or fictional career progression is shipped.",
+      "evidence": [
+        "docs/NEXUS_ARCHITECTURE.md"
+      ]
+    },
+    {
+      "id": "atelier_pro",
+      "name": "Atelier Pro / professional design",
+      "aliases": [
+        "FITORA Atelier Pro",
+        "FITORA Pro",
+        "Professional fashion business"
+      ],
+      "status": "planned",
+      "scope": "Future professional design/business records. Existing 2D concepts are not technical manufacturing packs, business inventory, CRM or order processing.",
+      "evidence": [
+        "docs/NEXUS_ARCHITECTURE.md"
+      ]
+    },
+    {
+      "id": "chromatic",
+      "name": "Chromatic / color laboratory",
+      "aliases": [
+        "FITORA Chromatic",
+        "Professional color laboratory"
+      ],
+      "status": "planned",
+      "scope": "No dedicated palette extraction/libraries/harmony lab shipped. Existing theme contrast and manual color controls remain preserved.",
+      "evidence": [
+        "docs/NEXUS_ARCHITECTURE.md"
       ]
     }
   ]

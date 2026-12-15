@@ -48,3 +48,10 @@ Future immersive boundary: keep wardrobe IDs and scene selections in Flutter/dom
 Magazine pages optionally contain a validated `StyleSignature` snapshot. Older JSON omits it and remains compatible. Revisions and JSON copies preserve the snapshot; the shared Canvas renders it in PNG/raster PDF. Explicit update/remove avoid profile edits rewriting history. Canvas text styling is self-contained for export.
 
 The reviewed `tools/feature_families.json` consolidates shared future systems and evidence scope. `build_feature_registry.py` retains all six briefs' original wording/contexts, validates evidence paths and produces deterministic Markdown/JSON. An umbrella status is never inherited by narrower unmapped requirements.
+
+
+## Nexus continuation and archive integrity
+
+The [Nexus architecture](docs/NEXUS_ARCHITECTURE.md) adds a typed read-only project index over existing records and existing editor routes. It has no duplicate project store and no cloud-completeness claim. The moodboard sheet now guards its initiating workspace independently.
+
+Project Backup exports version 2 canonical per-module SHA-256 manifests while retaining explicitly unverified version 1 import. The already locked `crypto` 3.0.8 becomes direct. Archive content scope and confirmed single-document restore semantics remain unchanged; hashing is not authentication/encryption. No endpoint, migration or native permission is added.

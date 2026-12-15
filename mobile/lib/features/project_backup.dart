@@ -180,7 +180,7 @@ class _ProjectBackupPageState extends State<ProjectBackupPage> {
                     ),
                     const SizedBox(height: 16),
                     const Text(
-                      'A portable local-project archive for Magazine, Closet layouts and Style Signature. This is a manual backup, separate from cloud sync and server privacy exports.',
+                      'A portable local-project archive for Magazine, Closet layouts and Style Signature. New exports include SHA-256 content checksums to detect accidental corruption. This is a manual backup, separate from cloud sync and server privacy exports.',
                     ),
                     const SizedBox(height: 12),
                     const Text(
@@ -262,6 +262,11 @@ class _ProjectBackupPageState extends State<ProjectBackupPage> {
                       ],
                     ),
                     if (reviewed != null) ...[
+                      Text(
+                        reviewed!.integrityChecked
+                            ? 'Content checksums verified. This does not prove who created the file; it is not encryption.'
+                            : 'Legacy version 1: no content checksums. Review the source carefully; exporting again upgrades the archive format.',
+                      ),
                       const SizedBox(height: 20),
                       Text('Exported ${reviewed!.createdAt}'),
                       for (final key in reviewed!.modules.keys)
@@ -273,7 +278,7 @@ class _ProjectBackupPageState extends State<ProjectBackupPage> {
                           ),
                         ),
                       DropdownButtonFormField<String>(
-                      isExpanded: true,
+                        isExpanded: true,
                         key: ValueKey(reviewed),
                         initialValue: module,
                         decoration: const InputDecoration(
@@ -283,7 +288,11 @@ class _ProjectBackupPageState extends State<ProjectBackupPage> {
                           for (final key in reviewed!.modules.keys)
                             DropdownMenuItem(
                               value: key,
-                          child: Text(projectModules[key]!, maxLines: 1, overflow: TextOverflow.ellipsis),
+                              child: Text(
+                                projectModules[key]!,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
                         ],
                         onChanged: busy
