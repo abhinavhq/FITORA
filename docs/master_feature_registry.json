@@ -255,6 +255,198 @@
         "docs/LAUNCH_CHECKLIST.md",
         "docs/PRIVATE_SERVICE_VERIFICATION.md"
       ]
+    },
+    {
+      "id": "wardrobe",
+      "name": "Wardrobe management",
+      "aliases": [
+        "Wardrobe management",
+        "Wardrobe",
+        "FITORA Wardrobe"
+      ],
+      "status": "partially implemented",
+      "scope": "Manual CRUD, archive, favorites, categories and local guest records are implemented. Configured private cloud behavior still needs live isolation and restart evidence.",
+      "evidence": [
+        "mobile/lib/features/wardrobe.dart",
+        "mobile/test/widget_test.dart",
+        "backend/tests/test_api.py"
+      ]
+    },
+    {
+      "id": "studio",
+      "name": "Outfit Studio",
+      "aliases": [
+        "Outfit Studio",
+        "FITORA Studio",
+        "Studio"
+      ],
+      "status": "partially implemented",
+      "scope": "Working 2D drag/resize/rotate/layers, undo/redo, autosave and PNG. Cloud continuity and genuine 3D/physical fit are separate unfinished requirements.",
+      "evidence": [
+        "mobile/test/studio_test.dart",
+        "mobile/lib/features/studio.dart"
+      ]
+    },
+    {
+      "id": "roulette",
+      "name": "Fashion Roulette",
+      "aliases": [
+        "Fashion Roulette",
+        "Outfit Roulette"
+      ],
+      "status": "locally verified",
+      "scope": "Deterministic combinations from actual loaded inventory, garment locks and guarded Studio handoff; no AI inference or invented ownership.",
+      "evidence": [
+        "mobile/test/creative_test.dart",
+        "mobile/test/availability_test.dart"
+      ]
+    },
+    {
+      "id": "remix",
+      "name": "Style Remix",
+      "aliases": [
+        "Style Remix"
+      ],
+      "status": "locally verified",
+      "scope": "Existing rule-based inventory experiments and saved-look remix controls; excludes public forks, collaboration and AI-generated clothing.",
+      "evidence": [
+        "mobile/test/creative_test.dart",
+        "mobile/lib/features/creative_lab.dart"
+      ]
+    },
+    {
+      "id": "fusion",
+      "name": "Aesthetic Fusion",
+      "aliases": [
+        "Aesthetic Fusion"
+      ],
+      "status": "locally verified",
+      "scope": "Named local combinations of two or three existing aesthetics and lab handoff; not generated artwork.",
+      "evidence": [
+        "mobile/test/creative_test.dart"
+      ]
+    },
+    {
+      "id": "garment_creator",
+      "name": "Garment Creator",
+      "aliases": [
+        "Garment Creator",
+        "FITORA Atelier"
+      ],
+      "status": "partially implemented",
+      "scope": "Four original editable 2D templates, visible print/shape/color/lettering, versions and PNG; not manufacturing CAD or simulated materials.",
+      "evidence": [
+        "mobile/test/atelier_test.dart",
+        "mobile/lib/features/garment_creator.dart"
+      ]
+    },
+    {
+      "id": "moodboards",
+      "name": "Moodboards",
+      "aliases": [
+        "Moodboards",
+        "Moodboard creation"
+      ],
+      "status": "partially implemented",
+      "scope": "Existing editable wardrobe/editorial references, notes and palettes; no shared boards or public publishing/cloud verification.",
+      "evidence": [
+        "mobile/lib/features/moodboards.dart",
+        "mobile/test/creative_test.dart"
+      ]
+    },
+    {
+      "id": "dna",
+      "name": "Fashion DNA",
+      "aliases": [
+        "Fashion DNA"
+      ],
+      "status": "locally verified",
+      "scope": "Explainable explicit preferences and wardrobe composition, manual snapshots and PNG cards; no inferred personality or physical scoring.",
+      "evidence": [
+        "mobile/test/intelligence_test.dart"
+      ]
+    },
+    {
+      "id": "planner",
+      "name": "Planner and packing",
+      "aliases": [
+        "Planner and packing tools",
+        "Planner and packing",
+        "Outfit planner"
+      ],
+      "status": "partially implemented",
+      "scope": "Existing outfit dates, saved-look selection and combined packing from recorded data. No calendar authorization, live weather or verified cross-device sync.",
+      "evidence": [
+        "mobile/test/lifestyle_test.dart",
+        "mobile/lib/features/planner.dart"
+      ]
+    },
+    {
+      "id": "analytics",
+      "name": "Wardrobe analytics",
+      "aliases": [
+        "Wardrobe analytics",
+        "Wardrobe insights"
+      ],
+      "status": "locally verified",
+      "scope": "Explicit distinct-day wear records, utilization and cost per wear from entered prices; no inferred usage or environmental impact.",
+      "evidence": [
+        "mobile/test/lifestyle_test.dart"
+      ]
+    },
+    {
+      "id": "wrapped",
+      "name": "Fashion Wrapped",
+      "aliases": [
+        "Fashion Wrapped"
+      ],
+      "status": "locally verified",
+      "scope": "Monthly/yearly local recaps derived from recorded wardrobe activities. No fabricated history or popularity scores.",
+      "evidence": [
+        "mobile/test/atelier_test.dart",
+        "mobile/lib/features/everyday.dart"
+      ]
+    },
+    {
+      "id": "trend_radar",
+      "name": "Trend Radar",
+      "aliases": [
+        "Trend Radar"
+      ],
+      "status": "partially implemented",
+      "scope": "Existing dated research notes, inspectable source links and wardrobe experiments. Not a live forecasting feed; source freshness requires independent editorial review.",
+      "evidence": [
+        "mobile/test/lifestyle_test.dart",
+        "docs/TRENDS_2026_2027.md"
+      ]
+    },
+    {
+      "id": "login",
+      "name": "Authentication interface",
+      "aliases": [
+        "Login interface",
+        "Secure authentication",
+        "Authentication"
+      ],
+      "status": "partially implemented",
+      "scope": "Real configured Supabase interface and guest separation; live recovery, SMTP, session and two-account authorization checks remain open.",
+      "evidence": [
+        "mobile/test/auth_test.dart",
+        "docs/PRIVATE_SERVICE_VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "style_finder",
+      "name": "Find My Style",
+      "aliases": [
+        "Find My Style",
+        "Style Finder"
+      ],
+      "status": "locally verified",
+      "scope": "Existing five-stage explicit-choice exploration and transparent ranking; no AI inference or automatic personality assessment.",
+      "evidence": [
+        "mobile/test/style_finder_test.dart"
+      ]
     }
   ],
   "requirements": [
@@ -859,86 +1051,6 @@
           "section": "9.2 Interactive 3D wardrobe",
           "kind": "bullet",
           "wording": "Interactive doors."
-        }
-      ]
-    },
-    {
-      "id": "0147749922da",
-      "requirement": "Outfit Studio.",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
-      "sources": [
-        {
-          "file": "docs/EXPANSION_BRIEF.md",
-          "line": 1359,
-          "section": "25. Navigation and information architecture",
-          "kind": "bullet",
-          "wording": "Outfit Studio."
-        },
-        {
-          "file": "docs/EVOLUTION_BRIEF.md",
-          "line": 649,
-          "section": "12.7 Companion environments",
-          "kind": "bullet",
-          "wording": "Outfit Studio."
-        },
-        {
-          "file": "docs/EVOLUTION_BRIEF.md",
-          "line": 760,
-          "section": "Creative editing",
-          "kind": "bullet",
-          "wording": "Outfit Studio."
-        },
-        {
-          "file": "docs/ASCENSION_BRIEF.md",
-          "line": 936,
-          "section": "AI Fashion Copilot",
-          "kind": "bullet",
-          "wording": "Outfit Studio."
-        },
-        {
-          "file": "docs/ASCENSION_BRIEF.md",
-          "line": 1542,
-          "section": "13. ADVANCED ANIMATION AND INTERACTION ENGINE",
-          "kind": "bullet",
-          "wording": "Outfit Studio."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 76,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Outfit Studio."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 215,
-          "section": "2.3 Interactive mirror",
-          "kind": "bullet",
-          "wording": "Outfit Studio."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 477,
-          "section": "3.6 Contextual assistance",
-          "kind": "bullet",
-          "wording": "Outfit Studio."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 2115,
-          "section": "15. ADVANCED ANIMATION ENGINE",
-          "kind": "bullet",
-          "wording": "Outfit Studio."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 2580,
-          "section": "23. CLOUD SYNCHRONIZATION AND DATA RELIABILITY",
-          "kind": "bullet",
-          "wording": "Outfit Studio."
         }
       ]
     },
@@ -3726,6 +3838,60 @@
       ]
     },
     {
+      "id": "0639260b3e9e",
+      "requirement": "Wardrobe analytics",
+      "family": "analytics",
+      "status": "locally verified",
+      "scope": "Explicit distinct-day wear records, utilization and cost per wear from entered prices; no inferred usage or environmental impact.",
+      "evidence": [
+        "mobile/test/lifestyle_test.dart"
+      ],
+      "sources": [
+        {
+          "file": "docs/EXPANSION_BRIEF.md",
+          "line": 65,
+          "section": "2. Existing project preservation",
+          "kind": "bullet",
+          "wording": "Wardrobe insights."
+        },
+        {
+          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
+          "line": 44,
+          "section": "1. EXISTING APPLICATION AUDIT",
+          "kind": "bullet",
+          "wording": "Wardrobe analytics."
+        },
+        {
+          "file": "docs/NEXT_GEN_BRIEF.md",
+          "line": 65,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Wardrobe analytics."
+        },
+        {
+          "file": "docs/EVOLUTION_BRIEF.md",
+          "line": 62,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Wardrobe analytics."
+        },
+        {
+          "file": "docs/ASCENSION_BRIEF.md",
+          "line": 72,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Wardrobe analytics."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 89,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Wardrobe analytics."
+        }
+      ]
+    },
+    {
       "id": "064a59afffd0",
       "requirement": "Use feature flags for experimental or blocked integrations.",
       "family": null,
@@ -5435,23 +5601,6 @@
           "section": "8. OUTFIT BLUEPRINT",
           "kind": "bullet",
           "wording": "Technical fashion sheet."
-        }
-      ]
-    },
-    {
-      "id": "09ace2913fb5",
-      "requirement": "5. FITORA ATELIER — FABRIC LAB",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
-      "sources": [
-        {
-          "file": "docs/NEXT_GEN_BRIEF.md",
-          "line": 250,
-          "section": "5. FITORA ATELIER — FABRIC LAB",
-          "kind": "heading",
-          "wording": "5. FITORA ATELIER — FABRIC LAB"
         }
       ]
     },
@@ -14017,58 +14166,6 @@
           "section": "Spatial interface design",
           "kind": "bullet",
           "wording": "Layered visual surfaces."
-        }
-      ]
-    },
-    {
-      "id": "199684961233",
-      "requirement": "Secure authentication.",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
-      "sources": [
-        {
-          "file": "docs/EXPANSION_BRIEF.md",
-          "line": 1513,
-          "section": "28. Database, privacy and security",
-          "kind": "bullet",
-          "wording": "Secure authentication."
-        },
-        {
-          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
-          "line": 1186,
-          "section": "15. SOCIAL SAFETY, PRIVACY AND CYBERSECURITY",
-          "kind": "bullet",
-          "wording": "Secure authentication."
-        },
-        {
-          "file": "docs/NEXT_GEN_BRIEF.md",
-          "line": 1478,
-          "section": "20. SECURITY, PRIVACY AND SOCIAL SAFETY",
-          "kind": "bullet",
-          "wording": "Secure authentication."
-        },
-        {
-          "file": "docs/EVOLUTION_BRIEF.md",
-          "line": 1911,
-          "section": "28. SECURITY, PRIVACY AND SOCIAL SAFETY",
-          "kind": "bullet",
-          "wording": "Secure authentication."
-        },
-        {
-          "file": "docs/ASCENSION_BRIEF.md",
-          "line": 2050,
-          "section": "22. SECURITY, PRIVACY AND SOCIAL SAFETY",
-          "kind": "bullet",
-          "wording": "Secure authentication."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 2490,
-          "section": "21. SECURITY, PRIVACY AND COMMUNITY SAFETY",
-          "kind": "bullet",
-          "wording": "Secure authentication."
         }
       ]
     },
@@ -32718,37 +32815,6 @@
       ]
     },
     {
-      "id": "3cdacdf4b641",
-      "requirement": "FITORA Studio — Outfit creation.",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
-      "sources": [
-        {
-          "file": "docs/EVOLUTION_BRIEF.md",
-          "line": 1670,
-          "section": "23. FITORA UNIFIED CREATIVE ECOSYSTEM",
-          "kind": "bullet",
-          "wording": "FITORA Studio — Outfit creation."
-        },
-        {
-          "file": "docs/ASCENSION_BRIEF.md",
-          "line": 1633,
-          "section": "15. UNIFIED FITORA ECOSYSTEM",
-          "kind": "bullet",
-          "wording": "FITORA Studio — Outfit creation."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 1980,
-          "section": "13. COMPLETE FITORA ECOSYSTEM",
-          "kind": "bullet",
-          "wording": "FITORA Studio — Outfit creation."
-        }
-      ]
-    },
-    {
       "id": "3ce418c3ea4b",
       "requirement": "Exportable templates.",
       "family": null,
@@ -36757,58 +36823,6 @@
       ]
     },
     {
-      "id": "43e817a1b0fd",
-      "requirement": "Aesthetic Fusion.",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
-      "sources": [
-        {
-          "file": "docs/EXPANSION_BRIEF.md",
-          "line": 60,
-          "section": "2. Existing project preservation",
-          "kind": "bullet",
-          "wording": "Aesthetic Fusion."
-        },
-        {
-          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
-          "line": 38,
-          "section": "1. EXISTING APPLICATION AUDIT",
-          "kind": "bullet",
-          "wording": "Aesthetic Fusion."
-        },
-        {
-          "file": "docs/NEXT_GEN_BRIEF.md",
-          "line": 58,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Aesthetic Fusion."
-        },
-        {
-          "file": "docs/EVOLUTION_BRIEF.md",
-          "line": 55,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Aesthetic Fusion."
-        },
-        {
-          "file": "docs/ASCENSION_BRIEF.md",
-          "line": 65,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Aesthetic Fusion."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 79,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Aesthetic Fusion."
-        }
-      ]
-    },
-    {
       "id": "4422d8b7ca4f",
       "requirement": "Personal achievements.",
       "family": null,
@@ -37511,6 +37525,68 @@
           "section": "12. Virtual Fashion Runway",
           "kind": "bullet",
           "wording": "Control lighting."
+        }
+      ]
+    },
+    {
+      "id": "45d0971e8f4f",
+      "requirement": "Trend Radar",
+      "family": "trend_radar",
+      "status": "partially implemented",
+      "scope": "Existing dated research notes, inspectable source links and wardrobe experiments. Not a live forecasting feed; source freshness requires independent editorial review.",
+      "evidence": [
+        "mobile/test/lifestyle_test.dart",
+        "docs/TRENDS_2026_2027.md"
+      ],
+      "sources": [
+        {
+          "file": "docs/EXPANSION_BRIEF.md",
+          "line": 68,
+          "section": "2. Existing project preservation",
+          "kind": "bullet",
+          "wording": "Trend Radar."
+        },
+        {
+          "file": "docs/EXPANSION_BRIEF.md",
+          "line": 1329,
+          "section": "24. Intelligent home dashboard",
+          "kind": "bullet",
+          "wording": "Trend Radar."
+        },
+        {
+          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
+          "line": 45,
+          "section": "1. EXISTING APPLICATION AUDIT",
+          "kind": "bullet",
+          "wording": "Trend Radar."
+        },
+        {
+          "file": "docs/NEXT_GEN_BRIEF.md",
+          "line": 66,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Trend Radar."
+        },
+        {
+          "file": "docs/EVOLUTION_BRIEF.md",
+          "line": 63,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Trend Radar."
+        },
+        {
+          "file": "docs/ASCENSION_BRIEF.md",
+          "line": 73,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Trend Radar."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 90,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Trend Radar."
         }
       ]
     },
@@ -40353,23 +40429,6 @@
       ]
     },
     {
-      "id": "4b5c1774ff8c",
-      "requirement": "Planner and packing tools.",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
-      "sources": [
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 88,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Planner and packing tools."
-        }
-      ]
-    },
-    {
       "id": "4b78f0199d6e",
       "requirement": "6.10 Fashion Clubs",
       "family": null,
@@ -41219,6 +41278,60 @@
           "section": "2.5 Memory wall",
           "kind": "bullet",
           "wording": "Style milestones."
+        }
+      ]
+    },
+    {
+      "id": "4d17a8ba5e4e",
+      "requirement": "Aesthetic Fusion",
+      "family": "fusion",
+      "status": "locally verified",
+      "scope": "Named local combinations of two or three existing aesthetics and lab handoff; not generated artwork.",
+      "evidence": [
+        "mobile/test/creative_test.dart"
+      ],
+      "sources": [
+        {
+          "file": "docs/EXPANSION_BRIEF.md",
+          "line": 60,
+          "section": "2. Existing project preservation",
+          "kind": "bullet",
+          "wording": "Aesthetic Fusion."
+        },
+        {
+          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
+          "line": 38,
+          "section": "1. EXISTING APPLICATION AUDIT",
+          "kind": "bullet",
+          "wording": "Aesthetic Fusion."
+        },
+        {
+          "file": "docs/NEXT_GEN_BRIEF.md",
+          "line": 58,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Aesthetic Fusion."
+        },
+        {
+          "file": "docs/EVOLUTION_BRIEF.md",
+          "line": 55,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Aesthetic Fusion."
+        },
+        {
+          "file": "docs/ASCENSION_BRIEF.md",
+          "line": 65,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Aesthetic Fusion."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 79,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Aesthetic Fusion."
         }
       ]
     },
@@ -48287,6 +48400,68 @@
       ]
     },
     {
+      "id": "5af72acc9171",
+      "requirement": "Authentication interface",
+      "family": "login",
+      "status": "partially implemented",
+      "scope": "Real configured Supabase interface and guest separation; live recovery, SMTP, session and two-account authorization checks remain open.",
+      "evidence": [
+        "mobile/test/auth_test.dart",
+        "docs/PRIVATE_SERVICE_VERIFICATION.md"
+      ],
+      "sources": [
+        {
+          "file": "docs/EXPANSION_BRIEF.md",
+          "line": 1513,
+          "section": "28. Database, privacy and security",
+          "kind": "bullet",
+          "wording": "Secure authentication."
+        },
+        {
+          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
+          "line": 1186,
+          "section": "15. SOCIAL SAFETY, PRIVACY AND CYBERSECURITY",
+          "kind": "bullet",
+          "wording": "Secure authentication."
+        },
+        {
+          "file": "docs/NEXT_GEN_BRIEF.md",
+          "line": 1478,
+          "section": "20. SECURITY, PRIVACY AND SOCIAL SAFETY",
+          "kind": "bullet",
+          "wording": "Secure authentication."
+        },
+        {
+          "file": "docs/EVOLUTION_BRIEF.md",
+          "line": 1911,
+          "section": "28. SECURITY, PRIVACY AND SOCIAL SAFETY",
+          "kind": "bullet",
+          "wording": "Secure authentication."
+        },
+        {
+          "file": "docs/ASCENSION_BRIEF.md",
+          "line": 2050,
+          "section": "22. SECURITY, PRIVACY AND SOCIAL SAFETY",
+          "kind": "bullet",
+          "wording": "Secure authentication."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 1941,
+          "section": "12.13 Developer SDK",
+          "kind": "bullet",
+          "wording": "Authentication."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 2490,
+          "section": "21. SECURITY, PRIVACY AND COMMUNITY SAFETY",
+          "kind": "bullet",
+          "wording": "Secure authentication."
+        }
+      ]
+    },
+    {
       "id": "5b02baaa7fda",
       "requirement": "Request validation.",
       "family": null,
@@ -50658,58 +50833,6 @@
           "section": "FINAL PRODUCT VISION",
           "kind": "bullet",
           "wording": "Experiment with virtual try-on."
-        }
-      ]
-    },
-    {
-      "id": "60207c4a5ffc",
-      "requirement": "Style Remix.",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
-      "sources": [
-        {
-          "file": "docs/EXPANSION_BRIEF.md",
-          "line": 59,
-          "section": "2. Existing project preservation",
-          "kind": "bullet",
-          "wording": "Style Remix."
-        },
-        {
-          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
-          "line": 37,
-          "section": "1. EXISTING APPLICATION AUDIT",
-          "kind": "bullet",
-          "wording": "Style Remix."
-        },
-        {
-          "file": "docs/NEXT_GEN_BRIEF.md",
-          "line": 57,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Style Remix."
-        },
-        {
-          "file": "docs/EVOLUTION_BRIEF.md",
-          "line": 54,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Style Remix."
-        },
-        {
-          "file": "docs/ASCENSION_BRIEF.md",
-          "line": 64,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Style Remix."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 78,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Style Remix."
         }
       ]
     },
@@ -53670,23 +53793,6 @@
       ]
     },
     {
-      "id": "668a931846d8",
-      "requirement": "Wardrobe insights.",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
-      "sources": [
-        {
-          "file": "docs/EXPANSION_BRIEF.md",
-          "line": 65,
-          "section": "2. Existing project preservation",
-          "kind": "bullet",
-          "wording": "Wardrobe insights."
-        }
-      ]
-    },
-    {
       "id": "668b585b5fdb",
       "requirement": "Resolution selection.",
       "family": null,
@@ -54780,149 +54886,6 @@
           "section": "19. PREMIUM AESTHETIC EVOLUTION",
           "kind": "paragraph",
           "wording": "Do not settle for the first generated interface."
-        }
-      ]
-    },
-    {
-      "id": "686a03408867",
-      "requirement": "Moodboards.",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
-      "sources": [
-        {
-          "file": "docs/EXPANSION_BRIEF.md",
-          "line": 61,
-          "section": "2. Existing project preservation",
-          "kind": "bullet",
-          "wording": "Moodboards."
-        },
-        {
-          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
-          "line": 39,
-          "section": "1. EXISTING APPLICATION AUDIT",
-          "kind": "bullet",
-          "wording": "Moodboards."
-        },
-        {
-          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
-          "line": 154,
-          "section": "3.1 Personalized fashion feed",
-          "kind": "bullet",
-          "wording": "Moodboards."
-        },
-        {
-          "file": "docs/NEXT_GEN_BRIEF.md",
-          "line": 59,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Moodboards."
-        },
-        {
-          "file": "docs/NEXT_GEN_BRIEF.md",
-          "line": 152,
-          "section": "3. FITORA MAGAZINE",
-          "kind": "bullet",
-          "wording": "Moodboards."
-        },
-        {
-          "file": "docs/EVOLUTION_BRIEF.md",
-          "line": 56,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Moodboards."
-        },
-        {
-          "file": "docs/EVOLUTION_BRIEF.md",
-          "line": 320,
-          "section": "7. WARDROBE TIME CAPSULE",
-          "kind": "bullet",
-          "wording": "Moodboards."
-        },
-        {
-          "file": "docs/EVOLUTION_BRIEF.md",
-          "line": 1127,
-          "section": "Fashion Portfolio",
-          "kind": "bullet",
-          "wording": "Moodboards."
-        },
-        {
-          "file": "docs/EVOLUTION_BRIEF.md",
-          "line": 1227,
-          "section": "Collaboration Hub",
-          "kind": "bullet",
-          "wording": "Moodboards."
-        },
-        {
-          "file": "docs/ASCENSION_BRIEF.md",
-          "line": 66,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Moodboards."
-        },
-        {
-          "file": "docs/ASCENSION_BRIEF.md",
-          "line": 224,
-          "section": "2.6 Style Constellation",
-          "kind": "bullet",
-          "wording": "Moodboards."
-        },
-        {
-          "file": "docs/ASCENSION_BRIEF.md",
-          "line": 995,
-          "section": "AI Fashion Search Engine",
-          "kind": "bullet",
-          "wording": "Moodboards."
-        },
-        {
-          "file": "docs/ASCENSION_BRIEF.md",
-          "line": 2157,
-          "section": "24. CLOUD SYNCHRONIZATION AND DATA RELIABILITY",
-          "kind": "bullet",
-          "wording": "Moodboards."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 81,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Moodboards."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 278,
-          "section": "2.7 Creative desk",
-          "kind": "bullet",
-          "wording": "Moodboards."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 534,
-          "section": "3.10 Interactive activities",
-          "kind": "bullet",
-          "wording": "Moodboards."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 825,
-          "section": "6.2 Fashion Time Capsule",
-          "kind": "bullet",
-          "wording": "Moodboards."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 1907,
-          "section": "12.10 Offline workspace",
-          "kind": "bullet",
-          "wording": "Moodboards."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 2584,
-          "section": "23. CLOUD SYNCHRONIZATION AND DATA RELIABILITY",
-          "kind": "bullet",
-          "wording": "Moodboards."
         }
       ]
     },
@@ -66187,79 +66150,6 @@
       ]
     },
     {
-      "id": "7d4b47cf84bb",
-      "requirement": "Wardrobe.",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
-      "sources": [
-        {
-          "file": "docs/EXPANSION_BRIEF.md",
-          "line": 1236,
-          "section": "22. Premium visual design overhaul",
-          "kind": "bullet",
-          "wording": "Wardrobe."
-        },
-        {
-          "file": "docs/EXPANSION_BRIEF.md",
-          "line": 1354,
-          "section": "25. Navigation and information architecture",
-          "kind": "bullet",
-          "wording": "Wardrobe."
-        },
-        {
-          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
-          "line": 1058,
-          "section": "11.4 Navigation redesign",
-          "kind": "bullet",
-          "wording": "Wardrobe."
-        },
-        {
-          "file": "docs/NEXT_GEN_BRIEF.md",
-          "line": 1257,
-          "section": "15. NEXT-LEVEL UI/UX AND ANIMATION DESIGN",
-          "kind": "bullet",
-          "wording": "Wardrobe."
-        },
-        {
-          "file": "docs/EVOLUTION_BRIEF.md",
-          "line": 759,
-          "section": "Creative editing",
-          "kind": "bullet",
-          "wording": "Wardrobe."
-        },
-        {
-          "file": "docs/ASCENSION_BRIEF.md",
-          "line": 1540,
-          "section": "13. ADVANCED ANIMATION AND INTERACTION ENGINE",
-          "kind": "bullet",
-          "wording": "Wardrobe."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 476,
-          "section": "3.6 Contextual assistance",
-          "kind": "bullet",
-          "wording": "Wardrobe."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 2113,
-          "section": "15. ADVANCED ANIMATION ENGINE",
-          "kind": "bullet",
-          "wording": "Wardrobe."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 2576,
-          "section": "23. CLOUD SYNCHRONIZATION AND DATA RELIABILITY",
-          "kind": "bullet",
-          "wording": "Wardrobe."
-        }
-      ]
-    },
-    {
       "id": "7d60a98d6c25",
       "requirement": "Iteratively improve visual quality through actual screenshot inspection.",
       "family": null,
@@ -69572,6 +69462,152 @@
           "section": "32. NON-NEGOTIABLE PRODUCT PRIORITIES",
           "kind": "paragraph",
           "wording": "Treat every category below as a 100/100 target priority:"
+        }
+      ]
+    },
+    {
+      "id": "84734ef97965",
+      "requirement": "Moodboards",
+      "family": "moodboards",
+      "status": "partially implemented",
+      "scope": "Existing editable wardrobe/editorial references, notes and palettes; no shared boards or public publishing/cloud verification.",
+      "evidence": [
+        "mobile/lib/features/moodboards.dart",
+        "mobile/test/creative_test.dart"
+      ],
+      "sources": [
+        {
+          "file": "docs/EXPANSION_BRIEF.md",
+          "line": 61,
+          "section": "2. Existing project preservation",
+          "kind": "bullet",
+          "wording": "Moodboards."
+        },
+        {
+          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
+          "line": 39,
+          "section": "1. EXISTING APPLICATION AUDIT",
+          "kind": "bullet",
+          "wording": "Moodboards."
+        },
+        {
+          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
+          "line": 154,
+          "section": "3.1 Personalized fashion feed",
+          "kind": "bullet",
+          "wording": "Moodboards."
+        },
+        {
+          "file": "docs/NEXT_GEN_BRIEF.md",
+          "line": 59,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Moodboards."
+        },
+        {
+          "file": "docs/NEXT_GEN_BRIEF.md",
+          "line": 152,
+          "section": "3. FITORA MAGAZINE",
+          "kind": "bullet",
+          "wording": "Moodboards."
+        },
+        {
+          "file": "docs/EVOLUTION_BRIEF.md",
+          "line": 56,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Moodboards."
+        },
+        {
+          "file": "docs/EVOLUTION_BRIEF.md",
+          "line": 320,
+          "section": "7. WARDROBE TIME CAPSULE",
+          "kind": "bullet",
+          "wording": "Moodboards."
+        },
+        {
+          "file": "docs/EVOLUTION_BRIEF.md",
+          "line": 1127,
+          "section": "Fashion Portfolio",
+          "kind": "bullet",
+          "wording": "Moodboards."
+        },
+        {
+          "file": "docs/EVOLUTION_BRIEF.md",
+          "line": 1227,
+          "section": "Collaboration Hub",
+          "kind": "bullet",
+          "wording": "Moodboards."
+        },
+        {
+          "file": "docs/ASCENSION_BRIEF.md",
+          "line": 66,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Moodboards."
+        },
+        {
+          "file": "docs/ASCENSION_BRIEF.md",
+          "line": 224,
+          "section": "2.6 Style Constellation",
+          "kind": "bullet",
+          "wording": "Moodboards."
+        },
+        {
+          "file": "docs/ASCENSION_BRIEF.md",
+          "line": 995,
+          "section": "AI Fashion Search Engine",
+          "kind": "bullet",
+          "wording": "Moodboards."
+        },
+        {
+          "file": "docs/ASCENSION_BRIEF.md",
+          "line": 2157,
+          "section": "24. CLOUD SYNCHRONIZATION AND DATA RELIABILITY",
+          "kind": "bullet",
+          "wording": "Moodboards."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 81,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Moodboards."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 278,
+          "section": "2.7 Creative desk",
+          "kind": "bullet",
+          "wording": "Moodboards."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 534,
+          "section": "3.10 Interactive activities",
+          "kind": "bullet",
+          "wording": "Moodboards."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 825,
+          "section": "6.2 Fashion Time Capsule",
+          "kind": "bullet",
+          "wording": "Moodboards."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 1907,
+          "section": "12.10 Offline workspace",
+          "kind": "bullet",
+          "wording": "Moodboards."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 2584,
+          "section": "23. CLOUD SYNCHRONIZATION AND DATA RELIABILITY",
+          "kind": "bullet",
+          "wording": "Moodboards."
         }
       ]
     },
@@ -73346,23 +73382,6 @@
           "section": "14. FASHION MARKETPLACE AND CREATOR ECONOMY",
           "kind": "paragraph",
           "wording": "Potential features:"
-        }
-      ]
-    },
-    {
-      "id": "8c6940f3742d",
-      "requirement": "FITORA Atelier",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
-      "sources": [
-        {
-          "file": "docs/NEXT_GEN_BRIEF.md",
-          "line": 99,
-          "section": "FITORA Atelier",
-          "kind": "heading",
-          "wording": "FITORA Atelier"
         }
       ]
     },
@@ -77149,23 +77168,6 @@
       ]
     },
     {
-      "id": "93c7af80961f",
-      "requirement": "18. Fashion Wrapped",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
-      "sources": [
-        {
-          "file": "docs/EXPANSION_BRIEF.md",
-          "line": 1017,
-          "section": "18. Fashion Wrapped",
-          "kind": "heading",
-          "wording": "18. Fashion Wrapped"
-        }
-      ]
-    },
-    {
       "id": "93c818db0405",
       "requirement": "Do not stop after creating documentation or mockups.",
       "family": null,
@@ -80257,6 +80259,75 @@
       ]
     },
     {
+      "id": "9a4c3acb8d64",
+      "requirement": "Fashion Wrapped",
+      "family": "wrapped",
+      "status": "locally verified",
+      "scope": "Monthly/yearly local recaps derived from recorded wardrobe activities. No fabricated history or popularity scores.",
+      "evidence": [
+        "mobile/test/atelier_test.dart",
+        "mobile/lib/features/everyday.dart"
+      ],
+      "sources": [
+        {
+          "file": "docs/EXPANSION_BRIEF.md",
+          "line": 1017,
+          "section": "18. Fashion Wrapped",
+          "kind": "heading",
+          "wording": "18. Fashion Wrapped"
+        },
+        {
+          "file": "docs/EXPANSION_BRIEF.md",
+          "line": 1645,
+          "section": "Phase 2 — FITORA Creative",
+          "kind": "bullet",
+          "wording": "Fashion Wrapped."
+        },
+        {
+          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
+          "line": 47,
+          "section": "1. EXISTING APPLICATION AUDIT",
+          "kind": "bullet",
+          "wording": "Fashion Wrapped."
+        },
+        {
+          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
+          "line": 865,
+          "section": "Fashion Wrapped",
+          "kind": "heading",
+          "wording": "Fashion Wrapped"
+        },
+        {
+          "file": "docs/NEXT_GEN_BRIEF.md",
+          "line": 63,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Fashion Wrapped."
+        },
+        {
+          "file": "docs/EVOLUTION_BRIEF.md",
+          "line": 60,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Fashion Wrapped."
+        },
+        {
+          "file": "docs/ASCENSION_BRIEF.md",
+          "line": 70,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Fashion Wrapped."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 87,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Fashion Wrapped."
+        }
+      ]
+    },
+    {
       "id": "9a4ceafb972a",
       "requirement": "Accurate lip synchronization where supported.",
       "family": null,
@@ -81222,65 +81293,6 @@
           "section": "11. Cinematic Fashion Photography Studio",
           "kind": "bullet",
           "wording": "Depth-of-field simulation."
-        }
-      ]
-    },
-    {
-      "id": "9c0ce44cbf96",
-      "requirement": "Trend Radar.",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
-      "sources": [
-        {
-          "file": "docs/EXPANSION_BRIEF.md",
-          "line": 68,
-          "section": "2. Existing project preservation",
-          "kind": "bullet",
-          "wording": "Trend Radar."
-        },
-        {
-          "file": "docs/EXPANSION_BRIEF.md",
-          "line": 1329,
-          "section": "24. Intelligent home dashboard",
-          "kind": "bullet",
-          "wording": "Trend Radar."
-        },
-        {
-          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
-          "line": 45,
-          "section": "1. EXISTING APPLICATION AUDIT",
-          "kind": "bullet",
-          "wording": "Trend Radar."
-        },
-        {
-          "file": "docs/NEXT_GEN_BRIEF.md",
-          "line": 66,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Trend Radar."
-        },
-        {
-          "file": "docs/EVOLUTION_BRIEF.md",
-          "line": 63,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Trend Radar."
-        },
-        {
-          "file": "docs/ASCENSION_BRIEF.md",
-          "line": 73,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Trend Radar."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 90,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Trend Radar."
         }
       ]
     },
@@ -83442,37 +83454,6 @@
           "section": "FINAL PRODUCT VISION",
           "kind": "bullet",
           "wording": "The visual sophistication of luxury fashion magazines."
-        }
-      ]
-    },
-    {
-      "id": "9fe66d9911a0",
-      "requirement": "FITORA Atelier — Garment design.",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
-      "sources": [
-        {
-          "file": "docs/EVOLUTION_BRIEF.md",
-          "line": 1671,
-          "section": "23. FITORA UNIFIED CREATIVE ECOSYSTEM",
-          "kind": "bullet",
-          "wording": "FITORA Atelier — Garment design."
-        },
-        {
-          "file": "docs/ASCENSION_BRIEF.md",
-          "line": 1634,
-          "section": "15. UNIFIED FITORA ECOSYSTEM",
-          "kind": "bullet",
-          "wording": "FITORA Atelier — Garment design."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 1981,
-          "section": "13. COMPLETE FITORA ECOSYSTEM",
-          "kind": "bullet",
-          "wording": "FITORA Atelier — Garment design."
         }
       ]
     },
@@ -91024,6 +91005,61 @@
       ]
     },
     {
+      "id": "adbbd033efc6",
+      "requirement": "Planner and packing",
+      "family": "planner",
+      "status": "partially implemented",
+      "scope": "Existing outfit dates, saved-look selection and combined packing from recorded data. No calendar authorization, live weather or verified cross-device sync.",
+      "evidence": [
+        "mobile/test/lifestyle_test.dart",
+        "mobile/lib/features/planner.dart"
+      ],
+      "sources": [
+        {
+          "file": "docs/EXPANSION_BRIEF.md",
+          "line": 63,
+          "section": "2. Existing project preservation",
+          "kind": "bullet",
+          "wording": "Outfit Planner."
+        },
+        {
+          "file": "docs/NEXT_GEN_BRIEF.md",
+          "line": 64,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Outfit Planner."
+        },
+        {
+          "file": "docs/EVOLUTION_BRIEF.md",
+          "line": 61,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Outfit Planner."
+        },
+        {
+          "file": "docs/ASCENSION_BRIEF.md",
+          "line": 71,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Outfit Planner."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 88,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Planner and packing tools."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 1789,
+          "section": "12.1 Home screen widgets",
+          "kind": "bullet",
+          "wording": "Outfit planner."
+        }
+      ]
+    },
+    {
       "id": "add425674be2",
       "requirement": "Account for lighting and camera limitations.",
       "family": null,
@@ -91378,6 +91414,124 @@
       ]
     },
     {
+      "id": "ae824c80238d",
+      "requirement": "Outfit Studio",
+      "family": "studio",
+      "status": "partially implemented",
+      "scope": "Working 2D drag/resize/rotate/layers, undo/redo, autosave and PNG. Cloud continuity and genuine 3D/physical fit are separate unfinished requirements.",
+      "evidence": [
+        "mobile/test/studio_test.dart",
+        "mobile/lib/features/studio.dart"
+      ],
+      "sources": [
+        {
+          "file": "docs/EXPANSION_BRIEF.md",
+          "line": 1359,
+          "section": "25. Navigation and information architecture",
+          "kind": "bullet",
+          "wording": "Outfit Studio."
+        },
+        {
+          "file": "docs/NEXT_GEN_BRIEF.md",
+          "line": 95,
+          "section": "FITORA Studio",
+          "kind": "heading",
+          "wording": "FITORA Studio"
+        },
+        {
+          "file": "docs/NEXT_GEN_BRIEF.md",
+          "line": 1258,
+          "section": "15. NEXT-LEVEL UI/UX AND ANIMATION DESIGN",
+          "kind": "bullet",
+          "wording": "Studio."
+        },
+        {
+          "file": "docs/EVOLUTION_BRIEF.md",
+          "line": 649,
+          "section": "12.7 Companion environments",
+          "kind": "bullet",
+          "wording": "Outfit Studio."
+        },
+        {
+          "file": "docs/EVOLUTION_BRIEF.md",
+          "line": 760,
+          "section": "Creative editing",
+          "kind": "bullet",
+          "wording": "Outfit Studio."
+        },
+        {
+          "file": "docs/EVOLUTION_BRIEF.md",
+          "line": 1670,
+          "section": "23. FITORA UNIFIED CREATIVE ECOSYSTEM",
+          "kind": "bullet",
+          "wording": "FITORA Studio — Outfit creation."
+        },
+        {
+          "file": "docs/ASCENSION_BRIEF.md",
+          "line": 936,
+          "section": "AI Fashion Copilot",
+          "kind": "bullet",
+          "wording": "Outfit Studio."
+        },
+        {
+          "file": "docs/ASCENSION_BRIEF.md",
+          "line": 1542,
+          "section": "13. ADVANCED ANIMATION AND INTERACTION ENGINE",
+          "kind": "bullet",
+          "wording": "Outfit Studio."
+        },
+        {
+          "file": "docs/ASCENSION_BRIEF.md",
+          "line": 1633,
+          "section": "15. UNIFIED FITORA ECOSYSTEM",
+          "kind": "bullet",
+          "wording": "FITORA Studio — Outfit creation."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 76,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Outfit Studio."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 215,
+          "section": "2.3 Interactive mirror",
+          "kind": "bullet",
+          "wording": "Outfit Studio."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 477,
+          "section": "3.6 Contextual assistance",
+          "kind": "bullet",
+          "wording": "Outfit Studio."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 1980,
+          "section": "13. COMPLETE FITORA ECOSYSTEM",
+          "kind": "bullet",
+          "wording": "FITORA Studio — Outfit creation."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 2115,
+          "section": "15. ADVANCED ANIMATION ENGINE",
+          "kind": "bullet",
+          "wording": "Outfit Studio."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 2580,
+          "section": "23. CLOUD SYNCHRONIZATION AND DATA RELIABILITY",
+          "kind": "bullet",
+          "wording": "Outfit Studio."
+        }
+      ]
+    },
+    {
       "id": "ae85ab914b74",
       "requirement": "Compare outfit variations.",
       "family": null,
@@ -91723,6 +91877,125 @@
           "section": "16. INTELLIGENT NAVIGATION AND FEATURE DISCOVERY",
           "kind": "bullet",
           "wording": "Cozy Lifestyle."
+        }
+      ]
+    },
+    {
+      "id": "af7434268619",
+      "requirement": "Wardrobe management",
+      "family": "wardrobe",
+      "status": "partially implemented",
+      "scope": "Manual CRUD, archive, favorites, categories and local guest records are implemented. Configured private cloud behavior still needs live isolation and restart evidence.",
+      "evidence": [
+        "mobile/lib/features/wardrobe.dart",
+        "mobile/test/widget_test.dart",
+        "backend/tests/test_api.py"
+      ],
+      "sources": [
+        {
+          "file": "docs/EXPANSION_BRIEF.md",
+          "line": 1236,
+          "section": "22. Premium visual design overhaul",
+          "kind": "bullet",
+          "wording": "Wardrobe."
+        },
+        {
+          "file": "docs/EXPANSION_BRIEF.md",
+          "line": 1354,
+          "section": "25. Navigation and information architecture",
+          "kind": "bullet",
+          "wording": "Wardrobe."
+        },
+        {
+          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
+          "line": 35,
+          "section": "1. EXISTING APPLICATION AUDIT",
+          "kind": "bullet",
+          "wording": "Wardrobe management."
+        },
+        {
+          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
+          "line": 1058,
+          "section": "11.4 Navigation redesign",
+          "kind": "bullet",
+          "wording": "Wardrobe."
+        },
+        {
+          "file": "docs/NEXT_GEN_BRIEF.md",
+          "line": 54,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Wardrobe management."
+        },
+        {
+          "file": "docs/NEXT_GEN_BRIEF.md",
+          "line": 950,
+          "section": "12. FITORA ACADEMY",
+          "kind": "bullet",
+          "wording": "Wardrobe management."
+        },
+        {
+          "file": "docs/NEXT_GEN_BRIEF.md",
+          "line": 1257,
+          "section": "15. NEXT-LEVEL UI/UX AND ANIMATION DESIGN",
+          "kind": "bullet",
+          "wording": "Wardrobe."
+        },
+        {
+          "file": "docs/EVOLUTION_BRIEF.md",
+          "line": 52,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Wardrobe management."
+        },
+        {
+          "file": "docs/EVOLUTION_BRIEF.md",
+          "line": 759,
+          "section": "Creative editing",
+          "kind": "bullet",
+          "wording": "Wardrobe."
+        },
+        {
+          "file": "docs/ASCENSION_BRIEF.md",
+          "line": 60,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Wardrobe management."
+        },
+        {
+          "file": "docs/ASCENSION_BRIEF.md",
+          "line": 1540,
+          "section": "13. ADVANCED ANIMATION AND INTERACTION ENGINE",
+          "kind": "bullet",
+          "wording": "Wardrobe."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 75,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Wardrobe management."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 476,
+          "section": "3.6 Contextual assistance",
+          "kind": "bullet",
+          "wording": "Wardrobe."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 2113,
+          "section": "15. ADVANCED ANIMATION ENGINE",
+          "kind": "bullet",
+          "wording": "Wardrobe."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 2576,
+          "section": "23. CLOUD SYNCHRONIZATION AND DATA RELIABILITY",
+          "kind": "bullet",
+          "wording": "Wardrobe."
         }
       ]
     },
@@ -92430,23 +92703,6 @@
           "section": "19. PERFORMANCE OPTIMIZATION",
           "kind": "heading",
           "wording": "19. PERFORMANCE OPTIMIZATION"
-        }
-      ]
-    },
-    {
-      "id": "b0e48df80d9d",
-      "requirement": "5. Fashion DNA — Personal style identity",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
-      "sources": [
-        {
-          "file": "docs/EXPANSION_BRIEF.md",
-          "line": 264,
-          "section": "5. Fashion DNA — Personal style identity",
-          "kind": "heading",
-          "wording": "5. Fashion DNA — Personal style identity"
         }
       ]
     },
@@ -97257,23 +97513,6 @@
           "section": "7.1 Fashion Tycoon",
           "kind": "bullet",
           "wording": "Collection design."
-        }
-      ]
-    },
-    {
-      "id": "b9d906284539",
-      "requirement": "Authentication.",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
-      "sources": [
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 1941,
-          "section": "12.13 Developer SDK",
-          "kind": "bullet",
-          "wording": "Authentication."
         }
       ]
     },
@@ -102278,23 +102517,6 @@
       ]
     },
     {
-      "id": "c42fd6d3805a",
-      "requirement": "FITORA Studio",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
-      "sources": [
-        {
-          "file": "docs/NEXT_GEN_BRIEF.md",
-          "line": 95,
-          "section": "FITORA Studio",
-          "kind": "heading",
-          "wording": "FITORA Studio"
-        }
-      ]
-    },
-    {
       "id": "c4370fc3131c",
       "requirement": "Unity and C# where technically justified.",
       "family": null,
@@ -104512,58 +104734,6 @@
       ]
     },
     {
-      "id": "c8642fc72588",
-      "requirement": "Wardrobe management.",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
-      "sources": [
-        {
-          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
-          "line": 35,
-          "section": "1. EXISTING APPLICATION AUDIT",
-          "kind": "bullet",
-          "wording": "Wardrobe management."
-        },
-        {
-          "file": "docs/NEXT_GEN_BRIEF.md",
-          "line": 54,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Wardrobe management."
-        },
-        {
-          "file": "docs/NEXT_GEN_BRIEF.md",
-          "line": 950,
-          "section": "12. FITORA ACADEMY",
-          "kind": "bullet",
-          "wording": "Wardrobe management."
-        },
-        {
-          "file": "docs/EVOLUTION_BRIEF.md",
-          "line": 52,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Wardrobe management."
-        },
-        {
-          "file": "docs/ASCENSION_BRIEF.md",
-          "line": 60,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Wardrobe management."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 75,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Wardrobe management."
-        }
-      ]
-    },
-    {
       "id": "c87c92ea94f1",
       "requirement": "Multiple garment detection.",
       "family": null,
@@ -105477,65 +105647,6 @@
           "section": "Event Moodboard",
           "kind": "heading",
           "wording": "Event Moodboard"
-        }
-      ]
-    },
-    {
-      "id": "c9dc11df7f5b",
-      "requirement": "Fashion Wrapped.",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
-      "sources": [
-        {
-          "file": "docs/EXPANSION_BRIEF.md",
-          "line": 1645,
-          "section": "Phase 2 — FITORA Creative",
-          "kind": "bullet",
-          "wording": "Fashion Wrapped."
-        },
-        {
-          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
-          "line": 47,
-          "section": "1. EXISTING APPLICATION AUDIT",
-          "kind": "bullet",
-          "wording": "Fashion Wrapped."
-        },
-        {
-          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
-          "line": 865,
-          "section": "Fashion Wrapped",
-          "kind": "heading",
-          "wording": "Fashion Wrapped"
-        },
-        {
-          "file": "docs/NEXT_GEN_BRIEF.md",
-          "line": 63,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Fashion Wrapped."
-        },
-        {
-          "file": "docs/EVOLUTION_BRIEF.md",
-          "line": 60,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Fashion Wrapped."
-        },
-        {
-          "file": "docs/ASCENSION_BRIEF.md",
-          "line": 70,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Fashion Wrapped."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 87,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Fashion Wrapped."
         }
       ]
     },
@@ -107028,51 +107139,6 @@
       ]
     },
     {
-      "id": "ccd37019b918",
-      "requirement": "Outfit Planner.",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
-      "sources": [
-        {
-          "file": "docs/EXPANSION_BRIEF.md",
-          "line": 63,
-          "section": "2. Existing project preservation",
-          "kind": "bullet",
-          "wording": "Outfit Planner."
-        },
-        {
-          "file": "docs/NEXT_GEN_BRIEF.md",
-          "line": 64,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Outfit Planner."
-        },
-        {
-          "file": "docs/EVOLUTION_BRIEF.md",
-          "line": 61,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Outfit Planner."
-        },
-        {
-          "file": "docs/ASCENSION_BRIEF.md",
-          "line": 71,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Outfit Planner."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 1789,
-          "section": "12.1 Home screen widgets",
-          "kind": "bullet",
-          "wording": "Outfit planner."
-        }
-      ]
-    },
-    {
       "id": "ccdfbd8327b7",
       "requirement": "8.7 AI Fashion Negotiator",
       "family": null,
@@ -107369,6 +107435,102 @@
           "section": "10.1 Photography interface",
           "kind": "bullet",
           "wording": "Timer."
+        }
+      ]
+    },
+    {
+      "id": "cd9524d17386",
+      "requirement": "Fashion DNA",
+      "family": "dna",
+      "status": "locally verified",
+      "scope": "Explainable explicit preferences and wardrobe composition, manual snapshots and PNG cards; no inferred personality or physical scoring.",
+      "evidence": [
+        "mobile/test/intelligence_test.dart"
+      ],
+      "sources": [
+        {
+          "file": "docs/EXPANSION_BRIEF.md",
+          "line": 264,
+          "section": "5. Fashion DNA — Personal style identity",
+          "kind": "heading",
+          "wording": "5. Fashion DNA — Personal style identity"
+        },
+        {
+          "file": "docs/EXPANSION_BRIEF.md",
+          "line": 1245,
+          "section": "22. Premium visual design overhaul",
+          "kind": "bullet",
+          "wording": "Fashion DNA."
+        },
+        {
+          "file": "docs/EXPANSION_BRIEF.md",
+          "line": 1487,
+          "section": "28. Database, privacy and security",
+          "kind": "bullet",
+          "wording": "Fashion DNA."
+        },
+        {
+          "file": "docs/EXPANSION_BRIEF.md",
+          "line": 1631,
+          "section": "Phase 1 — FITORA Intelligence",
+          "kind": "bullet",
+          "wording": "Fashion DNA."
+        },
+        {
+          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
+          "line": 41,
+          "section": "1. EXISTING APPLICATION AUDIT",
+          "kind": "bullet",
+          "wording": "Fashion DNA."
+        },
+        {
+          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
+          "line": 633,
+          "section": "8. INTELLIGENT PERSONALIZATION ENGINE",
+          "kind": "bullet",
+          "wording": "Fashion DNA."
+        },
+        {
+          "file": "docs/NEXT_GEN_BRIEF.md",
+          "line": 61,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Fashion DNA."
+        },
+        {
+          "file": "docs/NEXT_GEN_BRIEF.md",
+          "line": 153,
+          "section": "3. FITORA MAGAZINE",
+          "kind": "bullet",
+          "wording": "Fashion DNA."
+        },
+        {
+          "file": "docs/EVOLUTION_BRIEF.md",
+          "line": 58,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Fashion DNA."
+        },
+        {
+          "file": "docs/EVOLUTION_BRIEF.md",
+          "line": 201,
+          "section": "4. STYLE ORACLE",
+          "kind": "bullet",
+          "wording": "Fashion DNA."
+        },
+        {
+          "file": "docs/ASCENSION_BRIEF.md",
+          "line": 68,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Fashion DNA."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 82,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Fashion DNA."
         }
       ]
     },
@@ -108887,51 +109049,6 @@
           "section": "Fashion Olympics",
           "kind": "paragraph",
           "wording": "Evaluate creativity rather than physical appearance."
-        }
-      ]
-    },
-    {
-      "id": "d0ae3bd2eba1",
-      "requirement": "Wardrobe analytics.",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
-      "sources": [
-        {
-          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
-          "line": 44,
-          "section": "1. EXISTING APPLICATION AUDIT",
-          "kind": "bullet",
-          "wording": "Wardrobe analytics."
-        },
-        {
-          "file": "docs/NEXT_GEN_BRIEF.md",
-          "line": 65,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Wardrobe analytics."
-        },
-        {
-          "file": "docs/EVOLUTION_BRIEF.md",
-          "line": 62,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Wardrobe analytics."
-        },
-        {
-          "file": "docs/ASCENSION_BRIEF.md",
-          "line": 72,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Wardrobe analytics."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 89,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Wardrobe analytics."
         }
       ]
     },
@@ -113574,19 +113691,99 @@
       ]
     },
     {
-      "id": "da0daaba4b15",
-      "requirement": "Studio.",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
+      "id": "da1cb21b8365",
+      "requirement": "Garment Creator",
+      "family": "garment_creator",
+      "status": "partially implemented",
+      "scope": "Four original editable 2D templates, visible print/shape/color/lettering, versions and PNG; not manufacturing CAD or simulated materials.",
+      "evidence": [
+        "mobile/test/atelier_test.dart",
+        "mobile/lib/features/garment_creator.dart"
+      ],
       "sources": [
         {
-          "file": "docs/NEXT_GEN_BRIEF.md",
-          "line": 1258,
-          "section": "15. NEXT-LEVEL UI/UX AND ANIMATION DESIGN",
+          "file": "docs/EXPANSION_BRIEF.md",
+          "line": 1239,
+          "section": "22. Premium visual design overhaul",
           "kind": "bullet",
-          "wording": "Studio."
+          "wording": "Garment Creator."
+        },
+        {
+          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
+          "line": 40,
+          "section": "1. EXISTING APPLICATION AUDIT",
+          "kind": "bullet",
+          "wording": "Garment Creator."
+        },
+        {
+          "file": "docs/NEXT_GEN_BRIEF.md",
+          "line": 60,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Garment Creator."
+        },
+        {
+          "file": "docs/NEXT_GEN_BRIEF.md",
+          "line": 99,
+          "section": "FITORA Atelier",
+          "kind": "heading",
+          "wording": "FITORA Atelier"
+        },
+        {
+          "file": "docs/NEXT_GEN_BRIEF.md",
+          "line": 250,
+          "section": "5. FITORA ATELIER — FABRIC LAB",
+          "kind": "heading",
+          "wording": "5. FITORA ATELIER — FABRIC LAB"
+        },
+        {
+          "file": "docs/EVOLUTION_BRIEF.md",
+          "line": 57,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Garment Creator."
+        },
+        {
+          "file": "docs/EVOLUTION_BRIEF.md",
+          "line": 1671,
+          "section": "23. FITORA UNIFIED CREATIVE ECOSYSTEM",
+          "kind": "bullet",
+          "wording": "FITORA Atelier — Garment design."
+        },
+        {
+          "file": "docs/ASCENSION_BRIEF.md",
+          "line": 67,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Garment Creator."
+        },
+        {
+          "file": "docs/ASCENSION_BRIEF.md",
+          "line": 937,
+          "section": "AI Fashion Copilot",
+          "kind": "bullet",
+          "wording": "Garment Creator."
+        },
+        {
+          "file": "docs/ASCENSION_BRIEF.md",
+          "line": 1634,
+          "section": "15. UNIFIED FITORA ECOSYSTEM",
+          "kind": "bullet",
+          "wording": "FITORA Atelier — Garment design."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 80,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Garment Creator."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 1981,
+          "section": "13. COMPLETE FITORA ECOSYSTEM",
+          "kind": "bullet",
+          "wording": "FITORA Atelier — Garment design."
         }
       ]
     },
@@ -123457,58 +123654,6 @@
       ]
     },
     {
-      "id": "ec4c1ccc6873",
-      "requirement": "Fashion Roulette.",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
-      "sources": [
-        {
-          "file": "docs/EXPANSION_BRIEF.md",
-          "line": 58,
-          "section": "2. Existing project preservation",
-          "kind": "bullet",
-          "wording": "Fashion Roulette."
-        },
-        {
-          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
-          "line": 36,
-          "section": "1. EXISTING APPLICATION AUDIT",
-          "kind": "bullet",
-          "wording": "Fashion Roulette."
-        },
-        {
-          "file": "docs/NEXT_GEN_BRIEF.md",
-          "line": 56,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Fashion Roulette."
-        },
-        {
-          "file": "docs/EVOLUTION_BRIEF.md",
-          "line": 53,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Fashion Roulette."
-        },
-        {
-          "file": "docs/ASCENSION_BRIEF.md",
-          "line": 63,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Fashion Roulette."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 77,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Fashion Roulette."
-        }
-      ]
-    },
-    {
       "id": "ec54daa4baa8",
       "requirement": "Organize collections.",
       "family": null,
@@ -124120,6 +124265,61 @@
           "section": "8. AI Virtual Try-On",
           "kind": "paragraph",
           "wording": "Obtain explicit consent before processing personal photographs."
+        }
+      ]
+    },
+    {
+      "id": "eda699f75e6c",
+      "requirement": "Style Remix",
+      "family": "remix",
+      "status": "locally verified",
+      "scope": "Existing rule-based inventory experiments and saved-look remix controls; excludes public forks, collaboration and AI-generated clothing.",
+      "evidence": [
+        "mobile/test/creative_test.dart",
+        "mobile/lib/features/creative_lab.dart"
+      ],
+      "sources": [
+        {
+          "file": "docs/EXPANSION_BRIEF.md",
+          "line": 59,
+          "section": "2. Existing project preservation",
+          "kind": "bullet",
+          "wording": "Style Remix."
+        },
+        {
+          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
+          "line": 37,
+          "section": "1. EXISTING APPLICATION AUDIT",
+          "kind": "bullet",
+          "wording": "Style Remix."
+        },
+        {
+          "file": "docs/NEXT_GEN_BRIEF.md",
+          "line": 57,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Style Remix."
+        },
+        {
+          "file": "docs/EVOLUTION_BRIEF.md",
+          "line": 54,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Style Remix."
+        },
+        {
+          "file": "docs/ASCENSION_BRIEF.md",
+          "line": 64,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Style Remix."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 78,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Style Remix."
         }
       ]
     },
@@ -129915,93 +130115,6 @@
       ]
     },
     {
-      "id": "f7ef4e1d6ab1",
-      "requirement": "Fashion DNA.",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
-      "sources": [
-        {
-          "file": "docs/EXPANSION_BRIEF.md",
-          "line": 1245,
-          "section": "22. Premium visual design overhaul",
-          "kind": "bullet",
-          "wording": "Fashion DNA."
-        },
-        {
-          "file": "docs/EXPANSION_BRIEF.md",
-          "line": 1487,
-          "section": "28. Database, privacy and security",
-          "kind": "bullet",
-          "wording": "Fashion DNA."
-        },
-        {
-          "file": "docs/EXPANSION_BRIEF.md",
-          "line": 1631,
-          "section": "Phase 1 — FITORA Intelligence",
-          "kind": "bullet",
-          "wording": "Fashion DNA."
-        },
-        {
-          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
-          "line": 41,
-          "section": "1. EXISTING APPLICATION AUDIT",
-          "kind": "bullet",
-          "wording": "Fashion DNA."
-        },
-        {
-          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
-          "line": 633,
-          "section": "8. INTELLIGENT PERSONALIZATION ENGINE",
-          "kind": "bullet",
-          "wording": "Fashion DNA."
-        },
-        {
-          "file": "docs/NEXT_GEN_BRIEF.md",
-          "line": 61,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Fashion DNA."
-        },
-        {
-          "file": "docs/NEXT_GEN_BRIEF.md",
-          "line": 153,
-          "section": "3. FITORA MAGAZINE",
-          "kind": "bullet",
-          "wording": "Fashion DNA."
-        },
-        {
-          "file": "docs/EVOLUTION_BRIEF.md",
-          "line": 58,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Fashion DNA."
-        },
-        {
-          "file": "docs/EVOLUTION_BRIEF.md",
-          "line": 201,
-          "section": "4. STYLE ORACLE",
-          "kind": "bullet",
-          "wording": "Fashion DNA."
-        },
-        {
-          "file": "docs/ASCENSION_BRIEF.md",
-          "line": 68,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Fashion DNA."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 82,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Fashion DNA."
-        }
-      ]
-    },
-    {
       "id": "f7f1aed4ecee",
       "requirement": "Meetings.",
       "family": null,
@@ -132792,65 +132905,6 @@
       ]
     },
     {
-      "id": "fd3d48841f97",
-      "requirement": "Garment Creator.",
-      "family": null,
-      "status": "planned",
-      "scope": "Individual requirement/evidence review remains open; no delivery is inferred from source wording.",
-      "evidence": [],
-      "sources": [
-        {
-          "file": "docs/EXPANSION_BRIEF.md",
-          "line": 1239,
-          "section": "22. Premium visual design overhaul",
-          "kind": "bullet",
-          "wording": "Garment Creator."
-        },
-        {
-          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
-          "line": 40,
-          "section": "1. EXISTING APPLICATION AUDIT",
-          "kind": "bullet",
-          "wording": "Garment Creator."
-        },
-        {
-          "file": "docs/NEXT_GEN_BRIEF.md",
-          "line": 60,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Garment Creator."
-        },
-        {
-          "file": "docs/EVOLUTION_BRIEF.md",
-          "line": 57,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Garment Creator."
-        },
-        {
-          "file": "docs/ASCENSION_BRIEF.md",
-          "line": 67,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Garment Creator."
-        },
-        {
-          "file": "docs/ASCENSION_BRIEF.md",
-          "line": 937,
-          "section": "AI Fashion Copilot",
-          "kind": "bullet",
-          "wording": "Garment Creator."
-        },
-        {
-          "file": "docs/ETERNITY_BRIEF.md",
-          "line": 80,
-          "section": "1. EXISTING PROJECT CONTINUITY",
-          "kind": "bullet",
-          "wording": "Garment Creator."
-        }
-      ]
-    },
-    {
       "id": "fd55995139c2",
       "requirement": "Updated README.",
       "family": null,
@@ -134001,6 +134055,61 @@
           "section": "25. MEANINGFUL LONG-TERM ENGAGEMENT",
           "kind": "bullet",
           "wording": "Beautiful customizable environments."
+        }
+      ]
+    },
+    {
+      "id": "ff3e3e063604",
+      "requirement": "Fashion Roulette",
+      "family": "roulette",
+      "status": "locally verified",
+      "scope": "Deterministic combinations from actual loaded inventory, garment locks and guarded Studio handoff; no AI inference or invented ownership.",
+      "evidence": [
+        "mobile/test/creative_test.dart",
+        "mobile/test/availability_test.dart"
+      ],
+      "sources": [
+        {
+          "file": "docs/EXPANSION_BRIEF.md",
+          "line": 58,
+          "section": "2. Existing project preservation",
+          "kind": "bullet",
+          "wording": "Fashion Roulette."
+        },
+        {
+          "file": "docs/SOCIAL_UNIVERSE_BRIEF.md",
+          "line": 36,
+          "section": "1. EXISTING APPLICATION AUDIT",
+          "kind": "bullet",
+          "wording": "Fashion Roulette."
+        },
+        {
+          "file": "docs/NEXT_GEN_BRIEF.md",
+          "line": 56,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Fashion Roulette."
+        },
+        {
+          "file": "docs/EVOLUTION_BRIEF.md",
+          "line": 53,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Fashion Roulette."
+        },
+        {
+          "file": "docs/ASCENSION_BRIEF.md",
+          "line": 63,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Fashion Roulette."
+        },
+        {
+          "file": "docs/ETERNITY_BRIEF.md",
+          "line": 77,
+          "section": "1. EXISTING PROJECT CONTINUITY",
+          "kind": "bullet",
+          "wording": "Fashion Roulette."
         }
       ]
     },

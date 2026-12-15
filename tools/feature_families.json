@@ -1,21 +1,441 @@
 {
   "schema": 1,
   "families": [
-    {"id":"companion", "name":"Companion / Muse", "aliases":["FITORA Companion","Interactive AI assistance","FITORA Muse","Intelligent fashion companion","Fashion Companion","Companion and Muse"], "status":"planned", "scope":"One future character system and existing shared AI provider boundary. No character renderer, licensed speech integration or lip synchronization exists.", "evidence":["mobile/lib/features/stylist.dart","docs/EXPANSION_TRACKER.md"]},
-    {"id":"vision", "name":"Camera / Lens / Vision", "aliases":["FITORA Camera","FITORA Lens","FITORA Vision","Fashion Camera","Intelligent fashion camera","Intelligent camera"], "status":"partially implemented", "scope":"Existing photo acquisition and configured recognition adapter only. No continuous preview, segmentation, label scanner or live visual-search verification.", "evidence":["mobile/lib/features/photos.dart","backend/app/ai.py"]},
-    {"id":"environments", "name":"World / Dreamscape / Multiverse / Sanctuary", "aliases":["FITORA World","FITORA Dreamscape","FITORA Multiverse","FITORA Sanctuary","Personal digital home"], "status":"planned", "scope":"Share one future environment architecture. Existing 2D Closet organization and atmosphere overlays are not an apartment or 3D engine.", "evidence":["ARCHITECTURE.md","docs/ETERNITY_TRACKER.md"]},
-    {"id":"games", "name":"Play / Gameverse", "aliases":["FITORA Play","FITORA Gameverse","Creative fashion games"], "status":"planned", "scope":"One future game infrastructure; no Tycoon/RPG/fictional economy is implemented.", "evidence":["docs/ETERNITY_TRACKER.md"]},
-    {"id":"personalization", "name":"Atmosphere / Aura", "aliases":["FITORA Atmosphere","FITORA Aura","Atmosphere Studio","Theme Creator Engine"], "status":"partially implemented", "scope":"Existing 34 palettes, reversible atmosphere controls and validated presets. Advanced Theme Creator, sound, scheduled themes and community library remain open.", "evidence":["mobile/lib/core/atmosphere.dart","mobile/test/atelier_test.dart"]},
-    {"id":"intelligence", "name":"AI / Intelligence", "aliases":["FITORA AI","FITORA Intelligence","AI Stylist","Intelligent styling","Advanced AI fashion tools"], "status":"partially implemented", "scope":"Real configurable streaming provider, optional explicit memory and deterministic inventory cards. Live service, multimodal/voice and coordinated agent execution remain unverified/unimplemented.", "evidence":["backend/app/stylist.py","backend/tests/test_stylist.py","mobile/test/intelligence_test.dart"]},
-    {"id":"media", "name":"Cinema / Motion", "aliases":["FITORA Cinema","FITORA Motion","Fashion Cinema","Fashion Motion","Bring fashion to life"], "status":"planned", "scope":"One future media timeline/rendering system. Existing static PNG/PDF/SVG exports are not video, GIF or cloth simulation.", "evidence":["docs/ETERNITY_TRACKER.md"]},
-    {"id":"platform", "name":"Creator OS / FITORA OS", "aliases":["FITORA Creator OS","FITORA OS","Creator OS","Everyday device integration"], "status":"planned", "scope":"One future platform-integration boundary. Widgets, calendar permissions, browser extension and sandboxed plugins remain unimplemented.", "evidence":["docs/ETERNITY_TRACKER.md"]},
-    {"id":"magazine", "name":"FITORA Magazine", "aliases":["FITORA Magazine","Magazine"], "status":"partially implemented", "scope":"Locally tested editable editions, snapshot Signature stamps, revisions and real raster PDF/PNG/JSON. Collaboration/publication/cloud sync remain open.", "evidence":["mobile/test/magazine_test.dart","mobile/test/project_backup_test.dart"]},
-    {"id":"signature", "name":"Style Signature editor", "aliases":["Style Signature","Functional Style Signature editor"], "status":"locally verified", "scope":"Bounded local 2D presets, profile opt-in and real PNG/SVG geometry; not arbitrary drawing or public verified identity.", "evidence":["mobile/test/style_signature_test.dart"]},
-    {"id":"signature_integration", "name":"Style Signature integration", "aliases":["Style Signature integration"], "status":"partially implemented", "scope":"Profile and Magazine snapshot stamps supported; other camera/video/public identity integrations remain planned.", "evidence":["mobile/test/signature_stamp_test.dart"]},
-    {"id":"closet", "name":"Digital Closet Twin", "aliases":["Digital Closet Twin","Digital Closet Twin integration"], "status":"partially implemented", "scope":"Locally tested 2D real-wardrobe organization; no 3D furniture, synchronized layout or Sanctuary room.", "evidence":["mobile/test/closet_test.dart","mobile/test/project_backup_test.dart"]},
-    {"id":"tryon", "name":"Genuine virtual try-on", "aliases":["Genuine virtual try-on","Specialized virtual try-on models"], "status":"blocked", "scope":"Needs a licensed/evaluated model, consented private-image jobs, compatible compute, actual quality evaluation and devices. No rendered result is claimed.", "evidence":["ARCHITECTURE.md","docs/DEVICE_COMPATIBILITY.md"]},
-    {"id":"recovery", "name":"Backup and restoration", "aliases":["Backup and restoration","Backup and recovery","Data recovery"], "status":"partially implemented", "scope":"Manual validated backups and reviewed single-document restores for Magazine/Closet/Signature. Full account recovery and automatic cross-device sync remain open.", "evidence":["mobile/test/project_backup_test.dart","docs/ETERNITY_ACCEPTANCE_CRITERIA.md"]},
-    {"id":"social", "name":"Genuine social platform", "aliases":["FITORA Social","Genuine social platform","Social networking"], "status":"planned", "scope":"No production feed, messaging, followers, community or moderation implementation is claimed.", "evidence":["docs/SOCIAL_UNIVERSE_TRACKER.md"]},
-    {"id":"release", "name":"Production release", "aliases":["Production ready","Production readiness","Production validation","Commercial readiness"], "status":"blocked", "scope":"Requires live two-account auth/RLS/storage, physical-device profiling, security/accessibility review, signing and store requirements. Passing CI alone does not close these gates.", "evidence":["docs/LAUNCH_CHECKLIST.md","docs/PRIVATE_SERVICE_VERIFICATION.md"]}
+    {
+      "id": "companion",
+      "name": "Companion / Muse",
+      "aliases": [
+        "FITORA Companion",
+        "Interactive AI assistance",
+        "FITORA Muse",
+        "Intelligent fashion companion",
+        "Fashion Companion",
+        "Companion and Muse"
+      ],
+      "status": "planned",
+      "scope": "One future character system and existing shared AI provider boundary. No character renderer, licensed speech integration or lip synchronization exists.",
+      "evidence": [
+        "mobile/lib/features/stylist.dart",
+        "docs/EXPANSION_TRACKER.md"
+      ]
+    },
+    {
+      "id": "vision",
+      "name": "Camera / Lens / Vision",
+      "aliases": [
+        "FITORA Camera",
+        "FITORA Lens",
+        "FITORA Vision",
+        "Fashion Camera",
+        "Intelligent fashion camera",
+        "Intelligent camera"
+      ],
+      "status": "partially implemented",
+      "scope": "Existing photo acquisition and configured recognition adapter only. No continuous preview, segmentation, label scanner or live visual-search verification.",
+      "evidence": [
+        "mobile/lib/features/photos.dart",
+        "backend/app/ai.py"
+      ]
+    },
+    {
+      "id": "environments",
+      "name": "World / Dreamscape / Multiverse / Sanctuary",
+      "aliases": [
+        "FITORA World",
+        "FITORA Dreamscape",
+        "FITORA Multiverse",
+        "FITORA Sanctuary",
+        "Personal digital home"
+      ],
+      "status": "planned",
+      "scope": "Share one future environment architecture. Existing 2D Closet organization and atmosphere overlays are not an apartment or 3D engine.",
+      "evidence": [
+        "ARCHITECTURE.md",
+        "docs/ETERNITY_TRACKER.md"
+      ]
+    },
+    {
+      "id": "games",
+      "name": "Play / Gameverse",
+      "aliases": [
+        "FITORA Play",
+        "FITORA Gameverse",
+        "Creative fashion games"
+      ],
+      "status": "planned",
+      "scope": "One future game infrastructure; no Tycoon/RPG/fictional economy is implemented.",
+      "evidence": [
+        "docs/ETERNITY_TRACKER.md"
+      ]
+    },
+    {
+      "id": "personalization",
+      "name": "Atmosphere / Aura",
+      "aliases": [
+        "FITORA Atmosphere",
+        "FITORA Aura",
+        "Atmosphere Studio",
+        "Theme Creator Engine"
+      ],
+      "status": "partially implemented",
+      "scope": "Existing 34 palettes, reversible atmosphere controls and validated presets. Advanced Theme Creator, sound, scheduled themes and community library remain open.",
+      "evidence": [
+        "mobile/lib/core/atmosphere.dart",
+        "mobile/test/atelier_test.dart"
+      ]
+    },
+    {
+      "id": "intelligence",
+      "name": "AI / Intelligence",
+      "aliases": [
+        "FITORA AI",
+        "FITORA Intelligence",
+        "AI Stylist",
+        "Intelligent styling",
+        "Advanced AI fashion tools"
+      ],
+      "status": "partially implemented",
+      "scope": "Real configurable streaming provider, optional explicit memory and deterministic inventory cards. Live service, multimodal/voice and coordinated agent execution remain unverified/unimplemented.",
+      "evidence": [
+        "backend/app/stylist.py",
+        "backend/tests/test_stylist.py",
+        "mobile/test/intelligence_test.dart"
+      ]
+    },
+    {
+      "id": "media",
+      "name": "Cinema / Motion",
+      "aliases": [
+        "FITORA Cinema",
+        "FITORA Motion",
+        "Fashion Cinema",
+        "Fashion Motion",
+        "Bring fashion to life"
+      ],
+      "status": "planned",
+      "scope": "One future media timeline/rendering system. Existing static PNG/PDF/SVG exports are not video, GIF or cloth simulation.",
+      "evidence": [
+        "docs/ETERNITY_TRACKER.md"
+      ]
+    },
+    {
+      "id": "platform",
+      "name": "Creator OS / FITORA OS",
+      "aliases": [
+        "FITORA Creator OS",
+        "FITORA OS",
+        "Creator OS",
+        "Everyday device integration"
+      ],
+      "status": "planned",
+      "scope": "One future platform-integration boundary. Widgets, calendar permissions, browser extension and sandboxed plugins remain unimplemented.",
+      "evidence": [
+        "docs/ETERNITY_TRACKER.md"
+      ]
+    },
+    {
+      "id": "magazine",
+      "name": "FITORA Magazine",
+      "aliases": [
+        "FITORA Magazine",
+        "Magazine"
+      ],
+      "status": "partially implemented",
+      "scope": "Locally tested editable editions, snapshot Signature stamps, revisions and real raster PDF/PNG/JSON. Collaboration/publication/cloud sync remain open.",
+      "evidence": [
+        "mobile/test/magazine_test.dart",
+        "mobile/test/project_backup_test.dart"
+      ]
+    },
+    {
+      "id": "signature",
+      "name": "Style Signature editor",
+      "aliases": [
+        "Style Signature",
+        "Functional Style Signature editor"
+      ],
+      "status": "locally verified",
+      "scope": "Bounded local 2D presets, profile opt-in and real PNG/SVG geometry; not arbitrary drawing or public verified identity.",
+      "evidence": [
+        "mobile/test/style_signature_test.dart"
+      ]
+    },
+    {
+      "id": "signature_integration",
+      "name": "Style Signature integration",
+      "aliases": [
+        "Style Signature integration"
+      ],
+      "status": "partially implemented",
+      "scope": "Profile and Magazine snapshot stamps supported; other camera/video/public identity integrations remain planned.",
+      "evidence": [
+        "mobile/test/signature_stamp_test.dart"
+      ]
+    },
+    {
+      "id": "closet",
+      "name": "Digital Closet Twin",
+      "aliases": [
+        "Digital Closet Twin",
+        "Digital Closet Twin integration"
+      ],
+      "status": "partially implemented",
+      "scope": "Locally tested 2D real-wardrobe organization; no 3D furniture, synchronized layout or Sanctuary room.",
+      "evidence": [
+        "mobile/test/closet_test.dart",
+        "mobile/test/project_backup_test.dart"
+      ]
+    },
+    {
+      "id": "tryon",
+      "name": "Genuine virtual try-on",
+      "aliases": [
+        "Genuine virtual try-on",
+        "Specialized virtual try-on models"
+      ],
+      "status": "blocked",
+      "scope": "Needs a licensed/evaluated model, consented private-image jobs, compatible compute, actual quality evaluation and devices. No rendered result is claimed.",
+      "evidence": [
+        "ARCHITECTURE.md",
+        "docs/DEVICE_COMPATIBILITY.md"
+      ]
+    },
+    {
+      "id": "recovery",
+      "name": "Backup and restoration",
+      "aliases": [
+        "Backup and restoration",
+        "Backup and recovery",
+        "Data recovery"
+      ],
+      "status": "partially implemented",
+      "scope": "Manual validated backups and reviewed single-document restores for Magazine/Closet/Signature. Full account recovery and automatic cross-device sync remain open.",
+      "evidence": [
+        "mobile/test/project_backup_test.dart",
+        "docs/ETERNITY_ACCEPTANCE_CRITERIA.md"
+      ]
+    },
+    {
+      "id": "social",
+      "name": "Genuine social platform",
+      "aliases": [
+        "FITORA Social",
+        "Genuine social platform",
+        "Social networking"
+      ],
+      "status": "planned",
+      "scope": "No production feed, messaging, followers, community or moderation implementation is claimed.",
+      "evidence": [
+        "docs/SOCIAL_UNIVERSE_TRACKER.md"
+      ]
+    },
+    {
+      "id": "release",
+      "name": "Production release",
+      "aliases": [
+        "Production ready",
+        "Production readiness",
+        "Production validation",
+        "Commercial readiness"
+      ],
+      "status": "blocked",
+      "scope": "Requires live two-account auth/RLS/storage, physical-device profiling, security/accessibility review, signing and store requirements. Passing CI alone does not close these gates.",
+      "evidence": [
+        "docs/LAUNCH_CHECKLIST.md",
+        "docs/PRIVATE_SERVICE_VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "wardrobe",
+      "name": "Wardrobe management",
+      "aliases": [
+        "Wardrobe management",
+        "Wardrobe",
+        "FITORA Wardrobe"
+      ],
+      "status": "partially implemented",
+      "scope": "Manual CRUD, archive, favorites, categories and local guest records are implemented. Configured private cloud behavior still needs live isolation and restart evidence.",
+      "evidence": [
+        "mobile/lib/features/wardrobe.dart",
+        "mobile/test/widget_test.dart",
+        "backend/tests/test_api.py"
+      ]
+    },
+    {
+      "id": "studio",
+      "name": "Outfit Studio",
+      "aliases": [
+        "Outfit Studio",
+        "FITORA Studio",
+        "Studio"
+      ],
+      "status": "partially implemented",
+      "scope": "Working 2D drag/resize/rotate/layers, undo/redo, autosave and PNG. Cloud continuity and genuine 3D/physical fit are separate unfinished requirements.",
+      "evidence": [
+        "mobile/test/studio_test.dart",
+        "mobile/lib/features/studio.dart"
+      ]
+    },
+    {
+      "id": "roulette",
+      "name": "Fashion Roulette",
+      "aliases": [
+        "Fashion Roulette",
+        "Outfit Roulette"
+      ],
+      "status": "locally verified",
+      "scope": "Deterministic combinations from actual loaded inventory, garment locks and guarded Studio handoff; no AI inference or invented ownership.",
+      "evidence": [
+        "mobile/test/creative_test.dart",
+        "mobile/test/availability_test.dart"
+      ]
+    },
+    {
+      "id": "remix",
+      "name": "Style Remix",
+      "aliases": [
+        "Style Remix"
+      ],
+      "status": "locally verified",
+      "scope": "Existing rule-based inventory experiments and saved-look remix controls; excludes public forks, collaboration and AI-generated clothing.",
+      "evidence": [
+        "mobile/test/creative_test.dart",
+        "mobile/lib/features/creative_lab.dart"
+      ]
+    },
+    {
+      "id": "fusion",
+      "name": "Aesthetic Fusion",
+      "aliases": [
+        "Aesthetic Fusion"
+      ],
+      "status": "locally verified",
+      "scope": "Named local combinations of two or three existing aesthetics and lab handoff; not generated artwork.",
+      "evidence": [
+        "mobile/test/creative_test.dart"
+      ]
+    },
+    {
+      "id": "garment_creator",
+      "name": "Garment Creator",
+      "aliases": [
+        "Garment Creator",
+        "FITORA Atelier"
+      ],
+      "status": "partially implemented",
+      "scope": "Four original editable 2D templates, visible print/shape/color/lettering, versions and PNG; not manufacturing CAD or simulated materials.",
+      "evidence": [
+        "mobile/test/atelier_test.dart",
+        "mobile/lib/features/garment_creator.dart"
+      ]
+    },
+    {
+      "id": "moodboards",
+      "name": "Moodboards",
+      "aliases": [
+        "Moodboards",
+        "Moodboard creation"
+      ],
+      "status": "partially implemented",
+      "scope": "Existing editable wardrobe/editorial references, notes and palettes; no shared boards or public publishing/cloud verification.",
+      "evidence": [
+        "mobile/lib/features/moodboards.dart",
+        "mobile/test/creative_test.dart"
+      ]
+    },
+    {
+      "id": "dna",
+      "name": "Fashion DNA",
+      "aliases": [
+        "Fashion DNA"
+      ],
+      "status": "locally verified",
+      "scope": "Explainable explicit preferences and wardrobe composition, manual snapshots and PNG cards; no inferred personality or physical scoring.",
+      "evidence": [
+        "mobile/test/intelligence_test.dart"
+      ]
+    },
+    {
+      "id": "planner",
+      "name": "Planner and packing",
+      "aliases": [
+        "Planner and packing tools",
+        "Planner and packing",
+        "Outfit planner"
+      ],
+      "status": "partially implemented",
+      "scope": "Existing outfit dates, saved-look selection and combined packing from recorded data. No calendar authorization, live weather or verified cross-device sync.",
+      "evidence": [
+        "mobile/test/lifestyle_test.dart",
+        "mobile/lib/features/planner.dart"
+      ]
+    },
+    {
+      "id": "analytics",
+      "name": "Wardrobe analytics",
+      "aliases": [
+        "Wardrobe analytics",
+        "Wardrobe insights"
+      ],
+      "status": "locally verified",
+      "scope": "Explicit distinct-day wear records, utilization and cost per wear from entered prices; no inferred usage or environmental impact.",
+      "evidence": [
+        "mobile/test/lifestyle_test.dart"
+      ]
+    },
+    {
+      "id": "wrapped",
+      "name": "Fashion Wrapped",
+      "aliases": [
+        "Fashion Wrapped"
+      ],
+      "status": "locally verified",
+      "scope": "Monthly/yearly local recaps derived from recorded wardrobe activities. No fabricated history or popularity scores.",
+      "evidence": [
+        "mobile/test/atelier_test.dart",
+        "mobile/lib/features/everyday.dart"
+      ]
+    },
+    {
+      "id": "trend_radar",
+      "name": "Trend Radar",
+      "aliases": [
+        "Trend Radar"
+      ],
+      "status": "partially implemented",
+      "scope": "Existing dated research notes, inspectable source links and wardrobe experiments. Not a live forecasting feed; source freshness requires independent editorial review.",
+      "evidence": [
+        "mobile/test/lifestyle_test.dart",
+        "docs/TRENDS_2026_2027.md"
+      ]
+    },
+    {
+      "id": "login",
+      "name": "Authentication interface",
+      "aliases": [
+        "Login interface",
+        "Secure authentication",
+        "Authentication"
+      ],
+      "status": "partially implemented",
+      "scope": "Real configured Supabase interface and guest separation; live recovery, SMTP, session and two-account authorization checks remain open.",
+      "evidence": [
+        "mobile/test/auth_test.dart",
+        "docs/PRIVATE_SERVICE_VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "style_finder",
+      "name": "Find My Style",
+      "aliases": [
+        "Find My Style",
+        "Style Finder"
+      ],
+      "status": "locally verified",
+      "scope": "Existing five-stage explicit-choice exploration and transparent ranking; no AI inference or automatic personality assessment.",
+      "evidence": [
+        "mobile/test/style_finder_test.dart"
+      ]
+    }
   ]
 }
