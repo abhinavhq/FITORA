@@ -8,7 +8,7 @@
 
 The [Eternity tracker](docs/ETERNITY_TRACKER.md), [acceptance criteria](docs/ETERNITY_ACCEPTANCE_CRITERIA.md), [design rules](docs/ETERNITY_DESIGN_SYSTEM.md) and [six-brief registry](docs/MASTER_FEATURE_REGISTRY.md) separate tested local behavior from unfinished requirements. Semantic umbrella families now consolidate shared systems while preserving original requirement wording and locations. The full Eternity roadmap remains unfinished.
 
-Verified on 15 December: **135 Flutter tests and 69 backend tests passed**; static analysis passed with informational notices, release web compilation passed, and desktop/390px browser restore review was checked. The restore widget flow also passed at 140% text scale. Details and boundaries are in the tracker. Current [CI evidence](https://github.com/abhinavhq/FITORA/actions/runs/49570693014) for `daf9992`: mobile/backend jobs passed, including Android debug, release web and unsigned-release rejection; **iOS remains queued and unverified for this milestone**. Historical unsigned iOS evidence: [Ascension CI](https://github.com/abhinavhq/FITORA/actions/runs/49136209926). Live services, cross-device sync, physical devices, signing and store gates remain open.
+Verified on 15 December: **135 Flutter tests and 69 backend tests passed**; static analysis passed with informational notices, release web compilation passed, and desktop/390px browser restore review was checked. The restore widget flow also passed at 140% text scale. Details and boundaries are in the tracker. Current [CI evidence](https://github.com/abhinavhq/FITORA/actions/runs/49570693014) for `daf9992`: mobile/backend jobs passed, including Android debug, release web and unsigned-release rejection; **iOS is running; a successful result has not yet been verified for this milestone**. Historical unsigned iOS evidence: [Ascension CI](https://github.com/abhinavhq/FITORA/actions/runs/49136209926). Live services, cross-device sync, physical devices, signing and store gates remain open.
 
 **Fashion Without Limits.**
 
@@ -49,6 +49,18 @@ A fashion and lifestyle application built with Flutter, FastAPI and Supabase, wi
 | Configured services | Authentication, private wardrobe/photo storage, cloud documents, vision recognition, Fit Check and data export; live verification remains pending |
 
 Roulette, Remix, search and Style Finder use explicit choices and deterministic rules, with **no AI inference calls**. They never invent owned clothing. Ranking uses recorded metadata and does not guarantee physical fit, fabric performance or weather suitability. Guest imagery is labeled as AI-generated sample/editorial content; it is not merchant inventory or evidence of ownership.
+
+## Back up and restore local projects
+
+1. Open **Profile → Atmosphere & settings → Project Backup**.
+2. Select saved Magazine editions, Closet layout and/or Style Signature, then choose **Export selected projects**. Keep the downloaded/shared JSON file in a private location and confirm it was saved before relying on it.
+3. To restore, open your backup file as text, paste its JSON into **Backup JSON**, then choose **Review backup**. Supported archives are limited to 2 MB.
+4. Review the date, document counts and replacement notice. Select one document, choose **Restore selected document**, and confirm. Export the current version first if you need an undo copy.
+5. Reopen the relevant editor. If the project changed after review, review again before restoring.
+
+Restore replaces one local document at a time, including its saved revisions; it does not merge projects or change server records. Close other tabs/editors first. Garment references require matching wardrobe records in the destination workspace. These archives exclude wardrobe records, photographs, outfit drafts, journals, AI conversations, account details and theme settings; they are not a complete account backup or automatic cloud sync.
+
+To add a Signature to a Magazine page, open its editor and enable **Stamp my Style Signature**. **Update stamp from current Signature** explicitly refreshes the copy; turning the switch off removes it. Existing page stamps and revisions retain their original mark when Profile changes.
 
 ## Create your Style Signature
 
