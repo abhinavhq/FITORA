@@ -29,6 +29,7 @@ class _StyleSignaturePageState extends State<StyleSignaturePage>
     with SingleTickerProviderStateMixin {
   late final scope = widget.app.workspace;
   late StyleSignature draft = widget.app.styleSignature;
+  late String appliedSnapshot;
   late final monogram = TextEditingController(text: draft.monogram);
   late final pulse = AnimationController(
     vsync: this,
@@ -42,6 +43,7 @@ class _StyleSignaturePageState extends State<StyleSignaturePage>
   @override
   void initState() {
     super.initState();
+    appliedSnapshot = jsonEncode(widget.app.styleSignature.toJson());
     widget.app.addListener(syncMotion);
   }
 
@@ -73,13 +75,23 @@ class _StyleSignaturePageState extends State<StyleSignaturePage>
       error = null;
     });
     try {
-      await widget.app.saveStyleSignature(draft);
-      if (mounted && sameWorkspace) setState(() => saved = true);
+      if (jsonEncode(widget.app.styleSignature.toJson()) != appliedSnapshot) {
+        throw StateError('Signature changed in another editor.');
+      }
+      await widget.app.saveStyleSignature(
+        draft,
+        expectedSnapshot: appliedSnapshot,
+      );
+      if (mounted && sameWorkspace)
+        setState(() {
+          appliedSnapshot = jsonEncode(draft.toJson());
+          saved = true;
+        });
     } catch (_) {
       if (mounted)
         setState(
           () => error =
-              'Signature was not applied. Check the workspace or device storage and retry.',
+              'Signature was not applied. If another editor or restore changed it, reopen this screen. Otherwise check device storage and retry.',
         );
     } finally {
       if (mounted) setState(() => busy = false);

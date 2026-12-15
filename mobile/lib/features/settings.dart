@@ -1,4 +1,5 @@
 import 'atmosphere_studio.dart';
+import 'project_backup.dart';
 import 'package:flutter/material.dart';
 import '../core/controller.dart';
 import '../design/components.dart';
@@ -32,6 +33,13 @@ class CozySettingsPage extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(24, 12, 24, 32),
               children: [
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.inventory_2_outlined),
+                  title: const Text('Project Backup'),
+                  subtitle: const Text('Export and review local Magazine, Closet and Signature projects'),
+                  onTap: () => openProjectBackup(context, app),
+                ),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.auto_awesome_outlined),

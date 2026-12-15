@@ -1,3 +1,11 @@
+# Eternity — recovery and existing creative integration
+
+Updated 15 December 2026. Added manual local Project Backup for Magazine/Closet/Signature with reviewed single-document restore, canonical validation, workspace and stale-writer checks. Completed optional snapshot Signature stamps in Magazine, including revisions/JSON/PNG/PDF. No dependencies or database migrations were added. Baseline 121 Flutter / 64 backend tests and final 135 Flutter / 69 backend tests passed; release web and static analysis passed. Detailed verification is in the [Eternity tracker](docs/ETERNITY_TRACKER.md).
+
+The [master registry](docs/MASTER_FEATURE_REGISTRY.md) now covers six briefs including prose and reviewed semantic families. Unmapped requirements remain planned. Full cloud recovery/sync, live Supabase/provider checks, social, Sanctuary, Muse, Gameverse, 3D/AR/VR, commerce, physical-device/signing/store validation remain open. This is a Phase 1 recovery milestone and completion of an existing Phase 3 integration, not completion of Eternity.
+
+## Previous milestone records
+
 # Evolution — Digital Closet Twin (13 December 2026)
 
 Implemented the first lightweight 2D closet slice with real wardrobe references, custom furniture sections, drag/drop and accessible ordering, recorded care/wear filters, local scoped layout persistence and conflict detection. Local regression: 116 Flutter tests, 63 backend tests; focused polish/compatibility run: 16 tests passed. No new dependencies or SQL migrations. Browser placement and reload persistence were reviewed at desktop/phone sizes. See the [Evolution tracker](docs/EVOLUTION_TRACKER.md) and [acceptance criteria](docs/EVOLUTION_ACCEPTANCE_CRITERIA.md) for current evidence and open gates.

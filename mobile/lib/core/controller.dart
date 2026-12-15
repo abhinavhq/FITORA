@@ -631,11 +631,18 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> saveStyleSignature(StyleSignature value) {
+  Future<void> saveStyleSignature(StyleSignature value, {String? expectedSnapshot}) {
     final scope = workspace;
     StyleSignature.fromJson(value.toJson());
     return localWrites.run(() async {
       if (scope != workspace) throw StateError('Workspace changed. Reopen Style Signature.');
+      if (expectedSnapshot != null) {
+        final raw = prefs.getString('workspace.$scope.styleSignature');
+        final current = raw == null ? const StyleSignature() : StyleSignature.fromJson(jsonDecode(raw));
+        if (jsonEncode(current.toJson()) != expectedSnapshot) {
+          throw StateError('Signature changed. Reopen its editor before applying.');
+        }
+      }
       if (!await prefs.setString('workspace.$scope.styleSignature', jsonEncode(value.toJson()))) {
         throw StateError('Signature could not be saved. Check device storage.');
       }
@@ -643,6 +650,12 @@ class AppController extends ChangeNotifier {
       styleSignature = value;
       notifyListeners();
     });
+  }
+
+  void refreshStyleSignature() {
+    final raw = prefs.getString(key('styleSignature'));
+    styleSignature = raw == null ? const StyleSignature() : StyleSignature.fromJson(jsonDecode(raw));
+    notifyListeners();
   }
 
   Future<void> _bumpStreak() async {

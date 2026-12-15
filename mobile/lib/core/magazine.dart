@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'style_signature.dart';
 import 'local_write_queue.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -8,6 +9,7 @@ const magazinePalettes = ['Terra', 'Ink', 'Sage'];
 class MagazinePage {
   final String id, heading, body, layout, palette;
   final List<String> itemIds;
+  final StyleSignature? signature;
   const MagazinePage({
     required this.id,
     this.heading = 'A point of view',
@@ -15,6 +17,7 @@ class MagazinePage {
     this.layout = 'Cover',
     this.palette = 'Terra',
     this.itemIds = const [],
+    this.signature,
   });
   MagazinePage copy({
     String? heading,
@@ -22,6 +25,8 @@ class MagazinePage {
     String? layout,
     String? palette,
     List<String>? itemIds,
+    StyleSignature? signature,
+    bool clearSignature = false,
   }) => MagazinePage(
     id: id,
     heading: heading ?? this.heading,
@@ -29,6 +34,7 @@ class MagazinePage {
     layout: layout ?? this.layout,
     palette: palette ?? this.palette,
     itemIds: List.unmodifiable(itemIds ?? this.itemIds),
+    signature: clearSignature ? null : signature ?? this.signature,
   );
   Map<String, dynamic> toJson() => {
     'id': id,
@@ -37,6 +43,7 @@ class MagazinePage {
     'layout': layout,
     'palette': palette,
     'item_ids': itemIds,
+    if (signature != null) 'signature': signature!.toJson(),
   };
   factory MagazinePage.fromJson(Map<String, dynamic> j) {
     if (j['id'] is! String ||
@@ -61,6 +68,9 @@ class MagazinePage {
       layout: j['layout'],
       palette: j['palette'],
       itemIds: List.unmodifiable(List<String>.from(j['item_ids'])),
+      signature: j['signature'] == null
+          ? null
+          : StyleSignature.fromJson(Map<String, dynamic>.from(j['signature'])),
     );
   }
 }
@@ -152,6 +162,8 @@ class MagazineStore {
   final SharedPreferences prefs;
   final String scope;
   final String Function() currentScope;
+  String? _observed;
+  bool _loaded = false;
   MagazineStore(this.prefs, this.scope, this.currentScope);
   String get key => 'workspace.$scope.magazines.v1';
   void checkScope() {
@@ -162,6 +174,8 @@ class MagazineStore {
   List<MagazineEdition> load() {
     checkScope();
     final raw = prefs.getString(key);
+    _observed = raw;
+    _loaded = true;
     if (raw == null) return [];
     final decoded = jsonDecode(raw);
     if (decoded is! List || decoded.length > 10)
@@ -176,6 +190,11 @@ class MagazineStore {
   Future<void> _update(MagazineEdition? edition, String? removeId) {
     return localWrites.run(() async {
       checkScope();
+      if (_loaded && prefs.getString(key) != _observed) {
+        throw StateError(
+          'Magazine changed in another editor or restore. Reopen the library before saving.',
+        );
+      }
       final library = load();
       if (edition != null) {
         MagazineEdition.fromJson(edition.toJson());
@@ -193,6 +212,7 @@ class MagazineStore {
         throw StateError('Magazine library storage limit reached.');
       if (!await prefs.setString(key, encoded))
         throw StateError('Draft could not be saved on this device.');
+      _observed = encoded;
     });
   }
 }

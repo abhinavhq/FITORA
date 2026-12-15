@@ -14,6 +14,7 @@ import '../core/export_card.dart'
     as output;
 import '../design/components.dart';
 import '../design/garment_art.dart';
+import '../design/style_signature.dart';
 import 'dialogs.dart';
 
 int _serial = 0;
@@ -65,7 +66,9 @@ class MagazineCanvas extends StatelessWidget {
             )
           : GarmentArt(g),
     );
-    return MediaQuery.withNoTextScaling(
+    return DefaultTextStyle(
+      style: TextStyle(fontFamily: 'Manrope', fontSize: 14, color: ink, decoration: TextDecoration.none),
+      child: MediaQuery.withNoTextScaling(
       child: SizedBox(
         width: 540,
         height: 756,
@@ -245,12 +248,18 @@ class MagazineCanvas extends StatelessWidget {
                       '${index + 1} / ${edition.pages.length}',
                       style: TextStyle(color: ink, fontSize: 11),
                     ),
+                    if (page.signature != null)
+                      Padding(
+                        padding: const EdgeInsets.only(left: 12),
+                        child: SignatureArt(page.signature!, size: 48),
+                      ),
                   ],
                 ),
               ],
             ),
           ),
         ),
+      ),
       ),
     );
   }
@@ -984,6 +993,31 @@ class _MagazineEditorState extends State<MagazineEditor> {
                   ),
                   const SizedBox(height: 20),
                   const SectionTitle('Choose up to four wardrobe pieces'),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('Stamp my Style Signature'),
+                    subtitle: const Text(
+                      'Saves a copy on this page and its revisions. Later profile changes do not change this stamp. Included in PNG, PDF and editable backups.',
+                    ),
+                    value: page.signature != null,
+                    onChanged: busy
+                        ? null
+                        : (v) => updatePage(
+                            page.copy(
+                              signature: v ? widget.app.styleSignature : null,
+                              clearSignature: !v,
+                            ),
+                          ),
+                  ),
+                  if (page.signature != null)
+                    TextButton(
+                      onPressed: busy
+                          ? null
+                          : () => updatePage(
+                              page.copy(signature: widget.app.styleSignature),
+                            ),
+                      child: const Text('Update stamp from current Signature'),
+                    ),
                   const Text(
                     'Sample photos stay labeled as samples in the chooser. Items without loaded photographs use illustrations. Removed references must be replaced before exporting.',
                   ),

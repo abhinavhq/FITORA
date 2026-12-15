@@ -1,13 +1,14 @@
 # FITORA INFINITY
 
-## Current release — documentation updated 15 December 2026
+## Eternity update — 15 December 2026
 
-Profile now includes **Style Signature**: an original 2D monogram editor with frame/motif, font, ink/accent, rotation, transparency, explicit Apply, optional profile emblem, and real PNG/SVG export. Existing emblems and features remain available. Settings stay local to the active workspace; no public identity or cloud sync is implied. SVG fonts may fall back outside FITORA.
+**Project Backup** now exports selected local Magazine, Closet and Style Signature projects. Restore validates the file, shows a review, then replaces one explicitly confirmed document with workspace and stale-edit checks. Open **Profile → Atmosphere & settings → Project Backup**. The archive contains private writing/monograms/references and is not encrypted; wardrobe records/photos and cloud data are excluded.
 
-Verified on 13 December 2026: **121 Flutter tests and 64 backend tests passed**; analyzer passed with informational notices, and release web compiled successfully. Detailed verification is recorded in the [Ascension tracker](docs/ASCENSION_TRACKER.md). Android debug, unsigned iOS release and release web builds passed in [GitHub Actions](https://github.com/abhinavhq/FITORA/actions/runs/49136209926) for feature commit `d6189d7`; physical-device, signing and live-service gates remain open.
+**Magazine Signature stamps** save an optional copy of your applied mark on each page. Updating Profile does not change existing pages or revisions. Stamp, update and remove are explicit; actual PNG/PDF exports and editable JSON retain the mark.
 
-Read the [Ascension brief](docs/ASCENSION_BRIEF.md), [tracker](docs/ASCENSION_TRACKER.md), [acceptance criteria](docs/ASCENSION_ACCEPTANCE_CRITERIA.md) and [master feature registry](docs/MASTER_FEATURE_REGISTRY.md). The registry preserves headings/bullets across five briefs with source provenance; individual status reconciliation and semantic overlap review remain unfinished. This update is one verified local slice of the wider roadmap.
+The [Eternity tracker](docs/ETERNITY_TRACKER.md), [acceptance criteria](docs/ETERNITY_ACCEPTANCE_CRITERIA.md), [design rules](docs/ETERNITY_DESIGN_SYSTEM.md) and [six-brief registry](docs/MASTER_FEATURE_REGISTRY.md) separate tested local behavior from unfinished requirements. Semantic umbrella families now consolidate shared systems while preserving original requirement wording and locations. The full Eternity roadmap remains unfinished.
 
+Verified on 15 December: **135 Flutter tests and 69 backend tests passed**; static analysis passed with informational notices, release web compilation passed, and desktop/390px browser restore review was checked. The restore widget flow also passed at 140% text scale. Details and boundaries are in the tracker. Previous Android debug, unsigned iOS release and web evidence: [Ascension CI](https://github.com/abhinavhq/FITORA/actions/runs/49136209926). Live services, cross-device sync, physical devices, signing and store gates remain open.
 
 **Fashion Without Limits.**
 
@@ -35,7 +36,8 @@ A fashion and lifestyle application built with Flutter, FastAPI and Supabase, wi
 | Create hub and Garment Creator | Four original 2D templates, shape/color/print/lettering controls, undo/redo, local draft cache, saved versions, duplication and PNG export |
 | Everyday wardrobe | Capsules from owned garments, recorded laundry/care status, entered-price wishlist, style journal and recorded-data monthly/yearly recaps |
 | Atmosphere Studio | Reversible typography/text-size/ambient-scene preview, low-power mode, navigation haptics, ordered Today shortcuts and validated JSON presets |
-| FITORA Magazine | Local editorial editions, three page compositions/palettes, wardrobe references, journal notes, autosave, undo/redo, six saved revisions, PNG/PDF export and editable JSON backup/import |
+| FITORA Magazine | Optional snapshot Style Signature stamps, local editorial editions, three page compositions/palettes, wardrobe references, journal notes, autosave, undo/redo, six saved revisions, PNG/PDF export and editable JSON backup/import |
+| Project Backup | Selected local Magazine/Closet/Signature JSON archives; validated review, confirmed single-document restore, workspace and stale-writer checks |
 | Style Signature | Profile → Style Signature: monogram, frame/motif, bundled fonts, ink/accent, line weight, rotation, transparency, 40-step draft undo, optional profile emblem and PNG/SVG export |
 | Fashion DNA | Explainable style points, selected palette, wardrobe composition, source controls, manual style moments and PNG card export |
 | AI Stylist | Real provider streaming, explicit consent/memory, bounded history, tones/languages and inventory-to-Studio cards; live service verification pending |
@@ -54,7 +56,7 @@ Open **Profile → Style Signature**, edit the preview, then choose **Apply sign
 
 **Export PNG** saves the rendered 600 × 600 image; **Export SVG** produces editable vector geometry and text. Exporting a draft does not apply it to Profile. Transparent background is supported; SVG viewers may substitute fonts. Preview animation is optional and follows motion/power settings.
 
-Signatures are local to the active guest/account workspace. They are not cloud-synced, included in server privacy exports or automatically stamped onto Magazine pages. Clearing app/site data removes local settings. See the [Ascension tracker](docs/ASCENSION_TRACKER.md) for the remaining integration and device-validation gates.
+Signatures are local to the active guest/account workspace. They are not cloud-synced or included in server privacy exports. Magazine can explicitly save a snapshot stamp; later Profile edits do not alter it. Project Backup can export and restore the local applied Signature. Clearing app/site data removes local settings. See the [Eternity tracker](docs/ETERNITY_TRACKER.md) for backup scope, remaining integrations and device-validation gates.
 
 ## Run from Windows PowerShell
 

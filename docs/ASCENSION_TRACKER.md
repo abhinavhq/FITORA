@@ -13,7 +13,7 @@ Style Signature is the next independent Identity slice: editable monogram, four 
 - Local settings are not cloud-synced, independently encrypted, included in server exports or publicly published. Clearing app/site data removes them. Exported files intentionally contain the chosen monogram.
 - SVG text is XML-escaped; no external resources/scripts are embedded. Fonts are not embedded, so external viewers may substitute fonts. Canvas/SVG text metrics can differ.
 - This is a preset-based 2D editor, not arbitrary vector drawing, a 3D avatar, personality assessment, verified identity, public profile, Aura, Passport or AI generation.
-- Signature stamping into Magazine is planned; existing Magazine behavior is preserved. No current or historical editions are changed implicitly.
+- Signature stamping was planned at this milestone; the [Eternity update](ETERNITY_TRACKER.md) adds explicit snapshot stamps while preserving existing Magazine behavior. No current or historical editions are changed implicitly.
 - Broader Seasons, Multiverse, AR, marketplace, professional CAD and social modules remain planned/blocked as recorded in the registry and prior trackers.
 
 ## Verification

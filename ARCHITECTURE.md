@@ -39,3 +39,12 @@ Future immersive boundary: keep wardrobe IDs and scene selections in Flutter/dom
 `backend/app/atelier.py` validates schemas and bounded owner references; migration 007 adds owner RLS, invoker storage, clothing-reference cleanup and export inclusion. `features/everyday.dart` computes available capsule combinations and distinct-day recaps from recorded data, then hands only current actual IDs to Studio. No merchant, weather or material inference is introduced.
 
 `core/atmosphere.dart` owns validated versioned visual settings separately from cloud wardrobe documents. MaterialApp applies supported text themes/scaling and a pointer-transparent, finite-density ambient overlay; low power and reduced motion stop loops. Existing palettes remain authoritative. Live previews are separate from persisted settings, and import accepts only supported fields. Today renders the selected ordered shortcuts to implemented destinations.
+
+
+## Eternity local-project recovery boundary
+
+`core/project_backup.dart` validates a versioned, size-bounded archive of Magazine/Closet/Signature only. The UI exports selected saved documents through existing download/share helpers; import uses explicit pasted JSON and a review/confirmation. Restore writes one workspace-prefixed preference key inside `localWrites`, rechecks the reviewed raw snapshot, and never calls a cloud API. Closet revisions advance; Magazine stores and Signature editors reject stale writes from the same running app. Independent caches/tabs/processes and power-loss durability are not coordinated. No new package or migration is added.
+
+Magazine pages optionally contain a validated `StyleSignature` snapshot. Older JSON omits it and remains compatible. Revisions and JSON copies preserve the snapshot; the shared Canvas renders it in PNG/raster PDF. Explicit update/remove avoid profile edits rewriting history. Canvas text styling is self-contained for export.
+
+The reviewed `tools/feature_families.json` consolidates shared future systems and evidence scope. `build_feature_registry.py` retains all six briefs' original wording/contexts, validates evidence paths and produces deterministic Markdown/JSON. An umbrella status is never inherited by narrower unmapped requirements.
