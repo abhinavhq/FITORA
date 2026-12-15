@@ -1,10 +1,10 @@
 # FITORA INFINITY
 
-## Ascension update — 13 December 2026
+## Current release — documentation updated 15 December 2026
 
 Profile now includes **Style Signature**: an original 2D monogram editor with frame/motif, font, ink/accent, rotation, transparency, explicit Apply, optional profile emblem, and real PNG/SVG export. Existing emblems and features remain available. Settings stay local to the active workspace; no public identity or cloud sync is implied. SVG fonts may fall back outside FITORA.
 
-Validation: **121 Flutter tests and 64 backend tests passed**; analyzer passed with informational notices, and release web compiled successfully. Detailed verification is recorded in the [Ascension tracker](docs/ASCENSION_TRACKER.md). Android debug, unsigned iOS release and release web builds passed in [GitHub Actions](https://github.com/abhinavhq/FITORA/actions/runs/49136209926) for feature commit `d6189d7`; physical-device, signing and live-service gates remain open.
+Verified on 13 December 2026: **121 Flutter tests and 64 backend tests passed**; analyzer passed with informational notices, and release web compiled successfully. Detailed verification is recorded in the [Ascension tracker](docs/ASCENSION_TRACKER.md). Android debug, unsigned iOS release and release web builds passed in [GitHub Actions](https://github.com/abhinavhq/FITORA/actions/runs/49136209926) for feature commit `d6189d7`; physical-device, signing and live-service gates remain open.
 
 Read the [Ascension brief](docs/ASCENSION_BRIEF.md), [tracker](docs/ASCENSION_TRACKER.md), [acceptance criteria](docs/ASCENSION_ACCEPTANCE_CRITERIA.md) and [master feature registry](docs/MASTER_FEATURE_REGISTRY.md). The registry preserves headings/bullets across five briefs with source provenance; individual status reconciliation and semantic overlap review remain unfinished. This update is one verified local slice of the wider roadmap.
 
@@ -36,6 +36,7 @@ A fashion and lifestyle application built with Flutter, FastAPI and Supabase, wi
 | Everyday wardrobe | Capsules from owned garments, recorded laundry/care status, entered-price wishlist, style journal and recorded-data monthly/yearly recaps |
 | Atmosphere Studio | Reversible typography/text-size/ambient-scene preview, low-power mode, navigation haptics, ordered Today shortcuts and validated JSON presets |
 | FITORA Magazine | Local editorial editions, three page compositions/palettes, wardrobe references, journal notes, autosave, undo/redo, six saved revisions, PNG/PDF export and editable JSON backup/import |
+| Style Signature | Profile → Style Signature: monogram, frame/motif, bundled fonts, ink/accent, line weight, rotation, transparency, 40-step draft undo, optional profile emblem and PNG/SVG export |
 | Fashion DNA | Explainable style points, selected palette, wardrobe composition, source controls, manual style moments and PNG card export |
 | AI Stylist | Real provider streaming, explicit consent/memory, bounded history, tones/languages and inventory-to-Studio cards; live service verification pending |
 | Planner and packing | Outfit dates, weekly/day filters, saved-look selection and combined packing lists |
@@ -46,6 +47,14 @@ A fashion and lifestyle application built with Flutter, FastAPI and Supabase, wi
 | Configured services | Authentication, private wardrobe/photo storage, cloud documents, vision recognition, Fit Check and data export; live verification remains pending |
 
 Roulette, Remix, search and Style Finder use explicit choices and deterministic rules, with **no AI inference calls**. They never invent owned clothing. Ranking uses recorded metadata and does not guarantee physical fit, fabric performance or weather suitability. Guest imagery is labeled as AI-generated sample/editorial content; it is not merchant inventory or evidence of ownership.
+
+## Create your Style Signature
+
+Open **Profile → Style Signature**, edit the preview, then choose **Apply signature** to save it on this device. Enable **Use as my profile emblem** before applying to display it in Profile. Existing emblem choices remain available.
+
+**Export PNG** saves the rendered 600 × 600 image; **Export SVG** produces editable vector geometry and text. Exporting a draft does not apply it to Profile. Transparent background is supported; SVG viewers may substitute fonts. Preview animation is optional and follows motion/power settings.
+
+Signatures are local to the active guest/account workspace. They are not cloud-synced, included in server privacy exports or automatically stamped onto Magazine pages. Clearing app/site data removes local settings. See the [Ascension tracker](docs/ASCENSION_TRACKER.md) for the remaining integration and device-validation gates.
 
 ## Run from Windows PowerShell
 
