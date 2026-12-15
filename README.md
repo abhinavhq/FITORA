@@ -8,7 +8,7 @@
 
 Read the [Nexus tracker](docs/NEXUS_TRACKER.md), [acceptance criteria](docs/NEXUS_ACCEPTANCE_CRITERIA.md), [design rules](docs/NEXUS_DESIGN_SYSTEM.md), [architecture](docs/NEXUS_ARCHITECTURE.md) and [seven-brief registry](docs/MASTER_FEATURE_REGISTRY.md). The full roadmap remains unfinished. Live Supabase/model services, cross-device synchronization, physical devices, signing and store release remain separate gates.
 
-Verification: **149 Flutter tests and 69 backend tests passed**; analyzer passed with informational notices, and release web compiled successfully. Browser review confirmed desktop/390px project discovery and resuming a real saved edition; the new scope guard passed a 140% text-scale widget flow. The previously pending [Eternity iOS job](https://github.com/abhinavhq/FITORA/actions/runs/49570693014) has succeeded; all three historical jobs passed. Nexus native CI evidence and remaining gates are recorded in the tracker.
+Verification: **149 Flutter tests and 69 backend tests passed**; analyzer passed with informational notices, and release web compiled successfully. Browser review confirmed desktop/390px project discovery and resuming a real saved edition; the new scope guard passed a 140% text-scale widget flow. The previously pending [Eternity iOS job](https://github.com/abhinavhq/FITORA/actions/runs/49570693014) has succeeded; all three historical jobs passed. [Nexus CI](https://github.com/abhinavhq/FITORA/actions/runs/49578401577) for `fe50474` passed mobile/backend jobs, including Android debug and release web; **Nexus iOS remains queued and unverified**. Remaining gates are recorded in the tracker.
 
 **Fashion Without Limits.**
 
